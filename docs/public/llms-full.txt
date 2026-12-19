@@ -1,0 +1,128 @@
+# MoviDock Full AI Operator & Setup Handbook (v0.0.82)
+
+Source: https://wiki.lblt.com/llms-full.txt
+Project: MoviDock — Go-based all-in-one NAS media automation & built-in Emby-compatible media server.
+Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.0.82`, multi-arch `linux/amd64` + `linux/arm64`).
+GitHub: https://github.com/CHENDAOQUAN/MoviDock
+Telegram: https://t.me/MoviDock
+
+---
+
+## 1. Strict Safety Guardrails for AI Agents
+
+When helping a user configure, migrate, or troubleshoot MoviDock, ALWAYS follow these hard rules:
+1. NEVER delete, wipe, or overwrite a user's original media files, existing `.strm` libraries, or manually edited `.nfo` files.
+2. NEVER run unprompted full-library scans or overwrite-mode metadata rebuilds on large libraries (10k+ items). Prefer incremental sync and targeted directory sync.
+3. NEVER enable `webhookDelete` (sync delete) without also enabling `webhookDeleteConfirm` (delete delay confirmation, >= 60s).
+4. NEVER bypass authentication, print, echo, or log plaintext user credentials (passwords, cookies, API keys, 115 tokens, passkeys). Pause and ask the user to sign in, enter secrets, or scan 115 QR codes themselves.
+5. Before mutating production settings, summarize the exact change (what switches/paths change and why) and obtain user confirmation.
+6. Verify actual container mounts via MoviDock File Manager (`/files`) before writing any source/target/STRM paths—never invent paths.
+
+---
+
+## 2. Architecture, Ports, Environment Variables & Mounts
+
+### Default Ports (`network_mode: host` recommended on Linux NAS)
+- `8088` (`PORT`): Web Admin UI, API, webhooks, `/health` endpoint.
+- `8020` (`BUILTIN_MEDIA_PORT`): Built-in Media Server (Emby protocol compatible — connect Infuse, VidHub, SenPlayer, Hills, Yamby, Emby clients here).
+- `8092` (`EMBY_REVERSE_PORT`): Emby reverse proxy & 302 playback endpoint (optional).
+
+### Key Environment Variables
+- `PORT=8088`
+- `BUILTIN_MEDIA_PORT=8020`
+- `TZ=Asia/Shanghai`
+- `PUID=1000` / `PGID=1000` (Synology typically `1026`/`100`, Unraid `99`/`100`; must match NAS media folder owner)
+- `DATA_DIR=/app/data` (SQLite DBs, catalog index, poster cache, PT logo cache, logs — MUST be persisted)
+- `CONFIG_DIR=/app/config` (settings & tasks — MUST be persisted)
+- `NAS_LOCAL_ROOT=/media`
+- `STRM_OUTPUT_ROOT=/strm`
+- `COOKIE_SECURE=false` (only needed if accessing over plain HTTP when reverse-proxy headers are absent)
+
+### Critical Volume Rules
+- Persist `./data:/app/data`, `./config:/app/config`, `./strm:/strm`.
+- CloudDrive2 FUSE mount MUST include `:rslave`, e.g. `/vol1/1000/docker/clouddrive2/CloudNAS:/CloudNAS:rslave`.
+- If running Emby alongside MoviDock, mount the same host STRM folder to `/strm` in both containers (or configure `embyStrmRoot` accurately).
+
+---
+
+## 3. Standard Setup Playbooks by Scenario
+
+### Scenario A: 115 + CloudDrive2 + Built-in Media (Recommended for New Users)
+1. **Verify Health & Mounts**:
+   - Check `/health` (confirm `>= v0.0.82`).
+   - Open `/files` to inspect real paths under `/media`, `/CloudNAS`, and `/strm`.
+2. **Plugins & Connections (`/plugins` & `/settings`)**:
+   - Configure Network Proxy in `/settings` if TMDB/Telegram/PT access requires proxy, and verify connectivity.
+   - Configure **TMDB API Key** in Plugin Center and test.
+   - Configure **CloudDrive2** (`http://<nas-ip>:19798`) and test.
+   - Ask user to scan QR in **115 Authorization** (`插件中心 → 115 授权`).
+3. **Archive & Scraping (`/archive`)**:
+   - If no strategy exists, click **一键建默认策略** (`POST /archive/rule/quick-create`) to create the standard movie/TV classification strategy.
+   - Create monitor source(s) using **CD2 网盘** + **CD2 移动文件** (never overlap source and target directories!).
+   - Keep **保留/转移来源旁挂资料** ON so existing `tvshow.nfo`/`poster.jpg`/subtitles move with videos.
+   - Enable **115 生活事件** + **定时兜底扫描** (30–60 min) + link STRM.
+   - Keep high-risk flags (`强制归档`, `普通覆盖`, `自动清理来件`) OFF unless explicitly requested.
+4. **STRM Generation (`/strm`)**:
+   - Create separate or unified STRM tasks pointing to organized movie/TV/anime roots under `/media` (or `/CloudNAS/...`) -> `/strm/...`.
+   - MUST enable all three metadata flags for instant posters:
+     - `metadataEnabled = true` (开启媒体元数据)
+     - `metadataSourceSync = true` (优先同步来源旁挂元数据 — in v0.0.82+ automatically copies show-root `tvshow.nfo`, `poster.*`, `fanart.*`, `seasonXX-poster.*` without duplicate CD2 reads)
+     - `webhookMetadata = true` (实时更新元数据 — CRITICAL so real-time CD2/115 events don't skip posters/NFO!)
+   - Enable `preserveStructure = true`, `webhookEnabled = true`, `webhookUpdate = true`.
+   - If `webhookDelete = true`, MUST set `webhookDeleteConfirm = true` with delay >= 60s.
+   - Set `cloudRootPath` accurately so 115 life events also trigger targeted CD2 cache refresh + incremental STRM.
+   - Copy the CloudDrive2 Webhook URL from `/strm` into CloudDrive2's Webhook settings.
+   - Do NOT enable aggressive short-interval full schedules (use `0` or `1440` min).
+5. **Built-in Media (`/builtin-media`)**:
+   - Add directory libraries (`电影`, `电视剧`, `动漫`, etc.) pointing to `/strm/...` categories with **自动增量入库** ON and **云端 MediaInfo** ON.
+   - Test client playback on `http://<nas-ip>:8020`.
+
+### Scenario B: Coexisting with Existing Emby (Zero-Risk Read-Only Second Library)
+1. Configure existing Emby server in `/emby` (URL + API Key, verify `连接成功`).
+2. In `/builtin-media`, run **从 Emby 一键迁移** — this creates matching libraries with **只读模式（0 改动媒体盘）= ON** and copies metadata/posters/MediaInfo into `/app/data/builtin-metadata`.
+3. In `/builtin-media?view=metadata`, set global **复用已有 Emby 服务器数据** to the configured Emby server (NOT "不启用").
+   - In v0.0.82+, Emby reuse hydrates full metadata before diffing (skipping already-complete items in seconds), prioritizes missing-poster items first, avoids Series category-folder collisions, and automatically schedules bounded delayed retries (45s / 90s, max 2) if incremental auto-reuse raced ahead of Emby's TMDB scrape.
+4. Also enable `metadataEnabled`, `metadataSourceSync`, and `webhookMetadata` on all STRM tasks so `/strm` always receives show-root `tvshow.nfo` and `poster.jpg` directly from CD2.
+
+### Scenario C: Migrating PT Sites from MoviePilot (V1 / V2 / V3)
+1. Open `/sites` -> click **从 MoviePilot 迁移**.
+2. Enter MoviePilot URL (e.g. `http://<nas-ip>:3000`) and either API Token (`设定 → 系统 → 基础设置 → API 令牌`) or temporary admin username/password (+ 2FA if enabled).
+3. Preview (`POST /api/sites/import/moviepilot/preview`) -> confirm site list & conflict mode (`skip` or `overwrite`) -> Apply (`POST /api/sites/import/moviepilot/apply`).
+4. In v0.0.82+, migration automatically imports cached site icons from MoviePilot `/api/v1/site/icon/{id}` into MoviDock's `pt-site-logos` cache, so icons display even for Cloudflare/proxy-gated sites.
+5. Guardrail: if some sites require proxy, configure MoviDock's system proxy first, then enable `preserveProxy` during migration (or edit individual sites afterward).
+
+### Scenario D: Local Hard Drive + PT Seeding
+1. Mount download and media folders on the SAME filesystem volume so hardlinks work without copying bytes.
+2. In `/archive`, select **本地硬盘 / PT 盘** and **硬链接** (NEVER "移动文件" — moving breaks PT seeding!).
+3. Point Built-in Media libraries directly at the organized local media directory (no STRM required for local disks).
+
+---
+
+## 4. Fast Troubleshooting Checklist for AI Agents
+
+- **New TV/Anime shows blank in Built-in Media while Emby has posters**:
+  1. Check `/health` version: if `< v0.0.82`, upgrade image (`docker compose pull && docker compose up -d`).
+  2. Check STRM task edit page: verify `metadataEnabled`, `metadataSourceSync`, AND `webhookMetadata` ("实时更新元数据") are ALL checked.
+  3. Check `/strm/.../{Show}/` in `/files`: confirm `tvshow.nfo` and `poster.jpg` exist at series root (not only inside `Season 1/`).
+  4. If libraries are in `只读模式`, verify `/builtin-media?view=metadata` has global Emby reuse enabled and trigger one reuse pass.
+- **PT sites show default MoviDock logo**:
+  1. Upgrade to `>= v0.0.82`.
+  2. Click "测试连接" (fills `logoUrl` for reachable sites) or re-run MoviePilot migration in `overwrite` mode to import MP's cached icons for all sites.
+- **Archive stuck in 待处理中心 for MoviePilot files**:
+  1. Upgrade to `>= v0.0.81` (strips trailing `-` and reads sidecar NFO `<tmdbid>`).
+  2. Confirm the stuck item with exact TMDB ID in Pending Review.
+- **High idle RAM / CPU**:
+  1. Upgrade to `>= v0.0.81` (eliminates idle allocation storms & enables SQLite WAL delta + compaction).
+  2. Disable frequent scheduled full STRM scans when real-time CD2/115 events are active.
+
+---
+
+## 5. Final Verification Checklist After AI Setup
+
+After finishing setup, verify and report these 6 items to the user:
+1. `/health` returns `v0.0.82+` and healthy status.
+2. Storage & plugins (TMDB, CD2, 115, Emby if used) show connected.
+3. Archive monitor source has non-overlapping source/target paths and safe transfer mode (CD2 move for cloud / hardlink for local PT).
+4. STRM task has real-time incremental update ON, `metadataSourceSync` ON, `webhookMetadata` ON, and safe delete delay if sync-delete is enabled.
+5. Built-in Media libraries are indexed, recent movies & series show real posters and overviews, and port `8020` is reachable.
+6. PT sites (if migrated) show imported stats, real site icons, and expected connectivity.
