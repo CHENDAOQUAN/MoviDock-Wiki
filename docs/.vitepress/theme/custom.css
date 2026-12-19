@@ -280,11 +280,39 @@ html:not(.dark) {
   color: var(--vp-c-text-2);
 }
 
+/* Polished Real UI Screenshot Frames in Docs */
+.vp-doc figure.md-shot {
+  margin: 22px 0 28px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid var(--md-card-border);
+  background: var(--md-card-bg);
+  box-shadow: 0 20px 52px -24px rgba(0, 0, 0, 0.65);
+}
+
+.vp-doc figure.md-shot img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.vp-doc figure.md-shot figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+}
+
 @media (max-width: 640px) {
   .md-pipeline-card {
     padding: 18px;
   }
   .md-tool-box {
     padding: 16px;
+  }
+  .vp-doc figure.md-shot {
+    padding: 6px;
+    border-radius: 14px;
   }
 }

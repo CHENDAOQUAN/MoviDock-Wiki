@@ -75,10 +75,25 @@ export default defineConfig({
     logo: '/logo.svg',
     siteTitle: 'MoviDock',
     nav: [
-      { text: '快速开始', link: '/guide/getting-started' },
+      { text: '产品全景', link: '/guide/getting-started' },
       { text: '部署安装', link: '/guide/docker-install' },
-      { text: '核心教程', link: '/workflow/archive' },
-      { text: '排错速查', link: '/reference/troubleshooting' },
+      { text: '6 步实战', link: '/guide/first-run' },
+      {
+        text: '功能百科',
+        items: [
+          { text: '115 授权与 CD2 回调', link: '/workflow/clouddrive2-webhook' },
+          { text: '归档刮削与二级分类', link: '/workflow/archive' },
+          { text: 'STRM 串流与实时增量', link: '/workflow/strm' },
+          { text: '内置影视与 Emby 迁移', link: '/workflow/builtin-media' },
+          { text: '媒体服务与封面工作室', link: '/workflow/emby-service' },
+          { text: '文件管理与 115 秒传', link: '/workflow/files-and-115' },
+          { text: '影视推荐与订阅发现', link: '/workflow/recommendations' },
+          { text: 'PT 站点与自动签到', link: '/workflow/pt-sites' },
+          { text: '会员中心与会员云传', link: '/workflow/members' },
+          { text: '插件中心与 AI 助手', link: '/workflow/plugins-and-ai' }
+        ]
+      },
+      { text: '运维排错', link: '/reference/troubleshooting' },
       {
         text: 'v0.0.82',
         items: [
@@ -91,27 +106,44 @@ export default defineConfig({
     ],
     sidebar: [
       {
-        text: '入门指南',
+        text: '入门与部署',
         items: [
-          { text: '产品简介与架构总览', link: '/guide/getting-started' },
-          { text: 'Docker 部署与 NAS 挂载', link: '/guide/docker-install' }
+          { text: '产品全景与架构总览', link: '/guide/getting-started' },
+          { text: 'Docker 部署与 NAS 挂载精讲', link: '/guide/docker-install' },
+          { text: '从零到 4K 秒播：6 步实战', link: '/guide/first-run' }
         ]
       },
       {
-        text: '核心工作流',
+        text: '核心影视自动化链路',
         items: [
-          { text: '归档刮削与自动分类', link: '/workflow/archive' },
-          { text: 'STRM 串流与实时增量', link: '/workflow/strm' },
-          { text: '内置影视与 Emby 一键迁移', link: '/workflow/builtin-media' },
-          { text: 'PT 站点管理与批量迁移', link: '/workflow/pt-sites' },
-          { text: 'CloudDrive2 回调与 115 授权', link: '/workflow/clouddrive2-webhook' }
+          { text: '115 授权与 CloudDrive2 回调', link: '/workflow/clouddrive2-webhook' },
+          { text: '归档刮削与二级分类详解', link: '/workflow/archive' },
+          { text: '串流生成（STRM）与实时增量', link: '/workflow/strm' },
+          { text: '内置影视引擎与 Emby 迁移', link: '/workflow/builtin-media' },
+          { text: '媒体服务（302 反代与封面工作室）', link: '/workflow/emby-service' }
         ]
       },
       {
-        text: '运维参考',
+        text: '网盘、发现与站点生态',
         items: [
+          { text: '文件管理与 115 秒传中心', link: '/workflow/files-and-115' },
+          { text: '影视推荐与订阅发现', link: '/workflow/recommendations' },
+          { text: 'PT 站点管理、搜索与签到', link: '/workflow/pt-sites' }
+        ]
+      },
+      {
+        text: '会员共享与扩展生态',
+        items: [
+          { text: '会员中心与会员云传分流', link: '/workflow/members' },
+          { text: '插件中心、AI 助手与通知远控', link: '/workflow/plugins-and-ai' }
+        ]
+      },
+      {
+        text: '运维与参考手册',
+        items: [
+          { text: '系统设置、日志中心与容器管理', link: '/reference/ops-and-settings' },
           { text: '环境变量、端口与目录规范', link: '/reference/env-and-ports' },
-          { text: '常见问题与故障排查', link: '/reference/troubleshooting' },
+          { text: '常见问题与实战排错手册', link: '/reference/troubleshooting' },
           { text: '版本更新日志', link: '/changelog' }
         ]
       }

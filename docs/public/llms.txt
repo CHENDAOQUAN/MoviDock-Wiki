@@ -1,22 +1,29 @@
-# MoviDock Official Documentation (AI Entry)
+# MoviDock Official Documentation (AI & Search Index)
 
 > MoviDock is a self-hosted Go NAS media automation and built-in Emby-compatible media server platform (latest: v0.0.82).
-> Official Wiki: https://wiki.lblt.com
+> Official Website & Wiki: https://wiki.lblt.com
 > GitHub: https://github.com/CHENDAOQUAN/MoviDock
 > Docker Hub: https://hub.docker.com/r/chendaquan/movidock
 > Telegram Community: https://t.me/MoviDock
 
-## Complete Single-File AI Handbook
-- [Full AI Operator & Setup Reference](https://wiki.lblt.com/llms-full.txt): Complete, self-contained guide for AI agents to deploy, configure, migrate, and verify MoviDock end-to-end without guessing.
+## Complete Single-File Reference
+- [Full Operator & Setup Handbook](https://wiki.lblt.com/llms-full.txt): Self-contained technical deployment, workflow, and troubleshooting manual.
 
-## Documentation Pages
-- [Getting Started & Architecture](https://wiki.lblt.com/guide/getting-started): Core modules, ports (8088/8020/8092), and recommended onboarding sequence.
-- [Docker Installation & NAS Mounts](https://wiki.lblt.com/guide/docker-install): Compose templates for UGREEN UGOS Pro, fnOS, Synology, Unraid, Linux, and `:rslave` / path rules.
-- [Archive & Scraping](https://wiki.lblt.com/workflow/archive): 3-step setup, CD2/115/Hardlink modes, NFO `<tmdbid>` matching, and guardrails.
-- [STRM Streaming & Real-Time Incremental Sync](https://wiki.lblt.com/workflow/strm): 115 life events, CD2 webhook, series-root `tvshow.nfo`/`poster.jpg` sync, and delete delay confirmation.
-- [Built-in Media Server & Emby Migration](https://wiki.lblt.com/workflow/builtin-media): Port 8020 clients, Read-Only second library vs standalone mode, Emby one-click migration & reuse, cloud MediaInfo.
-- [PT Sites & Batch Migration](https://wiki.lblt.com/workflow/pt-sites): Token & password+2FA preview import, automatic icon cache import, proxy guardrails.
-- [CloudDrive2 Webhook & 115 Auth](https://wiki.lblt.com/workflow/clouddrive2-webhook): 115 QR auth, CD2 connection, webhook URL setup.
-- [Environment Variables, Ports & Directories](https://wiki.lblt.com/reference/env-and-ports): Full env var table, `/app/data`, `/app/config`, `/strm`, backup/restore.
-- [Troubleshooting](https://wiki.lblt.com/reference/troubleshooting): Missing posters, 302 playback, high RAM/CPU, stuck archive candidates, PT site icons.
+## Documentation Encyclopedia
+- [Overview & 15-Module Architecture](https://wiki.lblt.com/guide/getting-started): Full platform panorama, dashboard, ports (8088/8020/8092), and module map.
+- [Docker Installation & NAS Mounts](https://wiki.lblt.com/guide/docker-install): Interactive Compose builder, mount topology, `:rslave` propagation, PUID/PGID, guides for UGREEN UGOS Pro, fnOS, Synology DSM, Unraid, Linux, and HTTPS reverse proxy.
+- [Zero to 4K Playback: 6-Step Onboarding](https://wiki.lblt.com/guide/first-run): Step-by-step end-to-end setup from container launch to client 302 playback.
+- [115 Auth & CloudDrive2 Webhook](https://wiki.lblt.com/workflow/clouddrive2-webhook): Multi-account 115 QR auth, CD2 API & Webhook setup, dual-trigger cache refresh.
+- [Archive & Scraping](https://wiki.lblt.com/workflow/archive): 5 sub-modules, 3 storage modes (CD2/115/Hardlink), secondary classification, quality-weight upgrades, NFO `<tmdbid>` disambiguation, safety guardrails.
+- [STRM Real-Time Incremental Engine](https://wiki.lblt.com/workflow/strm): 6 sub-modules, Cloud FFprobe/MediaInfo shared acceleration, series-root `tvshow.nfo`/`poster.jpg` sync, legacy import, delete delay staging.
+- [Built-in Media Server & Emby Migration](https://wiki.lblt.com/workflow/builtin-media): Port 8020 clients (Infuse/VidHub/SenPlayer/Hills/Yamby/Emby), dynamic libraries, SQLite WAL large-library engine, Read-Only second library vs standalone mode.
+- [Emby Media Service, 302 Proxy & Artwork Studio](https://wiki.lblt.com/workflow/emby-service): Multi-server management, 8092 independent 302 proxy, request logs, watch stats, 6-template library artwork studio.
+- [File Manager & 115 Rapid Upload](https://wiki.lblt.com/workflow/files-and-115): Unified Local/p115/CloudDrive2 file manager and dedicated 115 rapid upload queue.
+- [Recommendations & Discovery](https://wiki.lblt.com/workflow/recommendations): TMDB trending discovery, library-status badges, federated resource search, and show subscriptions.
+- [PT Sites, Federated Search & Auto Sign-in](https://wiki.lblt.com/workflow/pt-sites): Dual API/Cookie auth, two-step batch migration with cached icon import, RSS search, daily sign-in, proxy guardrails.
+- [Member Center & Member Cloud Transfer](https://wiki.lblt.com/workflow/members): Unified member accounts, media requests, registration codes, announcements, and 4 cloud playback modes (rapid direct / multi-account load-balanced pool with region routing / source direct / guest relay).
+- [Plugin Center, AI Assistant & Remote Control](https://wiki.lblt.com/workflow/plugins-and-ai): All 17 built-in plugins (115 tools, OpenSubtitles, qBittorrent, Admin & Member Telegram bots, WeCom, AI diagnostic chat) plus external plugin host.
+- [System Settings, Logs & Docker Containers](https://wiki.lblt.com/reference/ops-and-settings): Network proxy & public URL, encrypted backup/restore, metadata audit, subtitle recognition, live log center, and built-in container manager.
+- [Environment Variables, Ports & Directories](https://wiki.lblt.com/reference/env-and-ports): Full env var table, `/app/data`, `/app/config`, `/strm`, `/CloudNAS:rslave`, health endpoint.
+- [Troubleshooting Handbook](https://wiki.lblt.com/reference/troubleshooting): Module-by-module solutions for mounts, hardlinks, archive, STRM posters, 302 playback, PT sites, and RAM/CPU tuning.
 - [Changelog](https://wiki.lblt.com/changelog): Release history for v0.0.82, v0.0.81, v0.0.80.

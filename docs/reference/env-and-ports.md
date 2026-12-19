@@ -1,39 +1,73 @@
 # 环境变量、端口与目录规范
 
-## 一、常用环境变量一览
+本页汇总 MoviDock 容器运行的全部常用环境变量、端口职责、持久化目录结构与健康探针接口，方便你在编排 Compose、配置反代或自动化监控时快速查阅。
 
-| 环境变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| `PORT` | `8088` | MoviDock Web 管理与 API 监听端口 |
-| `HOST` | `0.0.0.0` | 监听地址（默认全网卡） |
-| `BUILTIN_MEDIA_PORT` | `8020` | 内置影视 Emby 协议兼容端口（供 Infuse / VidHub / SenPlayer 等直连） |
-| `EMBY_REVERSE_PORT` | `8092` | Emby 反向代理 / 302 播放服务端口 |
-| `TZ` | `Asia/Shanghai` | 容器时区（影响签到日程、日志时间与定时任务） |
-| `PUID` / `PGID` | `1000` / `1000` | 运行进程 UID/GID，需对媒体与 `/strm` 目录拥有读写权限 |
-| `DATA_DIR` | `/app/data` | SQLite 数据库、媒体索引、海报与图标缓存、运行日志目录 |
-| `CONFIG_DIR` | `/app/config` | 配置文件持久化目录 |
-| `NAS_LOCAL_ROOT` | `/media` | 容器内本地/挂载媒体根目录 |
-| `STRM_OUTPUT_ROOT` | `/strm` | 容器内 STRM 默认输出根目录 |
-| `COOKIE_SECURE` | 自动 | 设为 `false` 允许纯内网 HTTP 登录；外网 HTTPS 反代建议保持默认或 `true` |
+---
 
-## 二、标准容器目录结构
+## 一、常用环境变量速查表
+
+| 变量名 | 默认值 | 必填 | 详细说明 |
+| --- | --- | --- | --- |
+| `PORT` | `8088` | 否 | MoviDock Web 管理后台、API 与 Webhook 主监听端口 |
+| `BUILTIN_MEDIA_PORT` | `8020` | 否 | 内置影视引擎独立端口（兼容 Infuse / VidHub / SenPlayer / Hills / Yamby / Emby 客户端） |
+| `EMBY_REVERSE_PORT` | `8092` | 否 | Emby 独立 302 直链反代端口（在「媒体服务 → 反代配置」中按需启用） |
+| `TZ` | `Asia/Shanghai` | 推荐 | 容器时区，直接影响计划任务、每日签到与日志时间戳 |
+| `PUID` | `1000` | 推荐 | 容器内进程运行 UID，需与 NAS 媒体目录所属用户一致（群晖常为 `1026`，Unraid 常为 `99`） |
+| `PGID` | `1000` | 推荐 | 容器内进程运行 GID，需具备 `/strm` 与媒体挂载目录读写权限 |
+| `DATA_DIR` | `/app/data` | 否 | 持久化数据目录（SQLite 数据库、海报缓存、PT 站点图标缓存、日志），**务必挂载宿主机卷** |
+| `CONFIG_DIR` | `/app/config` | 否 | 持久化配置目录（任务规则、插件设置），**务必挂载宿主机卷** |
+| `NAS_LOCAL_ROOT` | `/media` | 否 | 文件管理与本地归档默认本地存储根目录 |
+| `STRM_OUTPUT_ROOT` | `/strm` | 否 | STRM 默认输出根目录（与 Emby 共享时双方保持一致） |
+| `COOKIE_SECURE` | 自动推断 | 否 | 仅当在纯 HTTP 局域网环境遇到登录 Cookie 无法保存时显式设为 `false` |
+
+---
+
+## 二、端口规划与网络模式建议
+
+- **Linux NAS（绿联 / 飞牛 / 群晖 / Unraid）强烈推荐 `network_mode: host`**：
+  - 无需繁琐映射多组端口，且容器内部可直接通过 `127.0.0.1` 或局域网 IP 高速访问同机上的 CloudDrive2（`19798`）、Emby（`8096`）、qBittorrent（`8080`）与代理出口；
+- **如果必须使用 Bridge 桥接模式**：请显式映射至少以下端口：
+  ```yaml
+  ports:
+    - "8088:8088"   # Web 管理面板 & Webhook
+    - "8020:8020"   # 内置影视独立客户端端口
+    - "8092:8092"   # Emby 302 反代端口（如需使用）
+  ```
+
+---
+
+## 三、容器标准目录布局
 
 ```text
-/app/data/                     # 数据库、索引、海报缓存、PT 站点图标缓存（必须持久化）
-  ├── builtin-media-go.json    # 内置媒体库配置与状态
-  ├── builtin-metadata/        # 只读模式下保存的覆写元数据（0 改动媒体目录）
-  ├── builtin-media-item-covers/ # 复用的海报/背景图缓存
-  └── pt-site-logos/           # PT 站点图标本地持久化缓存
-/app/config/                   # 系统与任务配置（必须持久化）
-/strm/                         # STRM 与旁挂 NFO/海报输出目录（建议放本地 SSD）
-/media/                        # 本地硬盘媒体目录或下载目录
-/CloudNAS/                     # CloudDrive2 挂载目录（必须带 :rslave）
+/app/data/                     # 持久化数据目录（升级镜像绝不丢失）
+├── builtin-metadata/          # 内置影视海报/背景图缓存（只读第二库模式写入此处，不动原盘）
+├── builtin-media-index.db     # SQLite WAL 内置影视核心索引
+├── pt-site-logos/             # PT 站点本地缓存图标
+└── ...                        # 归档索引、STRM 持久化索引、通知队列表与运行日志
+
+/app/config/                   # 持久化配置目录（加密备份与策略配置）
+/strm/                         # STRM 输出目录（建议与 Emby 挂载到相同容器路径 /strm）
+/media/                        # NAS 本地硬盘下载与影视目录（硬链接保种需同属此挂载卷）
+/CloudNAS/                     # CloudDrive2 挂载根目录（宿主机挂载务必加 :rslave）
 ```
 
-## 三、备份与迁移到新机器
+---
 
-要把整套 MoviDock 完整迁移到另一台 NAS，只需：
-1. 停止旧容器：`docker compose down`；
-2. 完整打包备份宿主机上的 `./data`、`./config`（以及 `./strm`）；
-3. 在新 NAS 对应位置解压，确保新 `compose.yaml` 中容器内部挂载路径（`/media`、`/strm`、`/CloudNAS`）与旧机保持一致；
-4. 执行 `docker compose up -d` 启动即可无缝恢复全部任务、索引与授权。
+## 四、健康检查与监控接口
+
+MoviDock 暴露无鉴权轻量探针 `/health`，可直接对接 Docker `HEALTHCHECK`、Uptime Kuma 或自动化脚本：
+
+```bash
+curl -s http://127.0.0.1:8088/health
+# 返回示例：
+# {"name":"MoviDock","status":"ok","version":"0.0.82"}
+```
+
+---
+
+## 五、反向代理与 HTTPS 配置 checklist
+
+1. 同时为 `8088`（面板）和 `8020`（内置影视）或 `8092`（Emby 反代）配置标准 HTTPS 转发；
+2. 必须透传 `Upgrade` / `Connection`（WebSocket 支持实时日志与播放会话状态）、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`；
+3. 关闭反代响应缓冲（`proxy_buffering off`），取消上传大小限制（`client_max_body_size 0`）；
+4. 切勿在反代层拦截或重写 `302 Found` 响应头，否则客户端将无法拿到网盘直链。
