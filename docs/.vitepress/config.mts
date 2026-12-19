@@ -1,23 +1,75 @@
 import { defineConfig } from 'vitepress'
 
+const jsonLdSoftware = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'MoviDock',
+  alternateName: ['MoviDock NAS', 'MoviDock 媒体自动化平台'],
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Linux, Docker (amd64/arm64), Synology DSM, UGREEN UGOS Pro, fnOS, Unraid',
+  softwareVersion: '0.0.82',
+  url: 'https://wiki.lblt.com',
+  downloadUrl: 'https://hub.docker.com/r/chendaquan/movidock',
+  codeRepository: 'https://github.com/CHENDAOQUAN/MoviDock',
+  description:
+    'MoviDock 是一款基于 Go 独立开发的 NAS 与自托管媒体服务器全栈自动化平台，整合 115 / CloudDrive2 网盘归档刮削、实时增量 STRM 生成、Emby 协议兼容内置影视引擎（SQLite WAL 百万级大库与 302 直链播放）、Emby 一键迁移、PT 站点 MoviePilot 一键迁移与 AI 排障助手。',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'CNY'
+  },
+  sameAs: [
+    'https://github.com/CHENDAOQUAN/MoviDock',
+    'https://hub.docker.com/r/chendaquan/movidock',
+    'https://t.me/MoviDock'
+  ]
+})
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'MoviDock',
-  description: '面向 NAS 与自托管媒体服务器的全栈影视自动化与内置媒体平台',
+  titleTemplate: ':title · MoviDock 官方文档',
+  description:
+    'MoviDock 是面向 NAS 与自托管媒体服务器的全栈影视自动化与内置媒体平台，支持 115/CloudDrive2 归档刮削、实时增量 STRM、内置影视引擎、Emby 一键迁移与 PT 站点管理。',
   appearance: 'dark',
   lastUpdated: false,
   cleanUrls: true,
   sitemap: {
     hostname: 'https://wiki.lblt.com'
   },
+  transformHead({ pageData }) {
+    const cleanPath = pageData.relativePath
+      .replace(/index\.md$/, '')
+      .replace(/\.md$/, '')
+    const canonicalUrl = `https://wiki.lblt.com/${cleanPath}`
+    return [
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:url', content: canonicalUrl }]
+    ]
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#7c5cff' }],
+    [
+      'meta',
+      {
+        name: 'keywords',
+        content:
+          'MoviDock,NAS,影视自动化,STRM,115网盘,CloudDrive2,Emby,内置影视,MoviePilot,PT站点,刮削,绿联NAS,飞牛fnOS,群晖,Docker'
+      }
+    ],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'MoviDock 官方文档' }],
+    ['meta', { property: 'og:site_name', content: 'MoviDock 官网与文档' }],
     ['meta', { property: 'og:title', content: 'MoviDock · 全栈 NAS 影视自动化与内置媒体平台' }],
-    ['meta', { property: 'og:description', content: '一站整合 115/CD2 云盘整理、归档刮削、STRM 增量串流、百万级内置影视引擎、Emby 一键迁移与 PT 站点管理。' }],
-    ['meta', { property: 'og:url', content: 'https://wiki.lblt.com' }]
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content:
+          'Go 单二进制轻量驱动 · 一站整合 115/CD2 归档刮削、实时增量 STRM、百万级内置影视库、Emby 一键迁移与 PT 站点管理。'
+      }
+    ],
+    ['script', { type: 'application/ld+json' }, jsonLdSoftware]
   ],
   themeConfig: {
     logo: '/logo.svg',
@@ -64,9 +116,7 @@ export default defineConfig({
         ]
       }
     ],
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/CHENDAOQUAN/MoviDock' }
-    ],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/CHENDAOQUAN/MoviDock' }],
     search: {
       provider: 'local',
       options: {
@@ -95,15 +145,13 @@ export default defineConfig({
       prev: '上一篇',
       next: '下一篇'
     },
-    lastUpdated: {
-      text: '最后更新'
-    },
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '目录',
     darkModeSwitchLabel: '主题切换',
     footer: {
       message: '基于 Go 独立开发的 NAS 影视自动化与内置媒体平台',
-      copyright: 'MoviDock · <a href="https://t.me/MoviDock" target="_blank">Telegram 交流群</a> · <a href="https://hub.docker.com/r/chendaquan/movidock" target="_blank">Docker Hub</a>'
+      copyright:
+        'MoviDock · <a href="https://t.me/MoviDock" target="_blank">Telegram 交流群</a> · <a href="https://hub.docker.com/r/chendaquan/movidock" target="_blank">Docker Hub</a>'
     }
   }
 })
