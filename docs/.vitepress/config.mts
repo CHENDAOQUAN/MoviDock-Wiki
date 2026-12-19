@@ -5,7 +5,7 @@ export default defineConfig({
   title: 'MoviDock',
   description: '面向 NAS 与自托管媒体服务器的全栈影视自动化与内置媒体平台',
   appearance: 'dark',
-  lastUpdated: true,
+  lastUpdated: false,
   cleanUrls: true,
   sitemap: {
     hostname: 'https://wiki.lblt.com'
