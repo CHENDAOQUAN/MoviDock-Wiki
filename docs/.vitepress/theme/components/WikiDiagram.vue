@@ -20,27 +20,30 @@ defineProps<{
         <strong>NAS 宿主机 ↔ MoviDock 容器路径挂载与 Emby 对齐示意图</strong>
       </div>
 
-      <div class="wd-mount-grid">
-        <div class="wd-col">
+      <div class="wd-mount-rows">
+        <div class="wd-mount-row-head">
           <div class="wd-col-title">NAS 宿主机真实目录</div>
-          <div class="wd-box"><code>/volume1/docker/movidock/data</code><span>数据库、索引、海报与图标缓存</span></div>
-          <div class="wd-box"><code>/volume1/docker/movidock/config</code><span>任务配置、策略与插件参数</span></div>
-          <div class="wd-box cyan"><code>/volume1/media/strm</code><span>STRM 与 NFO / 海报共享输出目录</span></div>
-          <div class="wd-box emerald"><code>/volume1/docker/clouddrive2/CloudNAS</code><span>CloudDrive2 FUSE 网盘挂载根</span></div>
-        </div>
-
-        <div class="wd-arrows">
-          <div class="wd-arr-row"><span>读写持久</span><i>→</i></div>
-          <div class="wd-arr-row"><span>读写持久</span><i>→</i></div>
-          <div class="wd-arr-row cyan"><span>双方一致</span><i>→</i></div>
-          <div class="wd-arr-row emerald"><span>必加 :rslave</span><i>→</i></div>
-        </div>
-
-        <div class="wd-col">
+          <div></div>
           <div class="wd-col-title">MoviDock 容器内部路径</div>
+        </div>
+        <div class="wd-mount-row">
+          <div class="wd-box"><code>/volume1/docker/movidock/data</code><span>数据库、索引、海报与图标缓存</span></div>
+          <div class="wd-arr-row"><span>读写持久</span><i>→</i></div>
           <div class="wd-box"><code>/app/data</code><span>DATA_DIR（升级不丢数据）</span></div>
+        </div>
+        <div class="wd-mount-row">
+          <div class="wd-box"><code>/volume1/docker/movidock/config</code><span>任务配置、策略与插件参数</span></div>
+          <div class="wd-arr-row"><span>读写持久</span><i>→</i></div>
           <div class="wd-box"><code>/app/config</code><span>CONFIG_DIR（配置持久化）</span></div>
+        </div>
+        <div class="wd-mount-row">
+          <div class="wd-box cyan"><code>/volume1/media/strm</code><span>STRM 与 NFO / 海报共享输出目录</span></div>
+          <div class="wd-arr-row cyan"><span>双方一致</span><i>→</i></div>
           <div class="wd-box cyan"><code>/strm</code><span>STRM_OUTPUT_ROOT（与 Emby 同路径）</span></div>
+        </div>
+        <div class="wd-mount-row">
+          <div class="wd-box emerald"><code>/volume1/docker/clouddrive2/CloudNAS</code><span>CloudDrive2 FUSE 网盘挂载根</span></div>
+          <div class="wd-arr-row emerald"><span>必加 :rslave</span><i>→</i></div>
           <div class="wd-box emerald"><code>/CloudNAS:rslave</code><span>CD2 重启后自动重挂载不断链</span></div>
         </div>
       </div>
@@ -298,18 +301,24 @@ defineProps<{
 :global(html:not(.dark)) .wd-badge.purple { color: #5b21b6; }
 :global(html:not(.dark)) .wd-badge.cyan { color: #0369a1; }
 
-/* Mount Topology */
-.wd-mount-grid {
-  display: grid;
-  grid-template-columns: 1fr 112px 1fr;
-  gap: 12px;
-  align-items: stretch;
-}
-
-.wd-col {
+/* Mount Topology (Row-Aligned) */
+.wd-mount-rows {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.wd-mount-row-head,
+.wd-mount-row {
+  display: grid;
+  grid-template-columns: 1.15fr 76px 0.95fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.wd-mount-row .wd-box {
+  height: 100%;
+  justify-content: center;
 }
 
 .wd-col-title {
@@ -321,7 +330,7 @@ defineProps<{
 }
 
 .wd-box {
-  padding: 11px 13px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--md-card-border);
   background: rgba(124, 92, 255, 0.05);
@@ -335,7 +344,7 @@ defineProps<{
 .wd-box.emerald { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
 
 .wd-box code {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 650;
   word-break: break-all;
   background: transparent;
@@ -343,26 +352,20 @@ defineProps<{
 }
 
 .wd-box span {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--vp-c-text-2);
   line-height: 1.45;
-}
-
-.wd-arrows {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  padding-top: 26px;
-  gap: 10px;
 }
 
 .wd-arr-row {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 0.72rem;
+  text-align: center;
+  font-size: 0.7rem;
   font-weight: 650;
   color: var(--vp-c-text-2);
+  white-space: nowrap;
 }
 
 .wd-arr-row i {
@@ -375,10 +378,10 @@ defineProps<{
 .wd-arr-row.cyan, .wd-arr-row.cyan i { color: #38bdf8; }
 .wd-arr-row.emerald, .wd-arr-row.emerald i { color: #10b981; }
 
-/* 5-Stage Full Pipeline */
+/* 5-Stage Full Pipeline (Balanced Grid for Doc Width) */
 .wd-flow-5 {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 10px;
 }
 
@@ -431,7 +434,7 @@ defineProps<{
 
 .wd-cards-4 {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -555,18 +558,26 @@ defineProps<{
   color: var(--vp-c-text-3);
 }
 
-@media (max-width: 900px) {
-  .wd-flow-5,
-  .wd-cards-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 720px) {
+  .wd-cards-4,
   .wd-cards-3,
-  .wd-split-2,
-  .wd-mount-grid {
+  .wd-split-2 {
     grid-template-columns: 1fr;
   }
-  .wd-arrows {
+  .wd-mount-row-head {
     display: none;
+  }
+  .wd-mount-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .wd-arr-row {
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+  }
+  .wd-arr-row i {
+    transform: rotate(90deg);
   }
 }
 </style>

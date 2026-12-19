@@ -113,7 +113,7 @@ curl -s http://127.0.0.1:8088/health
 
 ### Caddy 示例（自动申请 HTTPS 证书）
 
-```caddy
+```text
 # MoviDock Web 管理面板
 media.example.com {
     reverse_proxy 127.0.0.1:8088
