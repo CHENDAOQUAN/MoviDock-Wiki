@@ -12,7 +12,7 @@ const jsonLdSoftware = JSON.stringify({
   downloadUrl: 'https://hub.docker.com/r/chendaquan/movidock',
   codeRepository: 'https://github.com/CHENDAOQUAN/MoviDock',
   description:
-    'MoviDock 是一款基于 Go 独立开发的 NAS 与自托管媒体服务器全栈自动化平台，整合 115 / CloudDrive2 网盘归档刮削、实时增量 STRM 生成、Emby 协议兼容内置影视引擎（SQLite WAL 百万级大库与 302 直链播放）、Emby 一键迁移、PT 站点 MoviePilot 一键迁移与 AI 排障助手。',
+    'MoviDock 是一款基于 Go 独立开发的 NAS 与自托管媒体服务器全栈自动化平台，整合 115 / CloudDrive2 网盘归档刮削、实时增量 STRM 生成、Emby 协议兼容内置影视引擎（SQLite WAL 百万级大库与 302 直链播放）、Emby 一键迁移、PT 站点管理与 AI 排障助手。',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -55,7 +55,7 @@ export default defineConfig({
       {
         name: 'keywords',
         content:
-          'MoviDock,NAS,影视自动化,STRM,115网盘,CloudDrive2,Emby,内置影视,MoviePilot,PT站点,刮削,绿联NAS,飞牛fnOS,群晖,Docker'
+          'MoviDock,NAS,影视自动化,STRM,115网盘,CloudDrive2,Emby,内置影视,PT站点,刮削,绿联NAS,飞牛fnOS,群晖,Docker'
       }
     ],
     ['meta', { property: 'og:type', content: 'website' }],
@@ -103,7 +103,7 @@ export default defineConfig({
           { text: '归档刮削与自动分类', link: '/workflow/archive' },
           { text: 'STRM 串流与实时增量', link: '/workflow/strm' },
           { text: '内置影视与 Emby 一键迁移', link: '/workflow/builtin-media' },
-          { text: 'PT 站点与 MoviePilot 迁移', link: '/workflow/pt-sites' },
+          { text: 'PT 站点管理与批量迁移', link: '/workflow/pt-sites' },
           { text: 'CloudDrive2 回调与 115 授权', link: '/workflow/clouddrive2-webhook' }
         ]
       },

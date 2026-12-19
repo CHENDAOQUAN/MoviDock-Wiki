@@ -12,10 +12,10 @@
 ## Documentation Pages
 - [Getting Started & Architecture](https://wiki.lblt.com/guide/getting-started): Core modules, ports (8088/8020/8092), and recommended onboarding sequence.
 - [Docker Installation & NAS Mounts](https://wiki.lblt.com/guide/docker-install): Compose templates for UGREEN UGOS Pro, fnOS, Synology, Unraid, Linux, and `:rslave` / path rules.
-- [Archive & Scraping](https://wiki.lblt.com/workflow/archive): 3-step setup, CD2/115/Hardlink modes, MoviePilot NFO `<tmdbid>` matching, and guardrails.
+- [Archive & Scraping](https://wiki.lblt.com/workflow/archive): 3-step setup, CD2/115/Hardlink modes, NFO `<tmdbid>` matching, and guardrails.
 - [STRM Streaming & Real-Time Incremental Sync](https://wiki.lblt.com/workflow/strm): 115 life events, CD2 webhook, series-root `tvshow.nfo`/`poster.jpg` sync, and delete delay confirmation.
 - [Built-in Media Server & Emby Migration](https://wiki.lblt.com/workflow/builtin-media): Port 8020 clients, Read-Only second library vs standalone mode, Emby one-click migration & reuse, cloud MediaInfo.
-- [PT Sites & MoviePilot One-Click Migration](https://wiki.lblt.com/workflow/pt-sites): V1/V2/V3 Token & password+2FA migration, automatic icon cache import, proxy guardrails.
+- [PT Sites & Batch Migration](https://wiki.lblt.com/workflow/pt-sites): Token & password+2FA preview import, automatic icon cache import, proxy guardrails.
 - [CloudDrive2 Webhook & 115 Auth](https://wiki.lblt.com/workflow/clouddrive2-webhook): 115 QR auth, CD2 connection, webhook URL setup.
 - [Environment Variables, Ports & Directories](https://wiki.lblt.com/reference/env-and-ports): Full env var table, `/app/data`, `/app/config`, `/strm`, backup/restore.
 - [Troubleshooting](https://wiki.lblt.com/reference/troubleshooting): Missing posters, 302 playback, high RAM/CPU, stuck archive candidates, PT site icons.

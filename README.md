@@ -4,7 +4,7 @@ MoviDock 官方品牌站点与使用文档（部署地址：`https://wiki.lblt.c
 
 - 品牌官网首页与全链路工作流展示
 - 交互式 Docker Compose 生成器（适配绿联 UGOS Pro / 飞牛 fnOS / 群晖 DSM / Unraid / 通用 Linux）
-- 归档刮削、STRM 实时增量、内置影视与 Emby 迁移、PT 站点 MoviePilot 一键迁移、CloudDrive2 Webhook、运维排错与版本日志
+- 归档刮削、STRM 实时增量、内置影视与 Emby 迁移、PT 站点管理与批量迁移、CloudDrive2 Webhook、运维排错与版本日志
 
 ## 本地开发与构建
 

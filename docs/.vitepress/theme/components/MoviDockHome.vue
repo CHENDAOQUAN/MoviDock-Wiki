@@ -4,10 +4,12 @@ import { ref, computed } from 'vue'
 type ShowcaseTabId = 'builtin' | 'archive' | 'strm' | 'ptsites'
 type NasPresetId = 'generic' | 'ugreen' | 'fnos' | 'synology'
 type BuiltinModeId = 'readonly' | 'standalone'
+type PosterGenreId = 'all' | 'drama' | 'scifi' | 'anime'
 
 const activeTab = ref<ShowcaseTabId>('builtin')
 const activeNas = ref<NasPresetId>('generic')
 const builtinMode = ref<BuiltinModeId>('readonly')
+const activeGenre = ref<PosterGenreId>('all')
 const copied = ref(false)
 
 const showcaseTabs: Array<{
@@ -37,63 +39,55 @@ const showcaseTabs: Array<{
   {
     id: 'ptsites',
     label: 'PT 站点管理',
-    badge: 'MP 直迁',
-    desc: '全版本兼容 MoviePilot V1 / V2 / V3 两步预览迁移凭证、RSS、流量统计与站点图标。'
+    badge: '批量迁移',
+    desc: '支持 Cookie 与 API 双鉴权管理、流量统计、自动签到，并支持从已有站点工具两步预览导入凭证与原站图标。'
   }
 ]
 
-const posterItems = [
-  {
-    title: '星际远航：深空纪元',
-    year: '2025',
-    rating: '9.3',
-    ep: '16',
-    quality: '4K DV',
-    category: '科幻剧集',
-    gradient: 'linear-gradient(155deg, #1e1b4b 0%, #312e81 36%, #0ea5e9 88%, #020617 100%)',
-    orb: 'radial-gradient(circle at 72% 28%, rgba(56, 189, 248, 0.72), transparent 52%)'
-  },
-  {
-    title: '长安夜行录',
-    year: '2026',
-    rating: '8.9',
-    ep: '32',
-    quality: '4K HDR',
-    category: '华语剧集',
-    gradient: 'linear-gradient(155deg, #2e1065 0%, #581c87 38%, #f59e0b 92%, #0c0a09 100%)',
-    orb: 'radial-gradient(circle at 30% 24%, rgba(251, 191, 36, 0.65), transparent 50%)'
-  },
-  {
-    title: '苍穹之下 · 终章',
-    year: '2025',
-    rating: '9.5',
-    ep: '24',
-    quality: '4K Remux',
-    category: '国漫番剧',
-    gradient: 'linear-gradient(155deg, #064e3b 0%, #0f766e 40%, #22d3ee 86%, #020617 100%)',
-    orb: 'radial-gradient(circle at 65% 32%, rgba(45, 212, 191, 0.7), transparent 52%)'
-  },
-  {
-    title: '极境追踪：冰原档案',
-    year: '2026',
-    rating: '9.1',
-    ep: '8',
-    quality: '4K Atmos',
-    category: '高分纪录片',
-    gradient: 'linear-gradient(155deg, #0f172a 0%, #1d4ed8 46%, #818cf8 88%, #020617 100%)',
-    orb: 'radial-gradient(circle at 50% 22%, rgba(165, 180, 252, 0.68), transparent 52%)'
-  },
-  {
-    title: '霓虹回声 2099',
-    year: '2025',
-    rating: '8.8',
-    ep: '12',
-    quality: '4K DV',
-    category: '日韩剧集',
-    gradient: 'linear-gradient(155deg, #4a044e 0%, #86198f 42%, #ec4899 88%, #09090b 100%)',
-    orb: 'radial-gradient(circle at 68% 30%, rgba(244, 114, 182, 0.72), transparent 50%)'
-  }
+const posterGenres: Array<{ id: PosterGenreId; label: string }> = [
+  { id: 'all', label: '豆瓣 Top 250' },
+  { id: 'drama', label: '经典剧情' },
+  { id: 'scifi', label: '科幻 / 悬疑' },
+  { id: 'anime', label: '高分动画' }
 ]
+
+const posterItems: Array<{
+  rank: number
+  title: string
+  year: string
+  rating: string
+  quality: string
+  category: string
+  genre: Exclude<PosterGenreId, 'all'>
+  poster: string
+}> = [
+  { rank: 1, title: '肖申克的救赎', year: '1994', rating: '9.7', quality: '4K HDR', category: '剧情', genre: 'drama', poster: '/posters/top01.jpg' },
+  { rank: 2, title: '霸王别姬', year: '1993', rating: '9.6', quality: '4K Remux', category: '剧情', genre: 'drama', poster: '/posters/top02.jpg' },
+  { rank: 3, title: '泰坦尼克号', year: '1997', rating: '9.5', quality: '4K DV', category: '剧情', genre: 'drama', poster: '/posters/top03.jpg' },
+  { rank: 4, title: '阿甘正传', year: '1994', rating: '9.5', quality: '4K DV', category: '剧情', genre: 'drama', poster: '/posters/top04.jpg' },
+  { rank: 5, title: '千与千寻', year: '2001', rating: '9.4', quality: '4K Remux', category: '动画', genre: 'anime', poster: '/posters/top05.jpg' },
+  { rank: 6, title: '星际穿越', year: '2014', rating: '9.4', quality: '4K IMAX', category: '科幻', genre: 'scifi', poster: '/posters/top06.jpg' },
+  { rank: 7, title: '美丽人生', year: '1997', rating: '9.5', quality: '4K HDR', category: '剧情', genre: 'drama', poster: '/posters/top07.jpg' },
+  { rank: 8, title: '这个杀手不太冷', year: '1994', rating: '9.4', quality: '4K Remux', category: '犯罪', genre: 'scifi', poster: '/posters/top08.jpg' },
+  { rank: 9, title: '盗梦空间', year: '2010', rating: '9.4', quality: '4K DV', category: '科幻', genre: 'scifi', poster: '/posters/top09.jpg' },
+  { rank: 10, title: '楚门的世界', year: '1998', rating: '9.4', quality: '4K HDR', category: '科幻', genre: 'scifi', poster: '/posters/top10.jpg' },
+  { rank: 11, title: '辛德勒的名单', year: '1993', rating: '9.5', quality: '4K Remux', category: '剧情', genre: 'drama', poster: '/posters/top11.jpg' },
+  { rank: 12, title: '忠犬八公的故事', year: '2009', rating: '9.4', quality: '4K HDR', category: '剧情', genre: 'drama', poster: '/posters/top12.jpg' },
+  { rank: 13, title: '海上钢琴师', year: '1998', rating: '9.3', quality: '4K Remux', category: '剧情', genre: 'drama', poster: '/posters/top13.jpg' },
+  { rank: 14, title: '疯狂动物城', year: '2016', rating: '9.3', quality: '4K DV', category: '动画', genre: 'anime', poster: '/posters/top14.jpg' },
+  { rank: 15, title: '三傻大闹宝莱坞', year: '2009', rating: '9.2', quality: '4K HDR', category: '剧情', genre: 'drama', poster: '/posters/top15.jpg' },
+  { rank: 16, title: '机器人总动员', year: '2008', rating: '9.3', quality: '4K DV', category: '动画', genre: 'anime', poster: '/posters/top16.jpg' },
+  { rank: 17, title: '放牛班的春天', year: '2004', rating: '9.3', quality: '4K HDR', category: '剧情', genre: 'drama', poster: '/posters/top17.jpg' },
+  { rank: 18, title: '控方证人', year: '1957', rating: '9.6', quality: '4K Remux', category: '悬疑', genre: 'scifi', poster: '/posters/top18.jpg' },
+  { rank: 19, title: '无间道', year: '2002', rating: '9.3', quality: '4K Remux', category: '悬疑', genre: 'scifi', poster: '/posters/top19.jpg' },
+  { rank: 20, title: '寻梦环游记', year: '2017', rating: '9.1', quality: '4K DV', category: '动画', genre: 'anime', poster: '/posters/top20.jpg' }
+]
+
+const filteredPosters = computed(() =>
+  activeGenre.value === 'all'
+    ? posterItems
+    : posterItems.filter((item) => item.genre === activeGenre.value)
+)
 
 const strmEvents = [
   {
@@ -163,7 +157,7 @@ const pipelineStages = [
     num: '01',
     title: '入库来源',
     tag: '115 / CD2 / PT',
-    desc: '115 秒传转存、MoviePilot 下载自动上传，或本地 PT 硬盘无损保种。'
+    desc: '115 秒传转存、PT 订阅自动下载上传，或本地硬盘无损硬链接保种。'
   },
   {
     num: '02',
@@ -198,8 +192,8 @@ const marqueeRow1 = [
   'Hills',
   'Yamby',
   'Emby',
-  'Jellyfin',
-  'Apple TV',
+  'Apple TV 4K',
+  '4K HDR / DV',
   'TMDB',
   'Telegram Bot'
 ]
@@ -207,7 +201,7 @@ const marqueeRow1 = [
 const marqueeRow2 = [
   '115 网盘',
   'CloudDrive2',
-  'MoviePilot V1/V2/V3',
+  '302 满速直链',
   'qBittorrent',
   '绿联 UGOS Pro',
   '飞牛 fnOS',
@@ -502,7 +496,7 @@ function handleCardSpotlight(e: MouseEvent) {
                   <div class="md-pane-head">
                     <div>
                       <div class="md-pane-eyebrow">BUILTIN MEDIA ENGINE · PORT 8020</div>
-                      <h3 class="md-pane-title">最新入库 · 海报墙秒开预览</h3>
+                      <h3 class="md-pane-title">内置影视海报墙 · 豆瓣 Top 250 精选预览</h3>
                     </div>
                     <div class="md-pane-pills">
                       <span class="md-chip purple">152,304 集已索引</span>
@@ -510,29 +504,51 @@ function handleCardSpotlight(e: MouseEvent) {
                     </div>
                   </div>
 
-                  <div class="md-poster-grid">
-                    <div v-for="item in posterItems" :key="item.title" class="md-poster-card">
-                      <div class="md-poster-art" :style="{ background: item.gradient }">
-                        <div class="md-poster-orb" :style="{ background: item.orb }"></div>
-                        <div class="md-poster-top">
-                          <span class="md-poster-rating">★ {{ item.rating }}</span>
-                          <span class="md-poster-ep">{{ item.ep }}</span>
+                  <div class="md-poster-toolbar">
+                    <div class="md-genre-pills" role="group" aria-label="海报分类筛选">
+                      <button
+                        v-for="g in posterGenres"
+                        :key="g.id"
+                        type="button"
+                        class="md-genre-btn"
+                        :class="{ active: activeGenre === g.id }"
+                        @click="activeGenre = g.id"
+                      >
+                        {{ g.label }}
+                      </button>
+                    </div>
+                    <span class="md-scroll-hint">↕ 支持向下滑动预览（共 {{ filteredPosters.length }} 部）</span>
+                  </div>
+
+                  <div class="md-poster-wall-wrap">
+                    <div class="md-poster-scroll">
+                      <div class="md-poster-grid">
+                        <div v-for="item in filteredPosters" :key="item.rank" class="md-poster-card">
+                          <div class="md-poster-art">
+                            <img :src="item.poster" :alt="item.title" class="md-poster-img" loading="lazy" />
+                            <div class="md-poster-scrim"></div>
+                            <div class="md-poster-top">
+                              <span class="md-poster-rating">★ {{ item.rating }}</span>
+                              <span class="md-poster-rank">#{{ item.rank }}</span>
+                            </div>
+                            <div class="md-poster-play">
+                              <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
+                              </svg>
+                            </div>
+                            <div class="md-poster-bottom">
+                              <span class="md-poster-quality">{{ item.quality }}</span>
+                              <span class="md-poster-cat">{{ item.category }}</span>
+                            </div>
+                          </div>
+                          <div class="md-poster-meta">
+                            <div class="md-poster-name" :title="item.title">{{ item.title }}</div>
+                            <div class="md-poster-year">{{ item.year }} · 302 直链</div>
+                          </div>
                         </div>
-                        <div class="md-poster-play">
-                          <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
-                          </svg>
-                        </div>
-                        <div class="md-poster-bottom">
-                          <span class="md-poster-quality">{{ item.quality }}</span>
-                          <span class="md-poster-cat">{{ item.category }}</span>
-                        </div>
-                      </div>
-                      <div class="md-poster-meta">
-                        <div class="md-poster-name">{{ item.title }}</div>
-                        <div class="md-poster-year">{{ item.year }} · 302 直链</div>
                       </div>
                     </div>
+                    <div class="md-poster-fade" aria-hidden="true"></div>
                   </div>
 
                   <div class="md-client-strip">
@@ -626,8 +642,8 @@ function handleCardSpotlight(e: MouseEvent) {
                 <div v-else class="md-canvas-pane">
                   <div class="md-pane-head">
                     <div>
-                      <div class="md-pane-eyebrow">PT SITE MANAGER · MOVIEPILOT IMPORT</div>
-                      <h3 class="md-pane-title">MoviePilot V1 / V2 / V3 一键迁移站点与图标</h3>
+                      <div class="md-pane-eyebrow">PT SITE MANAGER · ONE-CLICK IMPORT</div>
+                      <h3 class="md-pane-title">PT 站点统一管理、批量迁移与图标缓存</h3>
                     </div>
                     <div class="md-pane-pills">
                       <span class="md-chip purple">支持 2FA 两步验证</span>
@@ -767,8 +783,8 @@ function handleCardSpotlight(e: MouseEvent) {
                 <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.5" />
               </svg>
             </div>
-            <h3>PT 站点一键直迁</h3>
-            <p>全版本兼容 MoviePilot V1/V2/V3，支持 API 令牌或账密 + 2FA 预览迁移，自动缓存站点图标并提供代理安全护栏。</p>
+            <h3>PT 站点管理与批量迁移</h3>
+            <p>支持 Cookie / API 双鉴权管理与实时流量统计，提供两步预览批量导入已有站点凭证、RSS 与原站图标缓存，自带代理安全护栏。</p>
             <a href="/workflow/pt-sites" class="md-bento-link">查看迁移指南 →</a>
           </div>
 
@@ -879,7 +895,7 @@ function handleCardSpotlight(e: MouseEvent) {
             </p>
             <ul class="md-deploy-checks">
               <li>自动适配 <strong>linux/amd64</strong> 与 <strong>linux/arm64</strong>（树莓派 / ARM NAS 同样原生运行）</li>
-              <li>内置引导式场景向导，已有 Emby / CloudDrive2 / MoviePilot 环境可直接复用</li>
+              <li>内置引导式场景向导，已有 Emby / CloudDrive2 环境可直接复用</li>
               <li>需要自定义端口、挂载路径？使用文档内的交互式生成器一键生成</li>
             </ul>
             <div class="md-deploy-links">
@@ -1600,12 +1616,96 @@ function handleCardSpotlight(e: MouseEvent) {
   border: 1px solid rgba(56, 189, 248, 0.34);
 }
 
-/* Poster Wall inside Showcase */
+/* Poster Wall inside Showcase (Scrollable Real Posters) */
+.md-poster-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.md-genre-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.md-genre-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.md-genre-btn:hover {
+  color: #f8fafc;
+  border-color: rgba(139, 110, 255, 0.45);
+}
+
+.md-genre-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.85), rgba(79, 70, 229, 0.85));
+  border-color: rgba(196, 181, 253, 0.55);
+}
+
+.md-scroll-hint {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.md-poster-wall-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.md-poster-scroll {
+  max-height: 430px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 8px 28px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 110, 255, 0.5) rgba(255, 255, 255, 0.04);
+}
+
+.md-poster-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.md-poster-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.md-poster-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 110, 255, 0.55);
+  border-radius: 999px;
+}
+
+.md-poster-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.85);
+}
+
+.md-poster-fade {
+  position: absolute;
+  left: 0;
+  right: 8px;
+  bottom: 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(9, 12, 24, 0) 0%, rgba(9, 12, 24, 0.96) 100%);
+  pointer-events: none;
+}
+
 .md-poster-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 18px;
 }
 
 .md-poster-card {
@@ -1617,24 +1717,42 @@ function handleCardSpotlight(e: MouseEvent) {
   aspect-ratio: 2 / 3;
   border-radius: 13px;
   overflow: hidden;
-  padding: 10px;
+  padding: 9px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  background: #14192e;
   border: 1px solid rgba(255, 255, 255, 0.14);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.md-poster-card:hover .md-poster-art {
-  transform: translateY(-4px) scale(1.02);
-  border-color: rgba(167, 139, 250, 0.72);
-  box-shadow: 0 18px 34px -10px rgba(124, 92, 255, 0.48);
-}
-
-.md-poster-orb {
+.md-poster-img {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.md-poster-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 18, 0.62) 0%, rgba(5, 8, 18, 0.05) 34%, rgba(5, 8, 18, 0.08) 64%, rgba(5, 8, 18, 0.78) 100%);
   pointer-events: none;
+  z-index: 1;
+}
+
+.md-poster-card:hover .md-poster-art {
+  transform: translateY(-4px);
+  border-color: rgba(167, 139, 250, 0.8);
+  box-shadow: 0 18px 34px -10px rgba(124, 92, 255, 0.52);
+}
+
+.md-poster-card:hover .md-poster-img {
+  transform: scale(1.06);
 }
 
 .md-poster-top,
@@ -1648,27 +1766,22 @@ function handleCardSpotlight(e: MouseEvent) {
 }
 
 .md-poster-rating {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.68rem;
+  font-weight: 750;
   padding: 2px 6px;
   border-radius: 6px;
-  background: rgba(0, 0, 0, 0.52);
+  background: rgba(5, 8, 18, 0.72);
   color: #fbbf24;
   backdrop-filter: blur(6px);
 }
 
-.md-poster-ep {
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  background: #10b981;
-  color: #022c22;
+.md-poster-rank {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  font-weight: 750;
+  background: rgba(124, 92, 255, 0.85);
+  color: #ffffff;
 }
 
 .md-poster-play {
@@ -1681,12 +1794,13 @@ function handleCardSpotlight(e: MouseEvent) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   color: #fff;
   backdrop-filter: blur(8px);
-  opacity: 0.72;
-  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+  opacity: 0;
+  transform: scale(0.86);
+  transition: transform 0.22s ease, opacity 0.22s ease, background 0.22s ease;
 }
 
 .md-poster-play svg {
@@ -1697,8 +1811,8 @@ function handleCardSpotlight(e: MouseEvent) {
 
 .md-poster-card:hover .md-poster-play {
   opacity: 1;
-  transform: scale(1.1);
-  background: rgba(124, 92, 255, 0.85);
+  transform: scale(1);
+  background: rgba(124, 92, 255, 0.9);
 }
 
 .md-poster-quality {

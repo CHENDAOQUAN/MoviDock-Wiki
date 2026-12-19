@@ -84,11 +84,11 @@ When helping a user configure, migrate, or troubleshoot MoviDock, ALWAYS follow 
    - In v0.0.82+, Emby reuse hydrates full metadata before diffing (skipping already-complete items in seconds), prioritizes missing-poster items first, avoids Series category-folder collisions, and automatically schedules bounded delayed retries (45s / 90s, max 2) if incremental auto-reuse raced ahead of Emby's TMDB scrape.
 4. Also enable `metadataEnabled`, `metadataSourceSync`, and `webhookMetadata` on all STRM tasks so `/strm` always receives show-root `tvshow.nfo` and `poster.jpg` directly from CD2.
 
-### Scenario C: Migrating PT Sites from MoviePilot (V1 / V2 / V3)
-1. Open `/sites` -> click **从 MoviePilot 迁移**.
-2. Enter MoviePilot URL (e.g. `http://<nas-ip>:3000`) and either API Token (`设定 → 系统 → 基础设置 → API 令牌`) or temporary admin username/password (+ 2FA if enabled).
-3. Preview (`POST /api/sites/import/moviepilot/preview`) -> confirm site list & conflict mode (`skip` or `overwrite`) -> Apply (`POST /api/sites/import/moviepilot/apply`).
-4. In v0.0.82+, migration automatically imports cached site icons from MoviePilot `/api/v1/site/icon/{id}` into MoviDock's `pt-site-logos` cache, so icons display even for Cloudflare/proxy-gated sites.
+### Scenario C: Batch Migrating Existing PT Sites
+1. Open `/sites` -> click **一键迁移站点**.
+2. Enter source service URL (e.g. `http://<nas-ip>:3000`) and either API Token or temporary admin username/password (+ 2FA if enabled).
+3. Preview -> confirm site list & conflict mode (`skip` or `overwrite`) -> Apply.
+4. In v0.0.82+, migration automatically imports cached site icons into MoviDock's `pt-site-logos` cache, so icons display even for proxy-gated sites.
 5. Guardrail: if some sites require proxy, configure MoviDock's system proxy first, then enable `preserveProxy` during migration (or edit individual sites afterward).
 
 ### Scenario D: Local Hard Drive + PT Seeding
@@ -107,8 +107,8 @@ When helping a user configure, migrate, or troubleshoot MoviDock, ALWAYS follow 
   4. If libraries are in `只读模式`, verify `/builtin-media?view=metadata` has global Emby reuse enabled and trigger one reuse pass.
 - **PT sites show default MoviDock logo**:
   1. Upgrade to `>= v0.0.82`.
-  2. Click "测试连接" (fills `logoUrl` for reachable sites) or re-run MoviePilot migration in `overwrite` mode to import MP's cached icons for all sites.
-- **Archive stuck in 待处理中心 for MoviePilot files**:
+  2. Click "测试连接" (fills `logoUrl` for reachable sites) or re-run batch site migration in `overwrite` mode to import cached icons for all sites.
+- **Archive stuck in 待处理中心 for trailing-dash filenames**:
   1. Upgrade to `>= v0.0.81` (strips trailing `-` and reads sidecar NFO `<tmdbid>`).
   2. Confirm the stuck item with exact TMDB ID in Pending Review.
 - **High idle RAM / CPU**:
