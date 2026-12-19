@@ -12,7 +12,6 @@
 ## Documentation Pages
 - [Getting Started & Architecture](https://wiki.lblt.com/guide/getting-started): Core modules, ports (8088/8020/8092), and recommended onboarding sequence.
 - [Docker Installation & NAS Mounts](https://wiki.lblt.com/guide/docker-install): Compose templates for UGREEN UGOS Pro, fnOS, Synology, Unraid, Linux, and `:rslave` / path rules.
-- [AI Guided Setup](https://wiki.lblt.com/guide/ai-setup): How AI assistants should collaborate safely with users to configure MoviDock.
 - [Archive & Scraping](https://wiki.lblt.com/workflow/archive): 3-step setup, CD2/115/Hardlink modes, MoviePilot NFO `<tmdbid>` matching, and guardrails.
 - [STRM Streaming & Real-Time Incremental Sync](https://wiki.lblt.com/workflow/strm): 115 life events, CD2 webhook, series-root `tvshow.nfo`/`poster.jpg` sync, and delete delay confirmation.
 - [Built-in Media Server & Emby Migration](https://wiki.lblt.com/workflow/builtin-media): Port 8020 clients, Read-Only second library vs standalone mode, Emby one-click migration & reuse, cloud MediaInfo.

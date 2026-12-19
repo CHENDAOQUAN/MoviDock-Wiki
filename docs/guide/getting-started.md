@@ -32,7 +32,5 @@
 ## 推荐上手顺序（新手 10 分钟跑通）
 
 1. **[Docker 部署与 NAS 挂载](/guide/docker-install)**：用交互式生成器复制 `compose.yaml`，跑起容器并创建管理员账号。
-2. **选一条配置路线**：
-   - **想让 AI 全程帮配** → 直接去 [AI 全程代布置](/guide/ai-setup)，复制指令发给你的 AI 助手；
-   - **自己手动点选** → 按顺序完成 [CloudDrive2 与 115 授权](/workflow/clouddrive2-webhook) → [归档刮削](/workflow/archive) → [STRM 串流](/workflow/strm) → [内置影视 / Emby 迁移](/workflow/builtin-media)。
+2. **串联核心链路**：按顺序完成 [CloudDrive2 与 115 授权](/workflow/clouddrive2-webhook) → [归档刮削](/workflow/archive) → [STRM 串流](/workflow/strm) → [内置影视 / Emby 迁移](/workflow/builtin-media)。
 3. **已有 MoviePilot**：去 [站点管理](/workflow/pt-sites) 点「从 MoviePilot 一键迁移」，10 秒带入全部站点凭证与图标。

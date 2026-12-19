@@ -26,7 +26,6 @@ export default defineConfig({
       { text: '快速开始', link: '/guide/getting-started' },
       { text: '部署安装', link: '/guide/docker-install' },
       { text: '核心教程', link: '/workflow/archive' },
-      { text: 'AI 代布置', link: '/guide/ai-setup' },
       { text: '排错速查', link: '/reference/troubleshooting' },
       {
         text: 'v0.0.82',
@@ -43,8 +42,7 @@ export default defineConfig({
         text: '入门指南',
         items: [
           { text: '产品简介与架构总览', link: '/guide/getting-started' },
-          { text: 'Docker 部署与 NAS 挂载', link: '/guide/docker-install' },
-          { text: 'AI 全程代布置（推荐）', link: '/guide/ai-setup' }
+          { text: 'Docker 部署与 NAS 挂载', link: '/guide/docker-install' }
         ]
       },
       {
@@ -104,7 +102,7 @@ export default defineConfig({
     sidebarMenuLabel: '目录',
     darkModeSwitchLabel: '主题切换',
     footer: {
-      message: '基于 Go 独立开发的 NAS 影视自动化平台 · 文档支持 <a href="/llms.txt">llms.txt</a> 与 <a href="/llms-full.txt">AI 直读</a>',
+      message: '基于 Go 独立开发的 NAS 影视自动化与内置媒体平台',
       copyright: 'MoviDock · <a href="https://t.me/MoviDock" target="_blank">Telegram 交流群</a> · <a href="https://hub.docker.com/r/chendaquan/movidock" target="_blank">Docker Hub</a>'
     }
   }
