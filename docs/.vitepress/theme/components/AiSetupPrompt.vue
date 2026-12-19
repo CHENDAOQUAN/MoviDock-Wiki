@@ -110,7 +110,7 @@ async function copyPrompt() {
     </div>
 
     <div class="md-code-wrap">
-      <pre class="md-code-pre"><code>{{ promptText }}</code></pre>
+      <pre class="md-code-pre" style="white-space: pre-wrap; word-break: break-word;"><code>{{ promptText }}</code></pre>
     </div>
 
     <div class="md-tip-row">

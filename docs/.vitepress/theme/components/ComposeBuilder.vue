@@ -148,7 +148,7 @@ async function copyYaml() {
         <label>宿主机本地媒体目录 → /media</label>
         <input v-model="mediaRoot" type="text" />
       </div>
-      <div v-if="withCD2" class="md-field">
+      <div v-if="withCD2" class="md-field" style="grid-column: 1 / -1;">
         <label>CloudDrive2 挂载目录 → /CloudNAS:rslave</label>
         <input v-model="cd2Root" type="text" />
       </div>
