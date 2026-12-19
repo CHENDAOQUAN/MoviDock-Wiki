@@ -24,7 +24,7 @@ const showcaseTabs: Array<{
   },
   {
     id: 'archive',
-    label: '防呆归档刮削',
+    label: '智能归档刮削',
     badge: '3 步向导',
     desc: '115 / CloudDrive2 / 本地保种一键场景预设，TMDB + NFO 智能二级分类与洗版保护。'
   },
@@ -167,7 +167,7 @@ const pipelineStages = [
   },
   {
     num: '02',
-    title: '防呆归档刮削',
+    title: '智能归档刮削',
     tag: 'TMDB + NFO',
     desc: '实时事件触发识别，按二级分类精准命名整理，内置洗版权重安全护栏。'
   },
@@ -550,7 +550,7 @@ function handleCardSpotlight(e: MouseEvent) {
                 <div v-else-if="activeTab === 'archive'" class="md-canvas-pane">
                   <div class="md-pane-head">
                     <div>
-                      <div class="md-pane-eyebrow">FOOLPROOF ARCHIVE · 3-STEP WIZARD</div>
+                      <div class="md-pane-eyebrow">SMART ARCHIVE · 3-STEP WIZARD</div>
                       <h3 class="md-pane-title">归档刮削与自动二级分类</h3>
                     </div>
                     <div class="md-pane-pills">
@@ -576,8 +576,8 @@ function handleCardSpotlight(e: MouseEvent) {
                     </div>
                     <div class="md-preset-mini">
                       <div class="md-preset-mini-top">
-                        <strong>115 直连整理（免 CD2）</strong>
-                        <span class="md-mini-badge cyan">已授权</span>
+                        <strong>115 直连整理</strong>
+                        <span class="md-mini-badge cyan">免 CD2</span>
                       </div>
                       <p>115 生活事件实时发现 + 定时兜底 · 独立直链签名 STRM</p>
                     </div>
@@ -680,7 +680,7 @@ function handleCardSpotlight(e: MouseEvent) {
         <div class="md-section-header">
           <span class="md-eyebrow">ALL-IN-ONE ARCHITECTURE</span>
           <h2 class="md-section-title">不止是一个工具，而是一整套私人影院底座</h2>
-          <p class="md-section-sub">把原本需要 4~5 个繁重容器拼接的链路，浓缩进一个轻量、可控、防呆的 Go 应用。</p>
+          <p class="md-section-sub">把原本需要 4~5 个繁重容器拼接的链路，浓缩进一个轻量、可控、开箱即用的 Go 应用。</p>
         </div>
 
         <div class="md-bento-grid">
@@ -754,8 +754,8 @@ function handleCardSpotlight(e: MouseEvent) {
                 <path d="M9 13l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
-            <h3>防呆归档刮削</h3>
-            <p>3 步新手场景向导，同时识别 TMDB 与已有 NFO，自动二级分类、多季识别，并内置洗版权重与不删原文件底线保护。</p>
+            <h3>智能归档刮削</h3>
+            <p>3 步引导式场景向导，同时识别 TMDB 与已有 NFO，自动二级分类、多季识别，并内置洗版权重与不删原文件底线保护。</p>
             <a href="/workflow/archive" class="md-bento-link">查看归档工作流 →</a>
           </div>
 
@@ -768,7 +768,7 @@ function handleCardSpotlight(e: MouseEvent) {
               </svg>
             </div>
             <h3>PT 站点一键直迁</h3>
-            <p>全版本兼容 MoviePilot V1/V2/V3，支持 API 令牌或账密 + 2FA 预览迁移，自动缓存站点图标并提供代理防坑护栏。</p>
+            <p>全版本兼容 MoviePilot V1/V2/V3，支持 API 令牌或账密 + 2FA 预览迁移，自动缓存站点图标并提供代理安全护栏。</p>
             <a href="/workflow/pt-sites" class="md-bento-link">查看迁移指南 →</a>
           </div>
 
@@ -879,7 +879,7 @@ function handleCardSpotlight(e: MouseEvent) {
             </p>
             <ul class="md-deploy-checks">
               <li>自动适配 <strong>linux/amd64</strong> 与 <strong>linux/arm64</strong>（树莓派 / ARM NAS 同样原生运行）</li>
-              <li>内置防呆场景向导，已有 Emby / CloudDrive2 / MoviePilot 环境可直接复用</li>
+              <li>内置引导式场景向导，已有 Emby / CloudDrive2 / MoviePilot 环境可直接复用</li>
               <li>需要自定义端口、挂载路径？使用文档内的交互式生成器一键生成</li>
             </ul>
             <div class="md-deploy-links">
@@ -1800,10 +1800,12 @@ function handleCardSpotlight(e: MouseEvent) {
 
 .md-mini-badge {
   font-size: 0.68rem;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.2);
   color: #6ee7b7;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .md-mini-badge.slate {
