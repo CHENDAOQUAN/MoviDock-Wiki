@@ -26,6 +26,24 @@ const activeGenre = ref<PosterGenreId>('all')
 const selectedPoster = ref<PosterItem | null>(null)
 const copied = ref(false)
 const heroSpot = ref({ x: 50, y: 32 })
+const wordmarkActive = ref(false)
+const wordmarkPos = ref({ x: 50, y: 50, hue: 255 })
+
+function handleWordmarkMove(e: MouseEvent) {
+  const el = e.currentTarget as HTMLElement | null
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  const px = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100))
+  const py = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100))
+  // Smoothly sweep hue across violet (255) -> magenta (325) -> cyan (195) as pointer glides across
+  const hue = Math.round(210 + (px / 100) * 165) % 360
+  wordmarkActive.value = true
+  wordmarkPos.value = { x: Number(px.toFixed(1)), y: Number(py.toFixed(1)), hue }
+}
+
+function handleWordmarkLeave() {
+  wordmarkActive.value = false
+}
 
 const showcaseTabs: Array<{
   id: ShowcaseTabId
@@ -458,7 +476,18 @@ function handleCardSpotlight(e: MouseEvent) {
         </div>
 
         <h1 class="md-hero-title">
-          <span class="md-hero-wordmark">MoviDock</span>
+          <span
+            class="md-hero-wordmark"
+            :class="{ 'is-hovered': wordmarkActive }"
+            :style="{
+              '--wx': wordmarkPos.x + '%',
+              '--wy': wordmarkPos.y + '%',
+              '--whue': wordmarkPos.hue
+            }"
+            @mouseenter="handleWordmarkMove"
+            @mousemove="handleWordmarkMove"
+            @mouseleave="handleWordmarkLeave"
+          >MoviDock</span>
           <span class="md-hero-headline">下一代全栈 NAS 影视自动化与内置媒体平台</span>
         </h1>
 
@@ -1422,20 +1451,73 @@ function handleCardSpotlight(e: MouseEvent) {
 }
 
 .md-hero-wordmark {
+  display: inline-block;
   font-size: clamp(3rem, 5.4vw, 5.6rem);
   font-weight: 900;
-  background: linear-gradient(112deg, #ffffff 0%, #e9d5ff 24%, #8b6eff 52%, #38bdf8 80%, #e0f2fe 100%);
-  background-size: 220% auto;
+  padding: 0 6px;
+  cursor: pointer;
+  user-select: none;
+  background-image: linear-gradient(
+    112deg,
+    #ffffff 0%,
+    #e9d5ff 18%,
+    #a855f7 34%,
+    #38bdf8 52%,
+    #f472b6 68%,
+    #8b6eff 84%,
+    #38bdf8 100%
+  );
+  background-size: 260% 100%;
+  background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 8px 32px rgba(124, 92, 255, 0.28));
-  animation: shimmerGrad 7s linear infinite;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  animation: wordmarkEnterSweep 1.85s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
 }
 
-@keyframes shimmerGrad {
-  0% { background-position: 0% center; }
-  100% { background-position: 220% center; }
+.md-hero-wordmark.is-hovered {
+  animation: none;
+  transform: scale(1.03);
+  background-image:
+    radial-gradient(
+      170px circle at var(--wx, 50%) var(--wy, 50%),
+      #ffffff 0%,
+      #38bdf8 26%,
+      #f472b6 54%,
+      rgba(139, 110, 255, 0) 82%
+    ),
+    linear-gradient(
+      105deg,
+      hsl(calc(var(--whue, 255) * 1deg), 92%, 72%) 0%,
+      hsl(calc((var(--whue, 255) + 52) * 1deg), 92%, 68%) 48%,
+      hsl(calc((var(--whue, 255) + 115) * 1deg), 94%, 66%) 100%
+    );
+  background-size: 100% 100%, 100% 100%;
+  background-position: center, center;
+  filter: drop-shadow(0 10px 34px hsla(var(--whue, 255), 92%, 64%, 0.48));
+}
+
+@keyframes wordmarkEnterSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 0 rgba(124, 92, 255, 0));
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+    background-position: 55% 50%;
+    filter: drop-shadow(0 14px 44px rgba(56, 189, 248, 0.55));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    background-position: 0% 50%;
+    filter: drop-shadow(0 8px 32px rgba(124, 92, 255, 0.28));
+  }
 }
 
 .md-hero-headline {
@@ -2645,11 +2727,39 @@ html:not(.dark) .md-landing .md-logo-halo {
 }
 
 html:not(.dark) .md-landing .md-hero-wordmark {
-  background: linear-gradient(112deg, #1e1b4b 0%, #6d28d9 40%, #0284c7 84%, #4f46e5 100%);
-  background-size: 220% auto;
+  background-image: linear-gradient(
+    112deg,
+    #312e81 0%,
+    #6d28d9 24%,
+    #0284c7 48%,
+    #db2777 68%,
+    #4f46e5 86%,
+    #0ea5e9 100%
+  );
+  background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 6px 20px rgba(109, 40, 217, 0.16));
+  filter: drop-shadow(0 6px 20px rgba(109, 40, 217, 0.18));
+}
+
+html:not(.dark) .md-landing .md-hero-wordmark.is-hovered {
+  background-image:
+    radial-gradient(
+      180px circle at var(--wx, 50%) var(--wy, 50%),
+      #f43f5e 0%,
+      #f59e0b 28%,
+      #06b6d4 58%,
+      rgba(109, 40, 217, 0) 86%
+    ),
+    linear-gradient(
+      105deg,
+      hsl(calc(var(--whue, 255) * 1deg), 84%, 44%) 0%,
+      hsl(calc((var(--whue, 255) + 58) * 1deg), 86%, 46%) 50%,
+      hsl(calc((var(--whue, 255) + 122) * 1deg), 88%, 42%) 100%
+    );
+  background-size: 100% 100%, 100% 100%;
+  background-position: center, center;
+  filter: drop-shadow(0 10px 28px hsla(var(--whue, 255), 88%, 50%, 0.34));
 }
 
 html:not(.dark) .md-landing .md-btn-glass,
