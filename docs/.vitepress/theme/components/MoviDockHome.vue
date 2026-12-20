@@ -146,11 +146,13 @@ function fisherYates(items: PosterItem[]): PosterItem[] {
 const ambientRowA = ref<PosterItem[]>(seededPermute(posterItems, 7, 0))
 const ambientRowB = ref<PosterItem[]>(seededPermute(posterItems, 11, 5))
 const ambientRowC = ref<PosterItem[]>(seededPermute(posterItems, 13, 12))
+const ambientRowD = ref<PosterItem[]>(seededPermute(posterItems, 17, 3))
 
 onMounted(() => {
   ambientRowA.value = fisherYates(posterItems)
   ambientRowB.value = fisherYates(posterItems)
   ambientRowC.value = fisherYates(posterItems)
+  ambientRowD.value = fisherYates(posterItems)
 })
 
 const strmEvents = [
@@ -452,6 +454,14 @@ function handleCardSpotlight(e: MouseEvent) {
           </div>
           <div class="md-cinema-group" aria-hidden="true">
             <img v-for="p in ambientRowC" :key="'hc2-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
+        </div>
+        <div class="md-cinema-strip strip-d">
+          <div class="md-cinema-group">
+            <img v-for="p in ambientRowD" :key="'hd1-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
+          <div class="md-cinema-group" aria-hidden="true">
+            <img v-for="p in ambientRowD" :key="'hd2-' + p.rank" :src="p.poster" alt="" loading="eager" />
           </div>
         </div>
         <div class="md-cinema-vignette"></div>
@@ -1322,14 +1332,18 @@ function handleCardSpotlight(e: MouseEvent) {
   animation: cinemaDriftLeft 132s linear infinite;
 }
 
+.md-cinema-strip.strip-d {
+  display: none;
+}
+
 @keyframes cinemaDriftLeft {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes cinemaDriftRight {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
 
 .md-cinema-vignette {
@@ -2668,26 +2682,43 @@ function handleCardSpotlight(e: MouseEvent) {
   }
 
   .md-hero-cinema-bg {
-    inset: -24px -10vw -12px;
-    gap: 10px;
-    transform: perspective(900px) rotateX(12deg) scale(1.06);
-    opacity: 0.24;
+    inset: -16px -8vw -10px;
+    gap: 12px;
+    transform: perspective(1000px) rotateX(13deg) scale(1.08);
+    opacity: 0.48;
   }
 
   .md-cinema-group {
-    gap: 10px;
-    padding-right: 10px;
+    gap: 11px;
+    padding-right: 11px;
   }
 
   .md-cinema-group img {
-    width: 82px;
-    border-radius: 9px;
+    width: 118px;
+    border-radius: 10px;
+  }
+
+  .md-cinema-strip.strip-a {
+    animation-duration: 54s;
+  }
+
+  .md-cinema-strip.strip-b {
+    animation-duration: 62s;
+  }
+
+  .md-cinema-strip.strip-c {
+    animation-duration: 58s;
+  }
+
+  .md-cinema-strip.strip-d {
+    display: flex;
+    animation: cinemaDriftRight 66s linear infinite;
   }
 
   .md-cinema-vignette {
     background:
-      radial-gradient(ellipse 88% 72% at 50% 44%, rgba(4, 5, 12, 0.96) 0%, rgba(4, 5, 12, 0.84) 54%, rgba(4, 5, 12, 0.44) 84%, rgba(4, 5, 12, 0.72) 100%),
-      linear-gradient(180deg, rgba(4, 5, 12, 0.78) 0%, rgba(4, 5, 12, 0.28) 26%, rgba(4, 5, 12, 0.34) 72%, #04050c 100%);
+      radial-gradient(ellipse 68% 36% at 50% 41%, rgba(4, 5, 12, 0.72) 0%, rgba(4, 5, 12, 0.34) 55%, rgba(4, 5, 12, 0.06) 86%, rgba(4, 5, 12, 0.28) 100%),
+      linear-gradient(180deg, rgba(4, 5, 12, 0.45) 0%, rgba(4, 5, 12, 0.04) 20%, rgba(4, 5, 12, 0.08) 76%, #04050c 100%);
   }
 
   .md-pill-badge {
@@ -2743,13 +2774,19 @@ function handleCardSpotlight(e: MouseEvent) {
     font-size: 1.24rem;
     line-height: 1.32;
     padding: 0 4px;
+    text-shadow: 0 2px 18px rgba(4, 5, 12, 0.85);
   }
 
   .md-hero-subtitle {
-    font-size: 0.88rem;
-    line-height: 1.68;
-    margin-bottom: 20px;
-    padding: 0 2px;
+    font-size: 0.87rem;
+    line-height: 1.66;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(6, 9, 20, 0.62);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     text-wrap: pretty;
   }
 
@@ -3443,13 +3480,23 @@ html:not(.dark) .md-landing .md-cta-banner {
 
 @media (max-width: 680px) {
   html:not(.dark) .md-landing .md-hero-cinema-bg {
-    opacity: 0.22;
+    opacity: 0.5;
   }
 
   html:not(.dark) .md-landing .md-cinema-vignette {
     background:
-      radial-gradient(ellipse 88% 72% at 50% 44%, rgba(244, 246, 252, 0.98) 0%, rgba(244, 246, 252, 0.88) 54%, rgba(244, 246, 252, 0.44) 84%, rgba(244, 246, 252, 0.68) 100%),
-      linear-gradient(180deg, rgba(244, 246, 252, 0.82) 0%, rgba(244, 246, 252, 0.3) 26%, rgba(244, 246, 252, 0.36) 72%, #f4f6fc 100%);
+      radial-gradient(ellipse 68% 36% at 50% 41%, rgba(244, 246, 252, 0.76) 0%, rgba(244, 246, 252, 0.36) 55%, rgba(244, 246, 252, 0.06) 86%, rgba(244, 246, 252, 0.24) 100%),
+      linear-gradient(180deg, rgba(244, 246, 252, 0.48) 0%, rgba(244, 246, 252, 0.04) 20%, rgba(244, 246, 252, 0.08) 76%, #f4f6fc 100%);
+  }
+
+  html:not(.dark) .md-landing .md-hero-headline {
+    text-shadow: 0 1px 14px rgba(244, 246, 252, 0.98), 0 0 28px rgba(244, 246, 252, 0.95);
+  }
+
+  html:not(.dark) .md-landing .md-hero-subtitle {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(99, 102, 241, 0.18);
+    box-shadow: 0 10px 26px -14px rgba(30, 27, 75, 0.18);
   }
 }
 </style>
