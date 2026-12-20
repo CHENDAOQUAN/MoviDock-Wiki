@@ -1442,7 +1442,8 @@ function handleCardSpotlight(e: MouseEvent) {
   font-size: clamp(1.55rem, 2.7vw, 2.9rem);
   font-weight: 800;
   color: var(--ml-text);
-  max-width: 1080px;
+  max-width: 1180px;
+  text-wrap: balance;
 }
 
 .md-hero-subtitle {
@@ -2246,7 +2247,7 @@ function handleCardSpotlight(e: MouseEvent) {
 
 .md-section-header {
   text-align: center;
-  max-width: 780px;
+  max-width: 1120px;
   margin: 0 auto 46px;
 }
 
@@ -2264,16 +2265,23 @@ function handleCardSpotlight(e: MouseEvent) {
 
 .md-section-title {
   margin: 0 0 12px;
-  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.65rem);
   font-weight: 850;
   letter-spacing: -0.024em;
-  line-height: 1.18;
+  line-height: 1.2;
   color: var(--ml-text);
+  text-wrap: balance;
   border: none;
   padding: 0;
 }
 
-.md-section-sub { margin: 0; font-size: clamp(0.98rem, 1.1vw, 1.1rem); line-height: 1.68; color: var(--ml-text-2); }
+.md-section-sub {
+  margin: 0 auto;
+  max-width: 780px;
+  font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+  line-height: 1.68;
+  color: var(--ml-text-2);
+}
 
 /* === SECTION 3: ASYMMETRIC BENTO GRID === */
 .md-bento-grid {
