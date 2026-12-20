@@ -1197,7 +1197,7 @@ function handleCardSpotlight(e: MouseEvent) {
   justify-content: center;
   gap: 18px;
   transform: perspective(1200px) rotateX(16deg) scale(1.12);
-  opacity: 0.22;
+  opacity: 0.42;
   pointer-events: none;
   z-index: 0;
 }
@@ -1213,8 +1213,9 @@ function handleCardSpotlight(e: MouseEvent) {
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 12px;
-  filter: saturate(1.18) brightness(0.76);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  filter: saturate(1.24) contrast(1.06) brightness(0.92);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72);
 }
 
 .md-cinema-strip.strip-a {
@@ -1239,8 +1240,8 @@ function handleCardSpotlight(e: MouseEvent) {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 56% 68% at 50% 48%, rgba(4, 5, 12, 0.94) 0%, rgba(4, 5, 12, 0.68) 54%, rgba(4, 5, 12, 0.34) 82%, rgba(4, 5, 12, 0.88) 100%),
-    linear-gradient(180deg, rgba(4, 5, 12, 0.86) 0%, rgba(4, 5, 12, 0.12) 28%, rgba(4, 5, 12, 0.24) 72%, #04050c 100%);
+    radial-gradient(ellipse 40% 62% at 50% 46%, rgba(4, 5, 12, 0.92) 0%, rgba(4, 5, 12, 0.64) 46%, rgba(4, 5, 12, 0.12) 78%, rgba(4, 5, 12, 0.46) 100%),
+    linear-gradient(180deg, rgba(4, 5, 12, 0.72) 0%, rgba(4, 5, 12, 0.06) 24%, rgba(4, 5, 12, 0.12) 74%, #04050c 100%);
 }
 
 .md-hero-spotlight {
@@ -2538,18 +2539,19 @@ html:not(.dark) .md-landing .md-stars-layer {
 }
 
 html:not(.dark) .md-landing .md-hero-cinema-bg {
-  opacity: 0.16;
+  opacity: 0.44;
 }
 
 html:not(.dark) .md-landing .md-cinema-strip img {
-  filter: saturate(1.1) brightness(0.95);
-  box-shadow: 0 10px 24px rgba(30, 27, 75, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  filter: saturate(1.22) contrast(1.06) brightness(0.98);
+  box-shadow: 0 14px 32px rgba(30, 27, 75, 0.22);
 }
 
 html:not(.dark) .md-landing .md-cinema-vignette {
   background:
-    radial-gradient(ellipse 56% 68% at 50% 48%, rgba(244, 246, 252, 0.96) 0%, rgba(244, 246, 252, 0.78) 54%, rgba(244, 246, 252, 0.42) 82%, rgba(244, 246, 252, 0.92) 100%),
-    linear-gradient(180deg, rgba(244, 246, 252, 0.92) 0%, rgba(244, 246, 252, 0.18) 28%, rgba(244, 246, 252, 0.32) 72%, #f4f6fc 100%);
+    radial-gradient(ellipse 38% 60% at 50% 46%, rgba(244, 246, 252, 0.96) 0%, rgba(244, 246, 252, 0.78) 44%, rgba(244, 246, 252, 0.1) 76%, rgba(244, 246, 252, 0.34) 100%),
+    linear-gradient(180deg, rgba(244, 246, 252, 0.76) 0%, rgba(244, 246, 252, 0.08) 24%, rgba(244, 246, 252, 0.16) 74%, #f4f6fc 100%);
 }
 
 html:not(.dark) .md-landing .md-pill-badge {
