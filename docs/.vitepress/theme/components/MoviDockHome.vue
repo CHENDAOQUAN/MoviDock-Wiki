@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
 type ShowcaseTabId = 'builtin' | 'archive' | 'strm' | 'ptsites'
 type NasPresetId = 'generic' | 'ugreen' | 'fnos' | 'synology'
@@ -86,7 +86,17 @@ const posterItems: PosterItem[] = [
   { rank: 17, title: '放牛班的春天', year: '2004', rating: '9.3', quality: '4K HDR', codec: 'HEVC 10bit · DTS-HD 5.1', bitrate: '46.5 Mbps', category: '剧情', genre: 'drama', poster: '/posters/top17.jpg' },
   { rank: 18, title: '控方证人', year: '1957', rating: '9.6', quality: '4K Remux', codec: 'HEVC 10bit · LPCM Mono', bitrate: '53.4 Mbps', category: '悬疑', genre: 'scifi', poster: '/posters/top18.jpg' },
   { rank: 19, title: '无间道', year: '2002', rating: '9.3', quality: '4K Remux', codec: 'HEVC 10bit · DTS-HD 粤/国', bitrate: '70.6 Mbps', category: '悬疑', genre: 'scifi', poster: '/posters/top19.jpg' },
-  { rank: 20, title: '寻梦环游记', year: '2017', rating: '9.1', quality: '4K DV', codec: 'Dolby Vision · Atmos', bitrate: '59.7 Mbps', category: '动画', genre: 'anime', poster: '/posters/top20.jpg' }
+  { rank: 20, title: '寻梦环游记', year: '2017', rating: '9.1', quality: '4K DV', codec: 'Dolby Vision · Atmos', bitrate: '59.7 Mbps', category: '动画', genre: 'anime', poster: '/posters/top20.jpg' },
+  { rank: 21, title: '大话西游之大圣娶亲', year: '1995', rating: '9.2', quality: '4K Remux', codec: 'HEVC 10bit · DTS-HD 粤/国', bitrate: '64.8 Mbps', category: '奇幻', genre: 'drama', poster: '/posters/top21.jpg' },
+  { rank: 22, title: '熔炉', year: '2011', rating: '9.3', quality: '4K HDR', codec: 'HEVC 10bit · DTS-HD 5.1', bitrate: '51.4 Mbps', category: '剧情', genre: 'drama', poster: '/posters/top22.jpg' },
+  { rank: 23, title: '触不可及', year: '2011', rating: '9.3', quality: '4K HDR', codec: 'HEVC 10bit · DTS-HD 5.1', bitrate: '56.2 Mbps', category: '剧情', genre: 'drama', poster: '/posters/top23.jpg' },
+  { rank: 24, title: '教父', year: '1972', rating: '9.3', quality: '4K DV', codec: 'Dolby Vision · TrueHD 5.1', bitrate: '81.6 Mbps', category: '犯罪', genre: 'scifi', poster: '/posters/top24.jpg' },
+  { rank: 25, title: '哈利·波特与魔法石', year: '2001', rating: '9.2', quality: '4K DV', codec: 'Dolby Vision · DTS:X', bitrate: '74.3 Mbps', category: '奇幻', genre: 'scifi', poster: '/posters/top25.jpg' },
+  { rank: 26, title: '末代皇帝', year: '1987', rating: '9.3', quality: '4K Remux', codec: 'HEVC 10bit · DTS-HD MA', bitrate: '78.9 Mbps', category: '剧情', genre: 'drama', poster: '/posters/top26.jpg' },
+  { rank: 27, title: '当幸福来敲门', year: '2006', rating: '9.1', quality: '4K HDR', codec: 'HEVC 10bit · TrueHD Atmos', bitrate: '58.6 Mbps', category: '剧情', genre: 'drama', poster: '/posters/top27.jpg' },
+  { rank: 28, title: '龙猫', year: '1988', rating: '9.2', quality: '4K Remux', codec: 'HEVC 10bit · DTS-HD 5.1', bitrate: '53.1 Mbps', category: '动画', genre: 'anime', poster: '/posters/top28.jpg' },
+  { rank: 29, title: '活着', year: '1994', rating: '9.3', quality: '4K HDR', codec: 'HEVC 10bit · LPCM 2.0', bitrate: '49.2 Mbps', category: '剧情', genre: 'drama', poster: '/posters/top29.jpg' },
+  { rank: 30, title: '怦然心动', year: '2010', rating: '9.1', quality: '4K HDR', codec: 'HEVC 10bit · DTS-HD 5.1', bitrate: '52.0 Mbps', category: '剧情', genre: 'drama', poster: '/posters/top30.jpg' }
 ]
 
 const filteredPosters = computed(() =>
@@ -95,9 +105,35 @@ const filteredPosters = computed(() =>
     : posterItems.filter((item) => item.genre === activeGenre.value)
 )
 
-// Ambient Hero Poster Strips (full-bleed edge-to-edge cinema atmosphere on ultrawide screens)
-const ambientRowA = [...posterItems.slice(0, 10), ...posterItems.slice(0, 10)]
-const ambientRowB = [...posterItems.slice(10, 20), ...posterItems.slice(10, 20)]
+// Deterministic SSR-safe initial permutations of all 30 posters (re-shuffled randomly on client mount)
+function seededPermute(items: PosterItem[], step: number, offset: number): PosterItem[] {
+  const n = items.length
+  const out: PosterItem[] = []
+  for (let i = 0; i < n; i++) {
+    out.push(items[(offset + i * step) % n])
+  }
+  return out
+}
+
+function fisherYates(items: PosterItem[]): PosterItem[] {
+  const arr = [...items]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
+// Each row holds ALL 30 posters (~5,400px per twin group -> zero gaps even on 5K 32:9 ultrawide!)
+const ambientRowA = ref<PosterItem[]>(seededPermute(posterItems, 7, 0))
+const ambientRowB = ref<PosterItem[]>(seededPermute(posterItems, 11, 5))
+const ambientRowC = ref<PosterItem[]>(seededPermute(posterItems, 13, 12))
+
+onMounted(() => {
+  ambientRowA.value = fisherYates(posterItems)
+  ambientRowB.value = fisherYates(posterItems)
+  ambientRowC.value = fisherYates(posterItems)
+})
 
 const strmEvents = [
   {
@@ -374,13 +410,31 @@ function handleCardSpotlight(e: MouseEvent) {
       :style="{ '--hx': heroSpot.x + '%', '--hy': heroSpot.y + '%' }"
       @mousemove="handleHeroMove"
     >
-      <!-- Full-bleed subtle 3D tilted drifting cinema poster wall spanning entire ultrawide viewport -->
+      <!-- Full-bleed seamless 30-poster randomized cinema rows (zero gaps even on 5K ultrawide!) -->
       <div class="md-hero-cinema-bg" aria-hidden="true">
         <div class="md-cinema-strip strip-a">
-          <img v-for="(p, i) in ambientRowA" :key="'ha-' + i" :src="p.poster" alt="" loading="eager" />
+          <div class="md-cinema-group">
+            <img v-for="p in ambientRowA" :key="'ha1-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
+          <div class="md-cinema-group" aria-hidden="true">
+            <img v-for="p in ambientRowA" :key="'ha2-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
         </div>
         <div class="md-cinema-strip strip-b">
-          <img v-for="(p, i) in ambientRowB" :key="'hb-' + i" :src="p.poster" alt="" loading="eager" />
+          <div class="md-cinema-group">
+            <img v-for="p in ambientRowB" :key="'hb1-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
+          <div class="md-cinema-group" aria-hidden="true">
+            <img v-for="p in ambientRowB" :key="'hb2-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
+        </div>
+        <div class="md-cinema-strip strip-c">
+          <div class="md-cinema-group">
+            <img v-for="p in ambientRowC" :key="'hc1-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
+          <div class="md-cinema-group" aria-hidden="true">
+            <img v-for="p in ambientRowC" :key="'hc2-' + p.rank" :src="p.poster" alt="" loading="eager" />
+          </div>
         </div>
         <div class="md-cinema-vignette"></div>
       </div>
@@ -1204,13 +1258,21 @@ function handleCardSpotlight(e: MouseEvent) {
 
 .md-cinema-strip {
   display: flex;
-  gap: 16px;
   width: max-content;
+  will-change: transform;
 }
 
-.md-cinema-strip img {
-  width: clamp(118px, 8.2vw, 172px);
+.md-cinema-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.md-cinema-group img {
+  width: clamp(120px, 8vw, 168px);
   aspect-ratio: 2 / 3;
+  flex-shrink: 0;
   object-fit: cover;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1219,11 +1281,15 @@ function handleCardSpotlight(e: MouseEvent) {
 }
 
 .md-cinema-strip.strip-a {
-  animation: cinemaDriftLeft 68s linear infinite;
+  animation: cinemaDriftLeft 105s linear infinite;
 }
 
 .md-cinema-strip.strip-b {
-  animation: cinemaDriftRight 76s linear infinite;
+  animation: cinemaDriftRight 118s linear infinite;
+}
+
+.md-cinema-strip.strip-c {
+  animation: cinemaDriftLeft 132s linear infinite;
 }
 
 @keyframes cinemaDriftLeft {
@@ -2542,7 +2608,7 @@ html:not(.dark) .md-landing .md-hero-cinema-bg {
   opacity: 0.44;
 }
 
-html:not(.dark) .md-landing .md-cinema-strip img {
+html:not(.dark) .md-landing .md-cinema-group img {
   border: 1px solid rgba(255, 255, 255, 0.72);
   filter: saturate(1.22) contrast(1.06) brightness(0.98);
   box-shadow: 0 14px 32px rgba(30, 27, 75, 0.22);
