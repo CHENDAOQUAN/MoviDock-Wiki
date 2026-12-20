@@ -2637,7 +2637,7 @@ function handleCardSpotlight(e: MouseEvent) {
   box-shadow: var(--ml-shadow);
 }
 
-.md-cta-banner h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 850; color: var(--ml-text); border: none; padding: 0; }
+.md-cta-banner h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 850; color: var(--ml-text); text-wrap: balance; border: none; padding: 0; }
 .md-cta-banner p { max-width: 660px; margin: 0 auto 30px; font-size: 1.05rem; color: var(--ml-text-2); }
 .md-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 

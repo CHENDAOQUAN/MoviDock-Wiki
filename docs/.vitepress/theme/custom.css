@@ -454,6 +454,10 @@ html:not(.dark) .md-tool-badge {
   .VPFooter {
     padding: 24px 16px !important;
   }
+
+  .VPFooter .copyright a {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 640px) {

@@ -626,9 +626,14 @@ defineProps<{
   .wd-stage ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px 14px;
+    align-items: start;
+    gap: 4px 14px;
     font-size: 0.75rem;
-    line-height: 1.55;
+    line-height: 1.5;
+  }
+
+  .wd-stage li {
+    margin: 0;
   }
 
   .wd-mode-card {
