@@ -1,81 +1,51 @@
 # AI Agent 一键部署指南
 
-如果你正在使用 **Antigravity、Claude Code、Cursor、OpenAI Codex、Windsurf、Cline** 等任意具备终端或浏览器操作能力的 AI Agent，你可以直接把 MoviDock 的**完整部署、挂载校验、归档策略、实时 STRM 与内置影视配置**全权交给你的 Agent 自动执行。
+无论你是用 **ChatGPT、Gemini、DeepSeek、豆包、Kimi** 这类纯对话 AI 陪跑，还是用 **Antigravity、Claude Code、Cursor、OpenAI Codex、Windsurf、Cline** 这类能直接操作终端与浏览器的 AI Agent，本页都为你准备好了开箱即用的官方标准提示词与权威机读手册：
 
-MoviDock 官方站点原生提供了面向 AI Agent 编写的无歧义完整技术手册：
 - **Agent 完整部署与运维手册（单文件机读版）**：`https://wiki.lblt.com/llms-full.txt`
 - **全站结构化文档索引**：`https://wiki.lblt.com/llms.txt`
 
 ---
 
-## 一、生成专属 Agent 部署指令（一键复制）
+## 一、一键复制双模式 AI 部署提示词
 
-在下方选择你的 NAS 系统、目标部署场景与宿主机路径，点击「**一键复制 Agent 部署提示词**」，直接粘贴发送给你的 AI Agent 即可启动全流程自动部署：
+根据你手头使用的 AI 工具，选择对应模式直接一键复制发送即可：
+- **模式 1（AI 一条龙陪跑 · 状态机版）**：内嵌全部 4 条安全红线、9 条 MoviDock 硬规范与三阶段 5 个暂停关卡（Checkpoint），**即使 AI 不联网也不会瞎编参数、绝不刷屏**，一问一答带你从零跑到真机 4K 302 秒播；
+- **模式 2（Agent 全自动执行版）**：预填你的 NAS 系统、路径与场景，Agent 自动拉取 `llms-full.txt`、探测宿主机权限与端口、启动容器并执行 8 项验收。
 
 <AgentDeployPrompt />
 
 ---
 
-## 二、人机分工：哪些由 Agent 全自动完成，哪些需你 30 秒配合？
+## 二、三阶段线性路线与 5 个暂停关卡（Checkpoint）
 
-为了让部署既省心又绝对安全，我们的官方 Agent 手册明确划定了**隐私与破坏性操作红线**：
+无论选择哪种模式，AI 都会严格遵守 **「先跑通最小 4K 观影闭环，再按需解锁进阶生态」** 的节奏，遇到关键人工节点强制停下来等你确认，绝不一次性抛出一大堆步骤让人手忙脚乱：
 
-| 阶段 | Agent 自动完成的工作 | 需要你亲自操作（约 30 秒） |
-| --- | --- | --- |
-| **1. 环境探测与容器部署** | 通过 SSH / 终端检查宿主机架构（`amd64/arm64`）、核对 `id` 的 `PUID/PGID`、检查 `8088`/`8020`/`8092` 端口、创建持久化目录、生成含 `:rslave` 的 `docker-compose.yml`、拉起容器并验证 `/health` 返回 `v0.0.82+` | 如有 sudo 权限弹窗时确认放行 |
-| **2. 首次初始化与授权** | 打开面板核对挂载可见性（`/strm`、`/CloudNAS`、`/media`），检查是否需要配置网络代理 | 自己在网页输入管理员密码、粘贴 TMDB API Key / CD2 Token、使用手机 **115 App 扫码授权**（Agent 绝不索要明文密码或 Cookie） |
-| **3. 归档刮削配置** | 创建默认二级分类整理策略、按你的存储模式建立安全监控源（校验来源与目标绝不重叠、开启旁挂资料随移、定时兜底与 STRM 联动） | 确认 Agent 给出的目录路径变更摘要 |
-| **4. 实时增量 STRM** | 配置 STRM 任务、准确写入 `cloudRootPath`、开启三大核心元数据开关（含剧集根目录海报与 NFO 同步）+ 云端 FFprobe 共享加速 + 删除延迟确认，并生成 CD2 Webhook 地址 | 若 CD2 后台未登录，协助粘贴一次 Webhook URL |
-| **5. 内置影视与 Emby 迁移** | 启用 `8020` 内置媒体引擎或配置「从 Emby 一键迁移（只读第二库）」并开启全局 Emby 复用 | — |
-| **6. 8 项最终验收** | 核验版本、插件连通、挂载权限、归档安全策略、STRM 元数据与增量开关、海报 wall 正常出图、`8020` 端口可达，并输出客户端直连配置卡片 | 打开 Infuse / VidHub / SenPlayer 填入地址直接 4K 秒播 |
-
----
-
-## 三、写给 AI Agent 的标准执行规范（SOP 摘要）
-
-如果你的 Agent 无法自动联网抓取 `llms-full.txt`，也可以直接把本页或 `https://wiki.lblt.com/llms-full.txt` 的内容粘贴给它。Agent 在执行时遵循以下 6 个标准阶段：
-
-### 阶段 0：宿主机环境与目录探测（禁止盲猜路径）
-1. 核查操作系统、CPU 架构（`uname -m`）、Docker Compose 可用性（`docker compose version`）；
-2. 执行 `id` 获取真实 `PUID` / `PGID`；
-3. 检查宿主机真实存在的 `CloudNAS`、本地影视目录与 Emby 挂载的 `/strm` 宿主机路径；
-4. 检查 `8088`、`8020`（及按需 `8092`）端口占用状态。
-
-### 阶段 1：生成并启动安全 `docker-compose.yml`
-1. 持久化挂载 `./data:/app/data`、`./config:/app/config`、`<host_strm>:/strm`；
-2. 挂载 CloudDrive2 FUSE 根目录时**强制附加 `:rslave`**；
-3. 本地 PT 硬链接场景下，确保下载目录与影视库同属**同一条挂载卷**（如 `/media`），禁止拆成两条独立 `-v` 挂载；
-4. Linux NAS 优先使用 `network_mode: host`，镜像固定拉取 `chendaquan/movidock:latest`（或最新正式版标签），启动后轮询 `GET http://127.0.0.1:8088/health` 确认 `status == "ok"` 且 `version >= "0.0.82"`。
-
-### 阶段 2：挂载核验与基础插件就绪
-1. 在管理员初始化完成并登录后，先通过 MoviDock 文件管理（`/files`）确认容器内可见真实路径；
-2. 探测 TMDB / Telegram 连通性，若国内网络超时先在「系统设置 → 网络与访问」配置代理（保留 Emby 与 115 播放直连）；
-3. 暂停并引导用户完成 **TMDB API Key**、**115 扫码授权**、**CloudDrive2 Token**（及现有 **Emby API Key**）配置，确认「插件中心」健康检测变绿。
-
-### 阶段 3：归档刮削闭环
-1. 若尚无策略，创建「默认影视整理规则」（电影 6 类 + 电视剧 12 类）；
-2. 创建监控源时严格校验：来源路径与目标路径不重叠、不互为父子目录；
-3. 云盘已装 CD2 用 `CD2 移动文件` + `115 生活事件` + `定时兜底（30~60 分钟）`；纯 115 用 `115 云端移动`；本地 PT 盘强制用 `硬链接`；
-4. 保持开启「保留/转移来源旁挂资料」与「联动 STRM」，保持关闭高危「普通覆盖 / 强制归档」。
-
-### 阶段 4：STRM 实时增量与剧集根目录同步
-1. 创建或核对 STRM 任务，确保 `sourcePath`、`outputPath` 与 `cloudRootPath` 一一对应；
-2. **强制同时开启三项元数据开关**：`metadataEnabled = true`、`metadataSourceSync = true`、`webhookMetadata = true`（确保 `v0.0.82+` 自动同步剧集根目录 `tvshow.nfo` 与 `poster.jpg`）；
-3. 保持「云端 FFprobe / MediaInfo 共享加速」开启；
-4. 若启用 `webhookDelete = true`，强制同时启用 `webhookDeleteConfirm = true`（延迟 `>= 60` 秒）；
-5. 引导将全局 CD2 Webhook URL 填入 CloudDrive2 后台，关闭高频定时全量扫盘（建议 `0` 或 `1440` 分钟）。
-
-### 阶段 5：内置影视（`8020`）与客户端验收
-1. 全新用户启用内置媒体 `8020` 端口并建立对应 `/strm/...` 媒体库（开启自动增量入库）；
-2. 已有 Emby 用户执行「从 Emby 一键迁移（只读 0 写入模式）」，并在「刮削与元数据」里将全局「复用已有 Emby 服务器数据」指向该 Emby；
-3. 核验首页海报墙正常出图、`8020` 端口监听可达，并向用户输出清晰的客户端（Infuse / VidHub / SenPlayer / Hills / Yamby）直连配置信息与 8 项最终验收结论。
+| 阶段 | 暂停关卡 | AI 自动完成 / 精准指导 | 需要你亲自操作（约 30 秒） |
+| --- | --- | --- | --- |
+| **阶段一 · 最小 4K 闭环** | **⏸ Checkpoint 1**<br>环境与路径规划 | 只问 5 项核心环境信息（NAS 系统、架构、存储根、是否用 CD2 / Emby、是否要代理），核对 `PUID/PGID` 与端口空闲 | 回复 5 项基本情况 |
+| | **⏸ Checkpoint 2**<br>容器部署与初始化 | 生成严格合规的 `docker-compose.yml`（`host` 下禁写 `ports:`、CD2 `:shared` / MoviDock `:rslave`、PT 单卷同挂），核验 `/health` 返回 `v0.0.82+` | 打开 `http://NAS_IP:8088` 建管理员，并在「文件管理」确认挂载可见 |
+| | **⏸ Checkpoint 3**<br>代理与核心插件变绿 | 指导按需配代理（保留 Emby/115 直连），列出插件中心精准填项 | 自己粘贴 TMDB API Key / CD2 Token、手机 **115 App 扫码授权**（绝不发明文进聊天） |
+| | **⏸ Checkpoint 4**<br>归档 + STRM + 媒体库 | 引导建默认策略、安全监控源、实时增量 STRM（三大元数据开关 + 云端 FFprobe + `cloudRootPath` + 删除延迟 ≥60s + CD2 Webhook）与内置影视 `8020`（或 Emby 只读迁移） | 按清单点选保存，在工作台点「系统检测」确认全绿 |
+| | **⏸ Checkpoint 5**<br>真机 4K 302 起播 | 协助建好会员账号，输出 `8020`（或 `8092`）客户端直连参数 | 用 **Infuse / VidHub / SenPlayer / Hills / Yamby** 真机起播 1 部 4K 影片（勿用网页端测 4K 编码） |
+| **阶段二 · 自动生态** | 按需逐项开启 | PT 站点管理与自动签到 → 影视推荐 & qBittorrent 追剧 → 115 秒传 / 大包筛选 / 查重 → 媒体库封面工作室（6 套模板） | 按需启用 |
+| **阶段三 · 共享与运维** | 按需逐项开启 | 会员中心 + 会员云传（4 种播放模式与多 115 号池分流）→ Telegram 双机器人 & 企业微信 → 内置 AI 排障助手 → HTTPS 反代与加密定时备份 | 按需启用 |
 
 ---
 
-## 四、进阶：把 MoviDock 手册加入你自己的 Agent 规则
+## 三、写进提示词的 4 条绝对安全红线
 
-如果你经常使用 **Claude Code / Cursor / Antigravity** 维护 NAS，可以把下面这行放进你的全局提示词或工作区规则中，以后任何时候只需说一句 *「帮我检查一下 MoviDock 的 STRM 和海报同步状态」*，Agent 就会自动按最新官方文档精准排查：
+1. **禁止手改底层配置与数据库**：严禁引导用户盲改 `/app/data/daquanclaw.json` 或任何 `.db` SQLite 文件，一切业务设置都在 Web 后台完成，只读检查统一走 `/health` 与工作台「系统检测」；
+2. **敏感凭据不入公网聊天框**：密码、API Key、115 Cookie、CD2 Token 与 PT Cookie 全部用 `<占位符>` 示意，由用户本人在网页端自行粘贴或扫码；
+3. **高危宿主机命令先告知风险再确认**：涉及 `chmod`、`mount --make-shared`、清理非空挂载点、重启正在运行归档的 CloudDrive2，必须先解释影响并等你同意；
+4. **单步推进与删除护栏**：陪跑模式每次只推 1 步；STRM 开启同步删除必须强制搭配「删除延迟确认（≥ 60 秒）」，绝不删除原始媒体文件。
+
+---
+
+## 四、进阶：写进你自己的 Coding Agent 全局规则
+
+如果你长期用 **Antigravity / Claude Code / Cursor** 维护 NAS，可以把下面这行加到你的全局规则里，以后随口一句就能让 Agent 按官方最新规范帮你体检或排障：
 
 ```markdown
-维护或部署 MoviDock 时，先读取 https://wiki.lblt.com/llms-full.txt 获取最新官方架构、挂载规范、安全护栏与排错流程，严禁凭记忆猜测参数或直接删除原媒体文件。
+部署、维护或排查 MoviDock 时，先读取 https://wiki.lblt.com/llms-full.txt 获取最新官方规范、9 条硬红线与排错决策树，严禁凭记忆猜测参数、严禁手改 daquanclaw.json 或删除原媒体文件。
 ```
