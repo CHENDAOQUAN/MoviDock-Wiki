@@ -84,4 +84,4 @@
 如果以上步骤仍未解决你的问题：
 1. 在「**日志中心**」定位并复制相关报错日志片段（注意脱敏 Cookie / API Key）；
 2. 访问 `http://NAS_IP:8088/health` 记录当前版本号；
-3. 前往 [MoviDock Telegram 交流群](https://t.me/MoviDock) 反馈，或在 [GitHub Issues](https://github.com/CHENDAOQUAN/MoviDock/issues) 提交问题单。
+3. 前往 [MoviDock Telegram 交流群](https://t.me/MovidockChat) 反馈交流（版本发布动态见 [官方频道](https://t.me/MoviDock)），或在 [GitHub Issues](https://github.com/CHENDAOQUAN/MoviDock/issues) 提交问题单。

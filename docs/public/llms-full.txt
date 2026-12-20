@@ -6,7 +6,8 @@ Official Website & Wiki: https://wiki.lblt.com
 Project: MoviDock — Go-based all-in-one NAS media automation & built-in Emby-compatible media server.
 Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.0.82`, multi-arch `linux/amd64` + `linux/arm64`).
 GitHub: https://github.com/CHENDAOQUAN/MoviDock
-Telegram Community: https://t.me/MoviDock
+Telegram Group: https://t.me/MovidockChat
+Telegram Channel: https://t.me/MoviDock
 
 ---
 

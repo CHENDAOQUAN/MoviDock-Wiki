@@ -517,11 +517,11 @@ function handleCardSpotlight(e: MouseEvent) {
             </svg>
             <span>GitHub</span>
           </a>
-          <a href="https://t.me/MoviDock" target="_blank" rel="noopener" class="md-btn md-btn-subtle">
+          <a href="https://t.me/MovidockChat" target="_blank" rel="noopener" class="md-btn md-btn-subtle">
             <svg viewBox="0 0 24 24" fill="currentColor" class="md-btn-icon">
               <path d="M21.9 4.6c.2-.9-.6-1.6-1.5-1.3L2.8 10.1c-1 .4-.9 1.8.1 2.1l4.4 1.4 10.2-6.4c.5-.3.9.1.5.5l-8.3 7.5-.3 4.4c.4 0 .7-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l2.9-15z" />
             </svg>
-            <span>Telegram 群</span>
+            <span>Telegram 交流群</span>
           </a>
         </div>
 
@@ -1112,7 +1112,8 @@ function handleCardSpotlight(e: MouseEvent) {
           <div class="md-cta-actions">
             <a href="/guide/docker-install" class="md-btn md-btn-primary">立即开始部署</a>
             <a href="/guide/getting-started" class="md-btn md-btn-glass">浏览 15 大模块百科</a>
-            <a href="https://t.me/MoviDock" target="_blank" rel="noopener" class="md-btn md-btn-subtle">加入 Telegram 交流群</a>
+            <a href="https://t.me/MovidockChat" target="_blank" rel="noopener" class="md-btn md-btn-subtle">加入 Telegram 交流群</a>
+            <a href="https://t.me/MoviDock" target="_blank" rel="noopener" class="md-btn md-btn-subtle">关注官方频道</a>
             <a href="https://github.com/CHENDAOQUAN/MoviDock" target="_blank" rel="noopener" class="md-btn md-btn-subtle">Star on GitHub</a>
           </div>
         </div>

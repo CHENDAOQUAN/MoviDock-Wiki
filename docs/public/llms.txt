@@ -4,7 +4,8 @@
 > Official Website & Wiki: https://wiki.lblt.com
 > GitHub: https://github.com/CHENDAOQUAN/MoviDock
 > Docker Hub: https://hub.docker.com/r/chendaquan/movidock
-> Telegram Community: https://t.me/MoviDock
+> Telegram Group: https://t.me/MovidockChat
+> Telegram Channel: https://t.me/MoviDock
 
 ## Complete Single-File Reference
 - [Full Operator & Setup Handbook](https://wiki.lblt.com/llms-full.txt): Self-contained technical deployment, workflow, and troubleshooting manual.

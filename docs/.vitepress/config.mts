@@ -21,6 +21,7 @@ const jsonLdSoftware = JSON.stringify({
   sameAs: [
     'https://github.com/CHENDAOQUAN/MoviDock',
     'https://hub.docker.com/r/chendaquan/movidock',
+    'https://t.me/MovidockChat',
     'https://t.me/MoviDock'
   ]
 })
@@ -101,7 +102,8 @@ export default defineConfig({
           { text: '更新日志', link: '/changelog' },
           { text: 'Docker Hub', link: 'https://hub.docker.com/r/chendaquan/movidock' },
           { text: 'GitHub Releases', link: 'https://github.com/CHENDAOQUAN/MoviDock/releases' },
-          { text: 'Telegram 交流群', link: 'https://t.me/MoviDock' }
+          { text: 'Telegram 交流群', link: 'https://t.me/MovidockChat' },
+          { text: 'Telegram 官方频道', link: 'https://t.me/MoviDock' }
         ]
       }
     ],
@@ -185,7 +187,7 @@ export default defineConfig({
     footer: {
       message: '基于 Go 独立开发的 NAS 影视自动化与内置媒体平台',
       copyright:
-        'MoviDock · <a href="https://t.me/MoviDock" target="_blank">Telegram 交流群</a> · <a href="https://hub.docker.com/r/chendaquan/movidock" target="_blank">Docker Hub</a>'
+        'MoviDock · <a href="https://t.me/MovidockChat" target="_blank">Telegram 交流群</a> · <a href="https://t.me/MoviDock" target="_blank">官方频道</a> · <a href="https://hub.docker.com/r/chendaquan/movidock" target="_blank">Docker Hub</a>'
     }
   }
 })
