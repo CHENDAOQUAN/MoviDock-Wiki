@@ -237,8 +237,8 @@ async function copyPrompt() {
         :class="{ active: promptMode === 'coach' }"
         @click="promptMode = 'coach'; copied = false"
       >
-        <strong>模式 1：AI 一条龙陪跑（状态机版 · 推荐）</strong>
-        <span>适合 ChatGPT / Gemini / DeepSeek / 豆包 / Kimi，单步推进不刷屏，5 关卡带你从零跑通</span>
+        <strong>模式 1：AI 一条龙陪跑（推荐）</strong>
+        <span>状态机单步推进不刷屏 · 适合 ChatGPT / Gemini / DeepSeek / 豆包 / Kimi，5 关卡带你从零跑通</span>
       </button>
       <button
         type="button"
@@ -268,11 +268,11 @@ async function copyPrompt() {
       <div class="md-field">
         <label>目标部署场景</label>
         <select v-model="scenario">
-          <option value="fresh-cd2">全新搭建：115 + CD2 + 内置影视 8020</option>
-          <option value="emby-readonly">已有 Emby：零侵入只读第二库</option>
-          <option value="p115-direct">纯 115 直连（免部署 CD2）</option>
+          <option value="fresh-cd2">全新搭建：115 + CD2 + 内置影视</option>
+          <option value="emby-readonly">已有 Emby：只读第二库迁移</option>
+          <option value="p115-direct">纯 115 直连（免装 CD2）</option>
           <option value="local-pt">本地硬盘 / PT 硬链接保种</option>
-          <option value="existing-tune">已装好容器：让 Agent 体检并配通</option>
+          <option value="existing-tune">已装好容器：Agent 体检配通</option>
         </select>
       </div>
 
@@ -374,6 +374,27 @@ async function copyPrompt() {
 @media (max-width: 720px) {
   .md-mode-tabs {
     grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .md-mode-tab {
+    padding: 11px 12px;
+    border-radius: 12px;
+  }
+
+  .md-mode-tab strong {
+    font-size: 0.88rem;
+  }
+
+  .md-mode-tab span {
+    font-size: 0.76rem;
+  }
+
+  .md-prompt-scroll {
+    max-height: 360px;
+    font-size: 0.76rem;
+    line-height: 1.56;
   }
 }
 </style>

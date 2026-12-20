@@ -78,7 +78,8 @@ const composeYaml = computed(() => {
     volumes.push(`      - ${mediaRoot.value}:/media`)
   }
   if (withCD2.value) {
-    volumes.push(`      - ${cd2Root.value}:/CloudNAS:rslave`)
+    const prop = preset.value === 'fnos' ? 'rshared' : 'rslave'
+    volumes.push(`      - ${cd2Root.value}:/CloudNAS:${prop}`)
   }
   return `services:
   movidock:
@@ -135,7 +136,7 @@ async function copyYaml() {
       </div>
       <div class="md-field">
         <label>PUID / PGID</label>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px;">
           <input v-model="puid" type="text" placeholder="1000" />
           <input v-model="pgid" type="text" placeholder="1000" />
         </div>

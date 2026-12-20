@@ -345,15 +345,204 @@ html:not(.dark) .md-tool-badge {
   color: var(--vp-c-text-2);
 }
 
+/* Mobile & Tablet Responsive Polish Across All Wiki Pages */
+@media (max-width: 768px) {
+  .VPDoc {
+    padding: 20px 14px 56px !important;
+  }
+
+  .VPLocalNav {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .dark .VPLocalNav {
+    background-color: rgba(5, 6, 14, 0.86) !important;
+  }
+
+  html:not(.dark) .VPLocalNav {
+    background-color: rgba(244, 246, 252, 0.9) !important;
+  }
+
+  .vp-doc h1 {
+    font-size: 1.56rem;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.24rem;
+    line-height: 1.36;
+    margin-top: 32px;
+  }
+
+  .vp-doc h3 {
+    font-size: 1.04rem;
+    line-height: 1.4;
+  }
+
+  .vp-doc p,
+  .vp-doc li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+  }
+
+  .vp-doc p code,
+  .vp-doc li code,
+  .vp-doc td code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 0.82em;
+  }
+
+  /* Readable Horizontally-Scrollable Tables (Prevents 1-Char Vertical Squishing!) */
+  .vp-doc table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.83rem;
+    border-radius: 10px;
+  }
+
+  .vp-doc th,
+  .vp-doc td {
+    padding: 8px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+
+  .vp-doc th {
+    white-space: nowrap;
+  }
+
+  .vp-doc tr > td:nth-child(1) {
+    min-width: 96px;
+  }
+
+  .vp-doc tr:has(> td:nth-child(3)) > td:nth-child(1) {
+    min-width: 88px;
+    white-space: nowrap;
+  }
+
+  .vp-doc tr:has(> td:nth-child(3)) > td:nth-child(2) {
+    min-width: 112px;
+  }
+
+  .vp-doc tr:has(> td:nth-child(3)) > td:nth-child(3) {
+    min-width: 210px;
+  }
+
+  .vp-doc tr:has(> td:nth-child(4)) > td:nth-child(4) {
+    min-width: 136px;
+  }
+
+  .vp-doc div[class*='language-'] {
+    margin: 14px -4px;
+    border-radius: 12px;
+  }
+
+  .vp-doc div[class*='language-'] pre {
+    padding: 14px 12px;
+  }
+
+  .vp-doc div[class*='language-'] code {
+    font-size: 0.78rem;
+  }
+
+  .VPFooter {
+    padding: 24px 16px !important;
+  }
+}
+
 @media (max-width: 640px) {
+  .md-home-section {
+    padding: 0 14px;
+  }
+
   .md-pipeline-card {
-    padding: 18px;
-  }
-  .md-tool-box {
     padding: 16px;
+    border-radius: 16px;
   }
+
+  .md-tool-box {
+    padding: 14px 12px;
+    border-radius: 14px;
+    margin: 16px 0;
+  }
+
+  .md-tool-header {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .md-tool-title {
+    font-size: 0.98rem;
+  }
+
+  .md-tool-badge {
+    font-size: 0.72rem;
+    padding: 2px 9px;
+  }
+
+  .md-tool-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .md-field {
+    min-width: 0;
+    font-size: 0.84rem;
+  }
+
+  /* 16px input font prevents iOS Safari forced auto-zoom on focus */
+  .md-field input[type='text'],
+  .md-field select {
+    font-size: 16px;
+    padding: 9px 11px;
+    min-width: 0;
+  }
+
+  .md-checks {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .md-check {
+    font-size: 0.84rem;
+  }
+
+  .md-code-pre {
+    padding: 12px;
+    font-size: 0.75rem;
+    line-height: 1.56;
+    border-radius: 10px;
+  }
+
+  .md-tip-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .md-copy-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+
   .vp-doc figure.md-shot {
+    margin: 16px 0 22px;
     padding: 6px;
     border-radius: 14px;
+  }
+
+  .vp-doc figure.md-shot figcaption {
+    font-size: 0.76rem;
+    margin-top: 8px;
   }
 }

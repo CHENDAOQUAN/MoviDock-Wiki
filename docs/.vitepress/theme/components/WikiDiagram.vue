@@ -343,7 +343,8 @@ defineProps<{
 .wd-box code {
   font-size: 0.74rem;
   font-weight: 650;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   background: transparent;
   padding: 0;
 }
@@ -553,25 +554,112 @@ defineProps<{
 }
 
 @media (max-width: 720px) {
+  .wd-shell {
+    margin: 18px 0 22px;
+  }
+
+  .wd-canvas {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .wd-head {
+    margin-bottom: 12px;
+  }
+
+  .wd-head strong {
+    font-size: 0.94rem;
+    line-height: 1.4;
+  }
+
+  .wd-badge {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+  }
+
   .wd-cards-4,
   .wd-cards-3,
-  .wd-split-2 {
+  .wd-split-2,
+  .wd-flow-5 {
     grid-template-columns: 1fr;
+    gap: 9px;
   }
+
   .wd-mount-row-head {
     display: none;
   }
+
   .wd-mount-row {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 5px;
   }
+
+  .wd-box {
+    padding: 9px 10px;
+    border-radius: 10px;
+  }
+
+  .wd-box code {
+    font-size: 0.71rem;
+    line-height: 1.45;
+  }
+
+  .wd-box span {
+    font-size: 0.74rem;
+  }
+
   .wd-arr-row {
     flex-direction: row;
     justify-content: center;
     gap: 6px;
   }
+
   .wd-arr-row i {
     transform: rotate(90deg);
+  }
+
+  .wd-stage {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .wd-stage ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 14px;
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  .wd-mode-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .wd-mode-top strong {
+    font-size: 0.88rem;
+  }
+
+  .wd-converge {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 10px 12px;
+    gap: 4px;
+    font-size: 0.77rem;
+  }
+
+  .wd-converge i {
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+
+  .wd-footer-note {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.78rem;
+    margin-top: 12px;
+    padding-top: 10px;
   }
 }
 </style>
