@@ -1070,19 +1070,6 @@ function handleCardSpotlight(e: MouseEvent) {
   padding-bottom: 72px;
 }
 
-:global(html:not(.dark)) .md-landing {
-  --ml-bg: #f6f7fc;
-  --ml-surface: rgba(255, 255, 255, 0.86);
-  --ml-surface-strong: rgba(255, 255, 255, 0.96);
-  --ml-surface-soft: rgba(15, 23, 42, 0.035);
-  --ml-border: rgba(100, 116, 139, 0.22);
-  --ml-border-hover: rgba(124, 92, 255, 0.55);
-  --ml-text: #0f172a;
-  --ml-text-2: #475569;
-  --ml-text-3: #64748b;
-  --ml-shadow: 0 28px 70px -24px rgba(30, 27, 75, 0.18);
-}
-
 /* Fluid Adaptive Widescreen Container: scales smoothly from 1280px to 2K / 4K / 21:9 Ultrawide! */
 .md-container {
   position: relative;
@@ -1108,10 +1095,6 @@ function handleCardSpotlight(e: MouseEvent) {
   filter: blur(120px);
   opacity: 0.44;
   will-change: transform;
-}
-
-:global(html:not(.dark)) .md-aurora {
-  opacity: 0.2;
 }
 
 .md-aurora-1 {
@@ -1177,10 +1160,6 @@ function handleCardSpotlight(e: MouseEvent) {
   animation: starTwinkle 7s ease-in-out infinite alternate;
 }
 
-:global(html:not(.dark)) .md-stars-layer {
-  opacity: 0;
-}
-
 @keyframes starTwinkle {
   from { opacity: 0.45; }
   to { opacity: 0.95; }
@@ -1221,10 +1200,6 @@ function handleCardSpotlight(e: MouseEvent) {
   opacity: 0.22;
   pointer-events: none;
   z-index: 0;
-}
-
-:global(html:not(.dark)) .md-hero-cinema-bg {
-  opacity: 0.08;
 }
 
 .md-cinema-strip {
@@ -1268,12 +1243,6 @@ function handleCardSpotlight(e: MouseEvent) {
     linear-gradient(180deg, rgba(4, 5, 12, 0.86) 0%, rgba(4, 5, 12, 0.12) 28%, rgba(4, 5, 12, 0.24) 72%, #04050c 100%);
 }
 
-:global(html:not(.dark)) .md-cinema-vignette {
-  background:
-    radial-gradient(ellipse 58% 68% at 50% 48%, rgba(246, 247, 252, 0.96) 0%, rgba(246, 247, 252, 0.72) 60%, rgba(246, 247, 252, 0.9) 100%),
-    linear-gradient(180deg, rgba(246, 247, 252, 0.92) 0%, transparent 35%, #f6f7fc 100%);
-}
-
 .md-hero-spotlight {
   position: absolute;
   inset: 0;
@@ -1306,10 +1275,6 @@ function handleCardSpotlight(e: MouseEvent) {
   margin-bottom: 24px;
 }
 
-:global(html:not(.dark)) .md-pill-badge {
-  background: rgba(255, 255, 255, 0.88);
-}
-
 .md-pill-badge:hover {
   transform: translateY(-2px);
   border-color: rgba(56, 189, 248, 0.78);
@@ -1328,10 +1293,6 @@ function handleCardSpotlight(e: MouseEvent) {
 .md-pill-tag {
   font-weight: 750;
   color: #c4b5fd;
-}
-
-:global(html:not(.dark)) .md-pill-tag {
-  color: #6d28d9;
 }
 
 .md-pill-text {
@@ -1403,13 +1364,6 @@ function handleCardSpotlight(e: MouseEvent) {
   color: transparent;
   filter: drop-shadow(0 8px 32px rgba(124, 92, 255, 0.28));
   animation: shimmerGrad 7s linear infinite;
-}
-
-:global(html:not(.dark)) .md-hero-wordmark {
-  background: linear-gradient(112deg, #312e81 0%, #6d28d9 40%, #0284c7 85%, #4f46e5 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 @keyframes shimmerGrad {
@@ -1511,10 +1465,6 @@ function handleCardSpotlight(e: MouseEvent) {
   background: rgba(15, 20, 38, 0.56);
   border: 1px solid var(--ml-border);
   backdrop-filter: blur(12px);
-}
-
-:global(html:not(.dark)) .md-btn-subtle {
-  background: rgba(255, 255, 255, 0.72);
 }
 
 .md-btn-subtle:hover {
@@ -2554,5 +2504,143 @@ function handleCardSpotlight(e: MouseEvent) {
   .md-span-7, .md-span-5, .md-span-4, .md-span-12 { grid-column: span 12; }
   .md-bento-card { padding: 20px; }
   .md-cta-banner { padding: 40px 20px; }
+}
+</style>
+
+<!-- Unscoped Light-Mode Theme Overrides (avoids Vue scoped nested :not() parser truncation) -->
+<style>
+html:not(.dark) .md-landing {
+  --ml-bg: #f4f6fc;
+  --ml-surface: rgba(255, 255, 255, 0.9);
+  --ml-surface-strong: rgba(255, 255, 255, 0.97);
+  --ml-surface-soft: rgba(79, 70, 229, 0.06);
+  --ml-border: rgba(99, 102, 241, 0.17);
+  --ml-border-hover: rgba(109, 40, 217, 0.48);
+  --ml-text: #0f172a;
+  --ml-text-2: #334155;
+  --ml-text-3: #64748b;
+  --ml-brand: #6d28d9;
+  --ml-shadow: 0 28px 76px -22px rgba(30, 27, 75, 0.22);
+}
+
+html:not(.dark) .md-landing .md-aurora {
+  opacity: 0.25;
+}
+
+html:not(.dark) .md-landing .md-grid-layer {
+  background-image:
+    linear-gradient(rgba(79, 70, 229, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 70, 229, 0.075) 1px, transparent 1px);
+}
+
+html:not(.dark) .md-landing .md-stars-layer {
+  opacity: 0;
+}
+
+html:not(.dark) .md-landing .md-hero-cinema-bg {
+  opacity: 0.16;
+}
+
+html:not(.dark) .md-landing .md-cinema-strip img {
+  filter: saturate(1.1) brightness(0.95);
+  box-shadow: 0 10px 24px rgba(30, 27, 75, 0.16);
+}
+
+html:not(.dark) .md-landing .md-cinema-vignette {
+  background:
+    radial-gradient(ellipse 56% 68% at 50% 48%, rgba(244, 246, 252, 0.96) 0%, rgba(244, 246, 252, 0.78) 54%, rgba(244, 246, 252, 0.42) 82%, rgba(244, 246, 252, 0.92) 100%),
+    linear-gradient(180deg, rgba(244, 246, 252, 0.92) 0%, rgba(244, 246, 252, 0.18) 28%, rgba(244, 246, 252, 0.32) 72%, #f4f6fc 100%);
+}
+
+html:not(.dark) .md-landing .md-pill-badge {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(109, 40, 217, 0.28);
+  box-shadow: 0 8px 24px -10px rgba(79, 70, 229, 0.22);
+}
+
+html:not(.dark) .md-landing .md-pill-tag {
+  color: #6d28d9;
+}
+
+html:not(.dark) .md-landing .md-logo-halo {
+  box-shadow:
+    0 16px 40px rgba(109, 40, 217, 0.26),
+    0 0 64px rgba(14, 165, 233, 0.18);
+}
+
+html:not(.dark) .md-landing .md-hero-wordmark {
+  background: linear-gradient(112deg, #1e1b4b 0%, #6d28d9 40%, #0284c7 84%, #4f46e5 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 6px 20px rgba(109, 40, 217, 0.16));
+}
+
+html:not(.dark) .md-landing .md-btn-glass,
+html:not(.dark) .md-landing .md-btn-subtle {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e293b;
+  border-color: rgba(99, 102, 241, 0.22);
+  box-shadow: 0 6px 18px -10px rgba(30, 27, 75, 0.18);
+}
+
+html:not(.dark) .md-landing .md-btn-glass:hover,
+html:not(.dark) .md-landing .md-btn-subtle:hover {
+  background: #ffffff;
+  color: #4f46e5;
+  border-color: rgba(109, 40, 217, 0.45);
+}
+
+html:not(.dark) .md-landing .md-metrics-bar {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(99, 102, 241, 0.2);
+  box-shadow: 0 18px 42px -20px rgba(30, 27, 75, 0.18);
+}
+
+html:not(.dark) .md-landing .md-tab-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #334155;
+  border-color: rgba(99, 102, 241, 0.2);
+  box-shadow: 0 6px 18px -12px rgba(30, 27, 75, 0.16);
+}
+
+html:not(.dark) .md-landing .md-tab-btn .md-tab-badge {
+  background: rgba(109, 40, 217, 0.1);
+  color: #5b21b6;
+}
+
+html:not(.dark) .md-landing .md-tab-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #7c5cff, #4f46e5);
+}
+
+html:not(.dark) .md-landing .md-tab-btn.active .md-tab-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+html:not(.dark) .md-landing .md-stage-glow {
+  opacity: 0.52;
+}
+
+html:not(.dark) .md-landing .md-bento-card,
+html:not(.dark) .md-landing .md-pipe-node,
+html:not(.dark) .md-landing .md-eco-pill {
+  box-shadow: 0 14px 36px -22px rgba(30, 27, 75, 0.16);
+}
+
+html:not(.dark) .md-landing .md-bento-icon.purple { color: #6d28d9; }
+html:not(.dark) .md-landing .md-bento-icon.cyan { color: #0284c7; }
+html:not(.dark) .md-landing .md-bento-icon.indigo { color: #4f46e5; }
+html:not(.dark) .md-landing .md-bento-icon.emerald { color: #059669; }
+html:not(.dark) .md-landing .md-bento-icon.amber { color: #d97706; }
+html:not(.dark) .md-landing .md-bento-icon.pink { color: #db2777; }
+
+html:not(.dark) .md-landing .md-cta-banner {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(124, 92, 255, 0.14), transparent 58%),
+    radial-gradient(circle at 82% 100%, rgba(56, 189, 248, 0.14), transparent 55%),
+    rgba(255, 255, 255, 0.96);
+  border-color: rgba(109, 40, 217, 0.24);
 }
 </style>

@@ -298,9 +298,6 @@ defineProps<{
   border: 1px solid rgba(56, 189, 248, 0.34);
 }
 
-:global(html:not(.dark)) .wd-badge.purple { color: #5b21b6; }
-:global(html:not(.dark)) .wd-badge.cyan { color: #0369a1; }
-
 /* Mount Topology (Row-Aligned) */
 .wd-mount-rows {
   display: flex;
@@ -547,9 +544,6 @@ defineProps<{
 .wd-pill.purple { background: rgba(124, 92, 255, 0.2); color: #c4b5fd; }
 .wd-pill.cyan { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
 .wd-pill.emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-:global(html:not(.dark)) .wd-pill.purple { color: #5b21b6; }
-:global(html:not(.dark)) .wd-pill.cyan { color: #0369a1; }
-:global(html:not(.dark)) .wd-pill.emerald { color: #047857; }
 
 .wd-caption {
   margin-top: 10px;
@@ -580,4 +574,13 @@ defineProps<{
     transform: rotate(90deg);
   }
 }
+</style>
+
+<style>
+html:not(.dark) .wd-shell .wd-badge.purple { color: #5b21b6; }
+html:not(.dark) .wd-shell .wd-badge.cyan { color: #0369a1; }
+html:not(.dark) .wd-shell .wd-pill.purple { color: #5b21b6; }
+html:not(.dark) .wd-shell .wd-pill.cyan { color: #0369a1; }
+html:not(.dark) .wd-shell .wd-pill.emerald { color: #047857; }
+html:not(.dark) .wd-shell .wd-mode-top span { background: rgba(79, 70, 229, 0.1); color: #4338ca; }
 </style>
