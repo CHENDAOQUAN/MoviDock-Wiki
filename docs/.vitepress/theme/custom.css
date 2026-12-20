@@ -4,14 +4,39 @@
   --vp-c-brand-3: #6844f5;
   --vp-c-brand-soft: rgba(124, 92, 255, 0.14);
 
+  /* Ultrawide & Widescreen Fluid Layout Adaptation (1440p -> 2K -> 4K -> 21:9) */
+  --vp-layout-max-width: min(96vw, 2080px);
+
   --vp-home-hero-name-color: transparent;
   --vp-home-hero-name-background: linear-gradient(125deg, #c4b5fd 0%, #8b6eff 45%, #38bdf8 100%);
   --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(124, 92, 255, 0.36) 0%, rgba(56, 189, 248, 0.18) 46%, rgba(11, 13, 23, 0) 74%);
   --vp-home-hero-image-filter: blur(56px);
 
-  --md-card-bg: rgba(18, 22, 38, 0.72);
+  --md-card-bg: rgba(18, 22, 38, 0.74);
   --md-card-border: rgba(148, 163, 184, 0.18);
   --md-accent-cyan: #38bdf8;
+}
+
+/* Widescreen Doc Content Column Expansion */
+@media (min-width: 1440px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 860px !important;
+  }
+}
+
+@media (min-width: 1800px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 1020px !important;
+  }
+  .VPDoc:not(.has-aside) .content-container {
+    max-width: 1120px !important;
+  }
+}
+
+/* Ensure Full-Bleed Page Layout on Home Page */
+.VPPage {
+  width: 100%;
+  max-width: 100% !important;
 }
 
 .dark {

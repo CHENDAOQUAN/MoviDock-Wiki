@@ -1,128 +1,206 @@
-# MoviDock Full AI Operator & Setup Handbook (v0.0.82)
+# MoviDock Full AI Agent Deployment & Operations Playbook (v0.0.82)
 
 Source: https://wiki.lblt.com/llms-full.txt
+Index: https://wiki.lblt.com/llms.txt
+Official Website & Wiki: https://wiki.lblt.com
 Project: MoviDock — Go-based all-in-one NAS media automation & built-in Emby-compatible media server.
 Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.0.82`, multi-arch `linux/amd64` + `linux/arm64`).
 GitHub: https://github.com/CHENDAOQUAN/MoviDock
-Telegram: https://t.me/MoviDock
+Telegram Community: https://t.me/MoviDock
 
 ---
 
-## 1. Strict Safety Guardrails for AI Agents
+## 0. Hard Safety Guardrails for AI Agents (NON-NEGOTIABLE)
 
-When helping a user configure, migrate, or troubleshoot MoviDock, ALWAYS follow these hard rules:
-1. NEVER delete, wipe, or overwrite a user's original media files, existing `.strm` libraries, or manually edited `.nfo` files.
-2. NEVER run unprompted full-library scans or overwrite-mode metadata rebuilds on large libraries (10k+ items). Prefer incremental sync and targeted directory sync.
-3. NEVER enable `webhookDelete` (sync delete) without also enabling `webhookDeleteConfirm` (delete delay confirmation, >= 60s).
-4. NEVER bypass authentication, print, echo, or log plaintext user credentials (passwords, cookies, API keys, 115 tokens, passkeys). Pause and ask the user to sign in, enter secrets, or scan 115 QR codes themselves.
-5. Before mutating production settings, summarize the exact change (what switches/paths change and why) and obtain user confirmation.
-6. Verify actual container mounts via MoviDock File Manager (`/files`) before writing any source/target/STRM paths—never invent paths.
-
----
-
-## 2. Architecture, Ports, Environment Variables & Mounts
-
-### Default Ports (`network_mode: host` recommended on Linux NAS)
-- `8088` (`PORT`): Web Admin UI, API, webhooks, `/health` endpoint.
-- `8020` (`BUILTIN_MEDIA_PORT`): Built-in Media Server (Emby protocol compatible — connect Infuse, VidHub, SenPlayer, Hills, Yamby, Emby clients here).
-- `8092` (`EMBY_REVERSE_PORT`): Emby reverse proxy & 302 playback endpoint (optional).
-
-### Key Environment Variables
-- `PORT=8088`
-- `BUILTIN_MEDIA_PORT=8020`
-- `TZ=Asia/Shanghai`
-- `PUID=1000` / `PGID=1000` (Synology typically `1026`/`100`, Unraid `99`/`100`; must match NAS media folder owner)
-- `DATA_DIR=/app/data` (SQLite DBs, catalog index, poster cache, PT logo cache, logs — MUST be persisted)
-- `CONFIG_DIR=/app/config` (settings & tasks — MUST be persisted)
-- `NAS_LOCAL_ROOT=/media`
-- `STRM_OUTPUT_ROOT=/strm`
-- `COOKIE_SECURE=false` (only needed if accessing over plain HTTP when reverse-proxy headers are absent)
-
-### Critical Volume Rules
-- Persist `./data:/app/data`, `./config:/app/config`, `./strm:/strm`.
-- CloudDrive2 FUSE mount MUST include `:rslave`, e.g. `/vol1/1000/docker/clouddrive2/CloudNAS:/CloudNAS:rslave`.
-- If running Emby alongside MoviDock, mount the same host STRM folder to `/strm` in both containers (or configure `embyStrmRoot` accurately).
+When deploying, configuring, migrating, or troubleshooting MoviDock for a user, ALWAYS follow these 6 hard rules:
+1. NEVER delete, wipe, or overwrite existing user media files, existing `.strm` libraries, or manually edited `.nfo` files.
+2. NEVER trigger unprompted full-library scans or overwrite-mode metadata rebuilds on large libraries (10k+ items). Prefer real-time incremental sync and targeted directory sync.
+3. NEVER enable `webhookDelete` (sync delete) without also enabling `webhookDeleteConfirm` (delete delay confirmation >= 60s).
+4. NEVER ask users to paste plaintext passwords, cookies, API keys, passkeys, or 115 tokens into logs/public files, and NEVER bypass authentication or print secrets. Pause and instruct the user to sign in, paste secrets, or scan 115 QR codes directly in the MoviDock Web UI, then resume once confirmed.
+5. Before mutating production settings or host files, summarize the exact changes (files/paths/switches and why) and obtain explicit user confirmation.
+6. NEVER invent mount paths. Verify real host paths before generating `docker-compose.yml`, and verify real container-visible paths inside MoviDock File Manager (`/files`) before creating any archive or STRM task.
 
 ---
 
-## 3. Standard Setup Playbooks by Scenario
+## 1. Stage 0 — Host Environment & Pre-Flight Discovery
 
-### Scenario A: 115 + CloudDrive2 + Built-in Media (Recommended for New Users)
-1. **Verify Health & Mounts**:
-   - Check `/health` (confirm `>= v0.0.82`).
-   - Open `/files` to inspect real paths under `/media`, `/CloudNAS`, and `/strm`.
-2. **Plugins & Connections (`/plugins` & `/settings`)**:
-   - Configure Network Proxy in `/settings` if TMDB/Telegram/PT access requires proxy, and verify connectivity.
-   - Configure **TMDB API Key** in Plugin Center and test.
-   - Configure **CloudDrive2** (`http://<nas-ip>:19798`) and test.
-   - Ask user to scan QR in **115 Authorization** (`插件中心 → 115 授权`).
-3. **Archive & Scraping (`/archive`)**:
-   - If no strategy exists, click **一键建默认策略** (`POST /archive/rule/quick-create`) to create the standard movie/TV classification strategy.
-   - Create monitor source(s) using **CD2 网盘** + **CD2 移动文件** (never overlap source and target directories!).
-   - Keep **保留/转移来源旁挂资料** ON so existing `tvshow.nfo`/`poster.jpg`/subtitles move with videos.
-   - Enable **115 生活事件** + **定时兜底扫描** (30–60 min) + link STRM.
-   - Keep high-risk flags (`强制归档`, `普通覆盖`, `自动清理来件`) OFF unless explicitly requested.
-4. **STRM Generation (`/strm`)**:
-   - Create separate or unified STRM tasks pointing to organized movie/TV/anime roots under `/media` (or `/CloudNAS/...`) -> `/strm/...`.
-   - MUST enable all three metadata flags for instant posters:
-     - `metadataEnabled = true` (开启媒体元数据)
-     - `metadataSourceSync = true` (优先同步来源旁挂元数据 — in v0.0.82+ automatically copies show-root `tvshow.nfo`, `poster.*`, `fanart.*`, `seasonXX-poster.*` without duplicate CD2 reads)
-     - `webhookMetadata = true` (实时更新元数据 — CRITICAL so real-time CD2/115 events don't skip posters/NFO!)
+Before writing `docker-compose.yml`, inspect the target NAS/Linux host:
+1. Architecture & Docker Compose:
+   - Run `uname -m` (`x86_64` -> `linux/amd64`; `aarch64`/`arm64` -> `linux/arm64`).
+   - Verify `docker compose version` (or `docker-compose --version`).
+2. User Permissions (`PUID` / `PGID`):
+   - Run `id` on the NAS user owning the media folders.
+   - Typical defaults if checking manually:
+     - UGREEN UGOS Pro: `PUID=1000`, `PGID=1000`, root `/volume1/...`
+     - fnOS (飞牛): `PUID=1000`, `PGID=1000`, root `/vol1/1000/...`
+     - Synology DSM 7.x: `PUID=1026`, `PGID=100`, root `/volume1/...`
+     - Unraid: `PUID=99`, `PGID=100`, root `/mnt/user/...`
+     - Generic Linux: `PUID=1000`, `PGID=1000`, root `/opt/movidock`
+3. Port Availability Check:
+   - `8088` (`PORT`): MoviDock Web Admin UI, API, webhooks, `/health`.
+   - `8020` (`BUILTIN_MEDIA_PORT`): Built-in Media Server (Emby protocol compatible — connect Infuse, VidHub, SenPlayer, Hills, Yamby, Emby clients).
+   - `8092` (`EMBY_REVERSE_PORT`): Emby independent 302 direct-link reverse proxy (optional).
+   - If any port is already occupied, adjust the corresponding env var (`PORT`, `BUILTIN_MEDIA_PORT`, `EMBY_REVERSE_PORT`) cleanly instead of killing user services.
+4. Existing Stack Detection:
+   - Check if CloudDrive2 is running (`19798`) and locate its real host FUSE mount directory (e.g., `/volume1/docker/clouddrive2/CloudNAS`).
+   - Check if Emby is running (`8096`) and inspect Emby's exact STRM volume mapping (`docker inspect <emby>`) so MoviDock mounts the EXACT SAME host folder to `/strm`.
+
+---
+
+## 2. Stage 1 — Docker Compose Generation & Container Launch
+
+### Critical Mount Rules (Do NOT violate)
+- Persist `./data:/app/data` (SQLite DBs, catalog index, poster cache, PT logo cache, logs) and `./config:/app/config`.
+- Persist `<host_strm_dir>:/strm` matching Emby's `/strm` mount if Emby coexists.
+- CloudDrive2 FUSE mount MUST include `:rslave`, e.g. `/volume1/docker/clouddrive2/CloudNAS:/CloudNAS:rslave` (prevents empty dirs / `Transport endpoint is not connected` after CD2 restarts). On Synology, ensure the host mount parent is shared (`mount --make-shared`).
+- For local PT hardlink seeding, mount ONE shared parent volume (e.g., `/volume1/media:/media`) containing BOTH downloads (`/media/downloads`) and library (`/media/library`). NEVER split them into two separate `-v` mounts or hardlinks will fail with `Invalid cross-device link`.
+- Optional: mount `/var/run/docker.sock:/var/run/docker.sock` ONLY if the user wants to manage NAS Docker containers inside MoviDock's `/docker` page.
+
+### Standard `docker-compose.yml` Template (Linux NAS Recommended `network_mode: host`)
+```yaml
+services:
+  movidock:
+    image: chendaquan/movidock:latest
+    pull_policy: always
+    container_name: movidock
+    restart: unless-stopped
+    init: true
+    network_mode: host
+    environment:
+      PORT: "8088"
+      BUILTIN_MEDIA_PORT: "8020"
+      EMBY_REVERSE_PORT: "8092"
+      TZ: Asia/Shanghai
+      PUID: "1000"
+      PGID: "1000"
+      # COOKIE_SECURE: "false" # Only set if plain-HTTP LAN login redirects back to /login
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+      - /volume1/media/strm:/strm
+      # Uncomment according to user's scenario:
+      # - /volume1/media:/media
+      # - /volume1/docker/clouddrive2/CloudNAS:/CloudNAS:rslave
+      # - /var/run/docker.sock:/var/run/docker.sock
+```
+
+### Launch & Health Verification
+1. Create host directories (`mkdir -p data config <host_strm_dir>`) with matching ownership.
+2. Run `docker compose pull && docker compose up -d`.
+3. Poll `curl -sS http://127.0.0.1:8088/health` and confirm JSON returns `"status":"ok"` and `"version"` >= `"0.0.82"`.
+
+---
+
+## 3. Stage 2 — First Boot, Mount Verification & Plugin Connections
+
+1. **Admin Initialization**:
+   - Direct the user to open `http://<NAS_IP>:8088` -> `/setup` to create their admin account. Wait for user confirmation.
+2. **Container Mount Audit**:
+   - Open MoviDock File Manager (`/files`) and confirm `/strm`, `/CloudNAS`, and `/media` display real folders without permission errors.
+3. **Network Proxy (`/settings?view=network`)**:
+   - If the host cannot reach TMDB or Telegram directly, ask the user to configure HTTP/HTTPS proxy in `系统设置 → 网络与访问` and click `检测当前配置`.
+   - Note: MoviDock routes only TMDB, Telegram, and explicitly opted-in PT sites through proxy; Emby, 115 login, and 302 playback remain direct automatically.
+4. **Core Plugins (`/plugins`)**:
+   - **TMDB (`builtin.tmdb`)**: Required for archive identification, recommendations, and built-in media metadata. Pause for user to paste TMDB API Key and test.
+   - **115 Authorization (`builtin.one15`)**: Required for 115 life events, p115 file manager, 115 direct mode, 115 rapid upload, and 302 playback. Pause for user to scan QR code in MoviDock UI. One authorization is shared globally across all modules.
+   - **CloudDrive2 (`builtin.clouddrive2`)**: Required if using CD2 mount. User enters CD2 URL (e.g., `http://127.0.0.1:19798`) + API Token and clicks test.
+   - **Optional plugins**: `builtin.qbittorrent`, `builtin.opensubtitles`, `builtin.telegram-bot`, `builtin.member-telegram-bot`, `builtin.wecom`, `builtin.ai-assistant`, `builtin.one15-dedupe`, `builtin.one15-package-filter`, `builtin.one15-automation`.
+
+---
+
+## 4. Stage 3 — Scenario-Specific Playbooks (Archive -> STRM -> Media Server)
+
+### Scenario A: 115 + CloudDrive2 + Built-in Media (Recommended Full Stack)
+1. **Archive & Scraping (`/archive`)**:
+   - In `整理策略`, if no rule exists, click **一键创建默认策略** (`默认影视整理规则`, includes 6 movie + 12 TV secondary categories).
+   - In `监控源`, create monitor source:
+     - Source type: **CD2 网盘（推荐）**
+     - Transfer action: **CD2 移动文件** (0 local bandwidth)
+     - Source path vs Target path: MUST NOT overlap or nest inside each other (e.g., `/CloudNAS/115/待整理` -> `/CloudNAS/115/影视库`).
+     - Keep **保留/转移来源旁挂资料** ON so existing `tvshow.nfo` / `poster.jpg` / subtitles move with media.
+     - Enable **115 生活事件** + **定时兜底扫描** (`30`–`60` min) + **联动 STRM**.
+     - Keep high-risk options (`强制归档`, `普通覆盖`) OFF; prefer `跳过` or `权重洗版`.
+2. **Real-Time Incremental STRM (`/strm`)**:
+   - Verify top card **云端 FFprobe / MediaInfo 共享加速** is enabled (`STRM 生成自动从云端获取 FFprobe` ON -> writes `-mediainfo.json` with 0 cloud stream probe / 0 rate-limit risk).
+   - Create task(s) mapping organized cloud folders to `/strm/...` (e.g. `/CloudNAS/115/影视库/剧集` -> `/strm/剧集`).
+   - Set `cloudRootPath` accurately (e.g., `/115/影视库/剧集`) so 115 life events refresh the exact CD2 parent folder cache and trigger incremental STRM even for direct 115 mobile transfers.
+   - **CRITICAL — Enable ALL THREE metadata flags**:
+     - `metadataEnabled = true` (`开启媒体元数据`)
+     - `metadataSourceSync = true` (`优先同步来源旁挂元数据` — in v0.0.82+, automatically copies series-root `tvshow.nfo`, `poster.*`, `fanart.*`, `backdrop.*`, `clearlogo.*`, `banner.*`, `seasonXX-poster.*` to `/strm/.../{Show}/` using local cache validation)
+     - `webhookMetadata = true` (`实时更新元数据` — without this, real-time events only create `.strm` and skip posters/NFO!)
    - Enable `preserveStructure = true`, `webhookEnabled = true`, `webhookUpdate = true`.
-   - If `webhookDelete = true`, MUST set `webhookDeleteConfirm = true` with delay >= 60s.
-   - Set `cloudRootPath` accurately so 115 life events also trigger targeted CD2 cache refresh + incremental STRM.
-   - Copy the CloudDrive2 Webhook URL from `/strm` into CloudDrive2's Webhook settings.
-   - Do NOT enable aggressive short-interval full schedules (use `0` or `1440` min).
-5. **Built-in Media (`/builtin-media`)**:
-   - Add directory libraries (`电影`, `电视剧`, `动漫`, etc.) pointing to `/strm/...` categories with **自动增量入库** ON and **云端 MediaInfo** ON.
-   - Test client playback on `http://<nas-ip>:8020`.
+   - If `webhookDelete = true`, MUST set `webhookDeleteConfirm = true` with delay `>= 60`s (routes removals to `清理暂存区` first).
+   - Disable frequent full scheduled scans (`0` or `1440` min).
+   - In `/strm?view=monitor`, copy the global **CloudDrive2 Webhook URL** and instruct the user to configure it in CloudDrive2 Webhook settings.
+   - Run one initial manual sync for existing library items; all future additions run incrementally in milliseconds.
+3. **Built-in Media Server (`/builtin-media`)**:
+   - Enable independent listener on port `8020`.
+   - Add Movie / TV / Anime libraries pointing to `/strm/...` with **自动增量入库** ON.
+   - Create playback member account(s) in `/members?tab=members`.
+   - Client connection info: `http://<NAS_IP>:8020` (or HTTPS reverse proxy domain) in Infuse / VidHub / SenPlayer / Hills / Yamby / Emby App.
 
 ### Scenario B: Coexisting with Existing Emby (Zero-Risk Read-Only Second Library)
-1. Configure existing Emby server in `/emby` (URL + API Key, verify `连接成功`).
-2. In `/builtin-media`, run **从 Emby 一键迁移** — this creates matching libraries with **只读模式（0 改动媒体盘）= ON** and copies metadata/posters/MediaInfo into `/app/data/builtin-metadata`.
-3. In `/builtin-media?view=metadata`, set global **复用已有 Emby 服务器数据** to the configured Emby server (NOT "不启用").
-   - In v0.0.82+, Emby reuse hydrates full metadata before diffing (skipping already-complete items in seconds), prioritizes missing-poster items first, avoids Series category-folder collisions, and automatically schedules bounded delayed retries (45s / 90s, max 2) if incremental auto-reuse raced ahead of Emby's TMDB scrape.
-4. Also enable `metadataEnabled`, `metadataSourceSync`, and `webhookMetadata` on all STRM tasks so `/strm` always receives show-root `tvshow.nfo` and `poster.jpg` directly from CD2.
+1. Configure existing Emby server in `/emby` (URL + API Key, verify connected).
+2. In `/builtin-media`, run **从 Emby 一键迁移** with **只读模式（0 改动媒体盘）= ON** (writes metadata cache solely into `/app/data/builtin-metadata`, touching zero media/STRM files).
+3. In `/builtin-media?view=metadata`, set global **复用已有 Emby 服务器数据** to the Emby server.
+   - In v0.0.82+, Emby reuse hydrates full metadata before diffing (skipping complete items in seconds), prioritizes missing-poster items first, and schedules bounded delayed retries (45s / 90s, max 2) if incremental reuse ran before Emby finished scraping.
+4. Also ensure all STRM tasks have `metadataEnabled`, `metadataSourceSync`, and `webhookMetadata` ON.
+5. Optional: Enable Emby independent 302 reverse proxy on port `8092` in `/emby-reverse?view=settings` and design unified library covers in `/emby?view=artwork`.
 
-### Scenario C: Batch Migrating Existing PT Sites
-1. Open `/sites` -> click **一键迁移站点**.
-2. Enter source service URL (e.g. `http://<nas-ip>:3000`) and either API Token or temporary admin username/password (+ 2FA if enabled).
-3. Preview -> confirm site list & conflict mode (`skip` or `overwrite`) -> Apply.
-4. In v0.0.82+, migration automatically imports cached site icons into MoviDock's `pt-site-logos` cache, so icons display even for proxy-gated sites.
-5. Guardrail: if some sites require proxy, configure MoviDock's system proxy first, then enable `preserveProxy` during migration (or edit individual sites afterward).
+### Scenario C: Pure 115 Direct Mode (No CloudDrive2 Required)
+1. Skip CloudDrive2 mount in Compose; only persist `/app/data`, `/app/config`, `/strm`.
+2. Authorize 115 in `/plugins` (`builtin.one15`).
+3. In `/archive`, select **115 直连（免 CD2）** + **115 云端移动** + **115 生活事件** + **定时兜底扫描**.
+4. In `/strm`, create `p115` direct-link STRM tasks with metadata flags ON, then connect `/strm` to Built-in Media `8020`.
 
 ### Scenario D: Local Hard Drive + PT Seeding
-1. Mount download and media folders on the SAME filesystem volume so hardlinks work without copying bytes.
-2. In `/archive`, select **本地硬盘 / PT 盘** and **硬链接** (NEVER "移动文件" — moving breaks PT seeding!).
-3. Point Built-in Media libraries directly at the organized local media directory (no STRM required for local disks).
+1. Mount ONE shared volume containing both downloads and media library (`/media`).
+2. In `/archive`, select **本地磁盘 / PT 盘** + **硬链接** (NEVER "移动文件" — moving breaks PT seeding!).
+3. Point Built-in Media libraries directly at the organized local media path (no STRM needed for local physical disks).
+
+### Scenario E: PT Sites Management & Batch Migration (`/sites`)
+1. Supports dual API Key & Cookie auth, federated resource search, RSS, and daily auto sign-in.
+2. For batch migration from an existing external site tool: open `/sites` -> click **一键迁移** -> enter source URL + API token (or temporary admin username/password + 2FA) -> Preview -> choose `skip` or `overwrite` -> Apply.
+3. In v0.0.82+, migration imports cached original site icons into `pt-site-logos`, and `测试连接` auto-discovers `/favicon.ico` and `<link rel="icon">`.
+4. Proxy guardrail: if overseas PT sites require proxy, configure MoviDock's system proxy first before enabling per-site proxy.
+
+### Scenario F: Multi-User Sharing via Member Center & Member Cloud (`/members` & `/member-cloud`)
+1. Manage unified accounts (shared between Built-in Media `8020` and Emby), media requests, registration codes, announcements, and Telegram/email login in `/members`.
+2. In `/member-cloud`, assign each member one of 4 playback modes:
+   - **秒传直连**: Member's own bound 115 account -> 302 direct (0 host upload).
+   - **负载均衡**: Multi-115 account pool with region routing & concurrency circuit-breaker -> 302 direct (0 host upload).
+   - **源盘直连**: Host's main 115 account -> 302 direct (0 host upload, ideal for family).
+   - **游客模式**: Streams via host's Built-in Media / Emby (uses host upload bandwidth, no 115 needed).
 
 ---
 
-## 4. Fast Troubleshooting Checklist for AI Agents
+## 5. Fast Troubleshooting Decision Tree for AI Agents
 
-- **New TV/Anime shows blank in Built-in Media while Emby has posters**:
-  1. Check `/health` version: if `< v0.0.82`, upgrade image (`docker compose pull && docker compose up -d`).
-  2. Check STRM task edit page: verify `metadataEnabled`, `metadataSourceSync`, AND `webhookMetadata` ("实时更新元数据") are ALL checked.
-  3. Check `/strm/.../{Show}/` in `/files`: confirm `tvshow.nfo` and `poster.jpg` exist at series root (not only inside `Season 1/`).
-  4. If libraries are in `只读模式`, verify `/builtin-media?view=metadata` has global Emby reuse enabled and trigger one reuse pass.
-- **PT sites show default MoviDock logo**:
-  1. Upgrade to `>= v0.0.82`.
-  2. Click "测试连接" (fills `logoUrl` for reachable sites) or re-run batch site migration in `overwrite` mode to import cached icons for all sites.
-- **Archive stuck in 待处理中心 for trailing-dash filenames**:
-  1. Upgrade to `>= v0.0.81` (strips trailing `-` and reads sidecar NFO `<tmdbid>`).
-  2. Confirm the stuck item with exact TMDB ID in Pending Review.
+- **Empty `/CloudNAS` or `Transport endpoint is not connected`**:
+  - Confirm `:rslave` is present on the CloudDrive2 volume mount in `docker-compose.yml` and recreate container.
+- **`Invalid cross-device link` during local PT hardlink**:
+  - Downloads and library were split across separate Docker `-v` mounts; merge under one parent mount `/media`.
+- **New TV/Anime shows blank cards in Built-in Media while Emby has posters**:
+  1. Check `/health` version >= `v0.0.82`.
+  2. Check STRM task edit form: verify `metadataEnabled`, `metadataSourceSync`, AND `webhookMetadata` are ALL enabled.
+  3. Check `/strm/.../{Show}/` via `/files`: confirm `tvshow.nfo` and `poster.jpg` exist at series root.
+  4. For Read-Only Emby second library, verify global Emby reuse is set in `/builtin-media?view=metadata` and run one reuse pass.
 - **High idle RAM / CPU**:
-  1. Upgrade to `>= v0.0.81` (eliminates idle allocation storms & enables SQLite WAL delta + compaction).
-  2. Disable frequent scheduled full STRM scans when real-time CD2/115 events are active.
+  1. Upgrade to `>= v0.0.82` (SQLite WAL incremental delta, memory compaction, zero idle timer allocation storms).
+  2. Disable short-interval scheduled full STRM scans when real-time CD2/115 triggers are active.
+- **Client 302 playback fails over HTTPS**:
+  - Verify reverse proxy forwards `Upgrade`/`Connection` (WebSocket), `X-Forwarded-Proto`, disables `proxy_buffering`, and does NOT rewrite `302 Found` headers.
 
 ---
 
-## 5. Final Verification Checklist After AI Setup
+## 6. Mandatory 8-Point Final Acceptance Checklist
 
-After finishing setup, verify and report these 6 items to the user:
-1. `/health` returns `v0.0.82+` and healthy status.
-2. Storage & plugins (TMDB, CD2, 115, Emby if used) show connected.
-3. Archive monitor source has non-overlapping source/target paths and safe transfer mode (CD2 move for cloud / hardlink for local PT).
-4. STRM task has real-time incremental update ON, `metadataSourceSync` ON, `webhookMetadata` ON, and safe delete delay if sync-delete is enabled.
-5. Built-in Media libraries are indexed, recent movies & series show real posters and overviews, and port `8020` is reachable.
-6. PT sites (if migrated) show imported stats, real site icons, and expected connectivity.
+Before finishing, the AI Agent MUST verify and report all 8 checkpoints to the user:
+1. **Health & Version**: `GET /health` returns `status: "ok"` and `version >= 0.0.82`.
+2. **Persistence & Mounts**: `/app/data`, `/app/config`, `/strm` (and `/CloudNAS:rslave` if CD2 is used) are mounted, writable, and verified in `/files`.
+3. **Core Plugins**: TMDB, 115, CloudDrive2 (and Emby if used) pass read-only health check.
+4. **Archive Safety**: Default strategy exists; monitor source paths do NOT overlap; transfer mode matches storage (CD2 move / 115 move / local hardlink); sidecar transfer ON; fallback schedule ON; high-risk overwrite OFF.
+5. **STRM Real-Time & Metadata**: `metadataEnabled`, `metadataSourceSync`, `webhookMetadata`, `webhookEnabled`, `webhookUpdate`, `cloudRootPath`, and Cloud FFprobe are enabled; delete delay confirmation >= 60s if sync-delete is enabled; no frequent full-scan cron.
+6. **Built-in Media (`8020`) / Emby Migration**: Libraries indexed, recent movies & series render real posters/overviews, port `8020` reachable.
+7. **Security & Privacy**: Zero plaintext secrets leaked in logs/files; reverse proxy (if configured) serves clean HTTPS + WebSocket + 302 passthrough.
+8. **User Handoff Card**: Provide the exact Panel URL (`http://<NAS_IP>:8088`), Built-in Media Client URL (`http://<NAS_IP>:8020`), and next steps for Infuse / VidHub / SenPlayer / Hills / Yamby.

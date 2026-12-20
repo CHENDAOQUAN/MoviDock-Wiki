@@ -77,6 +77,7 @@ export default defineConfig({
     nav: [
       { text: '产品全景', link: '/guide/getting-started' },
       { text: '部署安装', link: '/guide/docker-install' },
+      { text: 'AI Agent 部署', link: '/guide/ai-deploy' },
       { text: '6 步实战', link: '/guide/first-run' },
       {
         text: '功能百科',
@@ -110,6 +111,7 @@ export default defineConfig({
         items: [
           { text: '产品全景与架构总览', link: '/guide/getting-started' },
           { text: 'Docker 部署与 NAS 挂载精讲', link: '/guide/docker-install' },
+          { text: 'AI Agent 一键部署指南', link: '/guide/ai-deploy' },
           { text: '从零到 4K 秒播：6 步实战', link: '/guide/first-run' }
         ]
       },

@@ -12,6 +12,7 @@
 ## Documentation Encyclopedia
 - [Overview & 15-Module Architecture](https://wiki.lblt.com/guide/getting-started): Full platform panorama, dashboard, ports (8088/8020/8092), and module map.
 - [Docker Installation & NAS Mounts](https://wiki.lblt.com/guide/docker-install): Interactive Compose builder, mount topology, `:rslave` propagation, PUID/PGID, guides for UGREEN UGOS Pro, fnOS, Synology DSM, Unraid, Linux, and HTTPS reverse proxy.
+- [AI Agent One-Click Deployment Guide](https://wiki.lblt.com/guide/ai-deploy): Interactive prompt generator for Antigravity, Claude Code, Cursor, Codex, and Cline plus complete 6-phase SOP.
 - [Zero to 4K Playback: 6-Step Onboarding](https://wiki.lblt.com/guide/first-run): Step-by-step end-to-end setup from container launch to client 302 playback.
 - [115 Auth & CloudDrive2 Webhook](https://wiki.lblt.com/workflow/clouddrive2-webhook): Multi-account 115 QR auth, CD2 API & Webhook setup, dual-trigger cache refresh.
 - [Archive & Scraping](https://wiki.lblt.com/workflow/archive): 5 sub-modules, 3 storage modes (CD2/115/Hardlink), secondary classification, quality-weight upgrades, NFO `<tmdbid>` disambiguation, safety guardrails.
