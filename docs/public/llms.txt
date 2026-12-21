@@ -1,6 +1,6 @@
 # MoviDock Official Documentation (AI & Search Index)
 
-> MoviDock is a self-hosted Go NAS media automation and built-in Emby-compatible media server platform (latest: v0.0.83).
+> MoviDock is a self-hosted Go NAS media automation and built-in Emby-compatible media server platform (latest: v0.0.84).
 > Official Website & Wiki: https://wiki.lblt.com
 > GitHub: https://github.com/CHENDAOQUAN/MoviDock
 > Docker Hub: https://hub.docker.com/r/chendaquan/movidock
@@ -28,4 +28,4 @@
 - [System Settings, Logs & Docker Containers](https://wiki.lblt.com/reference/ops-and-settings): Network proxy & public URL, encrypted backup/restore, metadata audit, subtitle recognition, live log center, and built-in container manager.
 - [Environment Variables, Ports & Directories](https://wiki.lblt.com/reference/env-and-ports): Full env var table, `/app/data`, `/app/config`, `/strm`, `/CloudNAS:rslave`, health endpoint.
 - [Troubleshooting Handbook](https://wiki.lblt.com/reference/troubleshooting): Module-by-module solutions for mounts, hardlinks, archive, STRM posters, 302 playback, PT sites, and RAM/CPU tuning.
-- [Changelog](https://wiki.lblt.com/changelog): Release history for v0.0.83, v0.0.82, v0.0.81, v0.0.80.
+- [Changelog](https://wiki.lblt.com/changelog): Release history for v0.0.84, v0.0.83, v0.0.82, v0.0.81, v0.0.80.
