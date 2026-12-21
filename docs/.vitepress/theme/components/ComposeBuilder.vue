@@ -116,7 +116,7 @@ async function copyYaml() {
   <div class="md-tool-box">
     <div class="md-tool-header">
       <h3 class="md-tool-title">交互式 Docker Compose 生成器</h3>
-      <span class="md-tool-badge">适配 v0.0.84 · amd64 / arm64</span>
+      <span class="md-tool-badge">适配 v0.0.85 · amd64 / arm64</span>
     </div>
 
     <div class="md-tool-grid">

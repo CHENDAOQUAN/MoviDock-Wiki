@@ -1,11 +1,11 @@
-# MoviDock Full AI Agent Deployment & Coaching Playbook (v0.0.84)
+# MoviDock Full AI Agent Deployment & Coaching Playbook (v0.0.85)
 
 Source: https://wiki.lblt.com/llms-full.txt
 Index: https://wiki.lblt.com/llms.txt
 Official Website & Wiki: https://wiki.lblt.com
 AI Interactive Deploy Page: https://wiki.lblt.com/guide/ai-deploy
 Project: MoviDock — Go-based all-in-one NAS media automation & built-in Emby-compatible media server.
-Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.0.84`, multi-arch `linux/amd64` + `linux/arm64` unified).
+Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.0.85`, multi-arch `linux/amd64` + `linux/arm64` unified).
 GitHub: https://github.com/CHENDAOQUAN/MoviDock
 Telegram Group: https://t.me/MovidockChat
 Telegram Channel: https://t.me/MoviDock
@@ -27,7 +27,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
 ## 1. MoviDock 9 Core Hard Specifications (Do NOT drift with outdated memory)
 
 1. **Official Images & Companion Stack**:
-   - **MoviDock** (Go single binary, `linux/amd64` & `linux/arm64` unified): `chendaquan/movidock:latest` (pinned: `chendaquan/movidock:0.0.84`).
+   - **MoviDock** (Go single binary, `linux/amd64` & `linux/arm64` unified): `chendaquan/movidock:latest` (pinned: `chendaquan/movidock:0.0.85`).
    - **CloudDrive2** (optional companion for FUSE mount): `cloudnas/clouddrive2-unstable:latest`.
    - **Emby** (optional — **MoviDock includes its own high-performance `8020` Built-in Media Server, so new users do NOT need to deploy Emby at all!**): `linuxserver/emby:latest` (do NOT map `/dev/dri` on hosts without an iGPU).
 2. **Docker Compose Syntax Red Lines**:
@@ -72,7 +72,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
   - Check real `PUID`/`PGID` via `id` (defaults: UGREEN/fnOS/Linux `1000:1000`, Synology `1026:100`, Unraid `99:100`) and port availability (`8088`, `8020`, optional `8092`).
 - **Step 2 (Container Deployment & Health Check) -> Pause Checkpoint 2**:
   - Generate clean `docker-compose.yml` (host network without `ports:`, persistent `/app/data`, `/app/config`, `/strm`, optional `:rslave`/`:rshared` CloudNAS).
-  - Run `docker compose pull && docker compose up -d`, verify `GET http://127.0.0.1:8088/health` returns `status: "ok"` and `version >= "0.0.84"`.
+  - Run `docker compose pull && docker compose up -d`, verify `GET http://127.0.0.1:8088/health` returns `status: "ok"` and `version >= "0.0.85"`.
   - Pause for user to open `http://<NAS_IP>:8088` (`/setup`) to create admin account and verify `/strm`, `/CloudNAS`, `/media` in `文件管理 → 本地目录`.
 - **Step 3 (Proxy & Core Plugins) -> Pause Checkpoint 3**:
   - Configure HTTP proxy in `系统设置 → 网络与访问` if needed and test.
@@ -139,7 +139,7 @@ services:
 - **`Invalid cross-device link` on local PT hardlink**: Merge downloads and library under ONE shared mount (`/media`).
 - **New files in 115 not seen by CD2 / Archive**: Check CD2 cache TTL on `待整理` folder (must be <= 40s, NOT 0); confirm 115 authorization & life events + 30–60m fallback scan are ON.
 - **New TV/Anime shows blank cards in Built-in Media while Emby has posters**:
-  1. Confirm `/health` version >= `v0.0.84`.
+  1. Confirm `/health` version >= `v0.0.85`.
   2. Confirm STRM task has ALL 3 flags ON: `metadataEnabled`, `metadataSourceSync`, `webhookMetadata`.
   3. Check `/strm/.../{Show}/` in `/files` for series-root `tvshow.nfo` and `poster.jpg`.
   4. For Read-Only Emby second library, confirm global Emby reuse is set in `/builtin-media?view=metadata`.
@@ -151,7 +151,7 @@ services:
 ## 5. Mandatory 8-Point Final Acceptance Report (for Autonomous Agents)
 
 Before concluding, verify and present:
-1. `GET /health` -> `ok` & `version >= 0.0.84`.
+1. `GET /health` -> `ok` & `version >= 0.0.85`.
 2. `/app/data`, `/app/config`, `/strm` (and `/CloudNAS:rslave`/`:rshared` if CD2 used) mounted and verified in `/files`.
 3. Core plugins (TMDB, 115, CD2, Emby if used) connected green.
 4. Archive strategy & non-overlapping monitor source with safe transfer mode, sidecar transfer ON, fallback ON, high-risk overwrite OFF.
