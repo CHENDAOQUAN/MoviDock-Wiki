@@ -472,8 +472,8 @@ function handleCardSpotlight(e: MouseEvent) {
       <div class="md-container md-hero-inner">
         <a href="/changelog" class="md-pill-badge">
           <span class="md-pill-dot"></span>
-          <span class="md-pill-tag">v0.0.82 正式发布</span>
-          <span class="md-pill-text">STRM 剧集根目录同步 · 云端 FFprobe 加速 · 全站图文百科上线</span>
+          <span class="md-pill-tag">v0.0.83 正式发布</span>
+          <span class="md-pill-text">双语 TMDB 精准核验 · 115 转存秒级归档 · 零空跑 STRM 通知</span>
           <svg class="md-pill-arrow" viewBox="0 0 16 16" fill="none">
             <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -602,7 +602,7 @@ function handleCardSpotlight(e: MouseEvent) {
                 </div>
                 <div class="md-window-url">
                   <span class="md-live-dot"></span>
-                  <span>MoviDock Control Center · v0.0.82</span>
+                  <span>MoviDock Control Center · v0.0.83</span>
                 </div>
                 <div class="md-window-status">
                   <span class="md-stat-chip">RAM 118 MB</span>
