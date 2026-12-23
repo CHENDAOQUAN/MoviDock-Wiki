@@ -1,6 +1,6 @@
 # MoviDock Official Documentation (AI & Search Index)
 
-> MoviDock is a self-hosted Go NAS media automation and built-in Emby-compatible media server platform (latest: v0.0.86).
+> MoviDock is a self-hosted Go NAS media automation and built-in Emby-compatible media server platform (latest: v0.0.87).
 > Official Website & Wiki: https://wiki.lblt.com
 > GitHub: https://github.com/CHENDAOQUAN/MoviDock
 > Docker Hub: https://hub.docker.com/r/chendaquan/movidock
@@ -22,10 +22,10 @@
 - [Emby Media Service, 302 Proxy & Artwork Studio](https://wiki.lblt.com/workflow/emby-service): Multi-server management, 8092 independent 302 proxy, request logs, watch stats, 6-template library artwork studio.
 - [File Manager & 115 Rapid Upload](https://wiki.lblt.com/workflow/files-and-115): Unified Local/p115/CloudDrive2 file manager and dedicated 115 rapid upload queue.
 - [Recommendations & Discovery](https://wiki.lblt.com/workflow/recommendations): TMDB trending discovery, library-status badges, federated resource search, and show subscriptions.
-- [PT Sites, Federated Search & Auto Sign-in](https://wiki.lblt.com/workflow/pt-sites): Dual API/Cookie auth, two-step batch migration with cached icon import, RSS search, daily sign-in, proxy guardrails.
+- [PT Sites, Federated Search & Auto Sign-in](https://wiki.lblt.com/workflow/pt-sites): Full PT automation console (v0.0.87+): sparkline KPI cards, quick credential repair, rate-protected slide-over resource drawer with promo/H&R/in-library badges, 5-tab workbench (chase subscriptions, new-torrent monitor strategies, streaming search, live qBittorrent queue, monitor audit), two-step batch migration, and daily sign-in.
 - [Member Center & Member Cloud Transfer](https://wiki.lblt.com/workflow/members): Unified member accounts, media requests, registration codes, announcements, and 4 cloud playback modes (rapid direct / multi-account load-balanced pool with region routing / source direct / guest relay).
 - [Plugin Center, AI Assistant & Remote Control](https://wiki.lblt.com/workflow/plugins-and-ai): All 17 built-in plugins (115 tools, OpenSubtitles, qBittorrent, Admin & Member Telegram bots, WeCom, AI diagnostic chat) plus external plugin host.
 - [System Settings, Logs & Docker Containers](https://wiki.lblt.com/reference/ops-and-settings): Network proxy & public URL, encrypted backup/restore, metadata audit, subtitle recognition, live log center, and built-in container manager.
 - [Environment Variables, Ports & Directories](https://wiki.lblt.com/reference/env-and-ports): Full env var table, `/app/data`, `/app/config`, `/strm`, `/CloudNAS:rslave`, health endpoint.
 - [Troubleshooting Handbook](https://wiki.lblt.com/reference/troubleshooting): Module-by-module solutions for mounts, hardlinks, archive, STRM posters, 302 playback, PT sites, and RAM/CPU tuning.
-- [Changelog](https://wiki.lblt.com/changelog): Release history for v0.0.86, v0.0.85, v0.0.84, v0.0.83, v0.0.82, v0.0.81, v0.0.80.
+- [Changelog](https://wiki.lblt.com/changelog): Release history for v0.0.87, v0.0.86, v0.0.85, v0.0.84, v0.0.83, v0.0.82, v0.0.81, v0.0.80.
