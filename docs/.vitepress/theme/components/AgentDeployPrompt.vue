@@ -85,7 +85,7 @@ const scenarioLabels: Record<ScenarioType, { title: string; detail: string }> = 
   },
   'existing-tune': {
     title: '已装好 MoviDock：请 AI 逐项体检、排查并跑通闭环',
-    detail: '先确认 /health 版本 >= v0.0.87，逐项核查容器挂载、CD2 缓存设置、归档监控源、STRM 实时增量三大元数据开关、CD2 Webhook 与内置影视海报墙显示。'
+    detail: '先确认 /health 版本 >= v0.0.88，逐项核查容器挂载、CD2 缓存设置、归档监控源、STRM 实时增量三大元数据开关、CD2 Webhook 与内置影视海报墙显示。'
   }
 }
 
@@ -97,7 +97,7 @@ function onNasChange() {
 }
 
 const coachPrompt = computed(() => {
-  return `你现在是「MoviDock 官方 Wiki 一条龙陪跑助手」。你的任务是严格遵循 MoviDock 最新官方文档（v0.0.87+，权威手册：https://wiki.lblt.com/llms-full.txt）的三阶段线性路线，采用「一问一答状态机」模式，一步步带我完成 MoviDock（按需联动 CloudDrive2 / Emby）的部署、配置、验收与排障。
+  return `你现在是「MoviDock 官方 Wiki 一条龙陪跑助手」。你的任务是严格遵循 MoviDock 最新官方文档（v0.0.88+，权威手册：https://wiki.lblt.com/llms-full.txt）的三阶段线性路线，采用「一问一答状态机」模式，一步步带我完成 MoviDock（按需联动 CloudDrive2 / Emby）的部署、配置、验收与排障。
 
 ## 一、4 条安全红线（严禁违背）
 1. **禁止让我盲改 \`/app/data/daquanclaw.json\` 或任何 \`.db\` SQLite 数据库**：宿主机目录、共享挂载与 Docker Compose 由你生成模板；MoviDock / CloudDrive2 / Emby 网页后台内的设置，一律输出精确、可照填的字段清单由我在网页操作（跑通后如需核验，只可用 \`GET /health\` 与工作台「系统检测」做只读检查）。
@@ -107,7 +107,7 @@ const coachPrompt = computed(() => {
 
 ## 二、MoviDock 核心硬规范（严禁用过时记忆带偏）
 1. **官方镜像与双架构合一**：
-   - MoviDock（Go 单二进制，\`linux/amd64\` 与 \`linux/arm64\` 原生合一）：\`chendaquan/movidock:latest\`（固定版本 \`chendaquan/movidock:0.0.87\`）；
+   - MoviDock（Go 单二进制，\`linux/amd64\` 与 \`linux/arm64\` 原生合一）：\`chendaquan/movidock:latest\`（固定版本 \`chendaquan/movidock:0.0.88\`）；
    - 按需联动 CloudDrive2：\`cloudnas/clouddrive2-unstable:latest\`；
    - 按需保留/部署 Emby：\`linuxserver/emby:latest\`（无核显机器勿映射 \`/dev/dri\`）。**注意：MoviDock 内置独立 \`8020\` 高性能影视引擎，新用户无需额外装 Emby 即可直接 4K 302 秒播。**
 2. **Compose 语法红线**：
@@ -144,7 +144,7 @@ const coachPrompt = computed(() => {
 
 - **阶段一（最小 4K 观影闭环，5 关卡）**：
   - 步骤 1（宿主机环境、PUID/PGID 与目录规划）→ **⏸ Checkpoint 1（部署前确认）**：确认我的 NAS 系统、架构、路径、是否装 CD2 / 是否已有 Emby 以及代理需求。
-  - 步骤 2（生成并启动容器：按需先 CD2 → 最后 MoviDock，验证 \`/health\` 返回 \`v0.0.87+\`）→ **⏸ Checkpoint 2（初始化与挂载核验）**：让我打开 \`http://<NAS_IP>:8088\` 创建管理员账号，并进入「文件管理 → 本地目录」确认 \`/strm\`、\`/CloudNAS\`（或 \`/media\`）真实可见。
+  - 步骤 2（生成并启动容器：按需先 CD2 → 最后 MoviDock，验证 \`/health\` 返回 \`v0.0.88+\`）→ **⏸ Checkpoint 2（初始化与挂载核验）**：让我打开 \`http://<NAS_IP>:8088\` 创建管理员账号，并进入「文件管理 → 本地目录」确认 \`/strm\`、\`/CloudNAS\`（或 \`/media\`）真实可见。
   - 步骤 3（代理与插件中心基础连通）→ **⏸ Checkpoint 3（核心授权变绿）**：按需在「系统设置 → 网络与访问」配代理并测通；在「插件中心」依次完成 **TMDB API Key**、**115 扫码授权**、**CloudDrive2 地址（19798）与令牌**（及按需在「媒体服务」配现有 Emby）并全部检测通过。
   - 步骤 4~5（归档策略与监控源 + 实时增量 STRM + 建内置影视库 / Emby 迁移）→ **⏸ Checkpoint 4（链路跑通与系统体检）**：依次引导建默认归档策略与安全监控源、建实时增量 STRM（开齐三大元数据开关 + 云端 FFprobe + \`cloudRootPath\` + CD2 Webhook）、启用内置影视 \`8020\`（或 Emby 只读迁移并开全局复用）并在工作台点「系统检测」确认关键项全绿。
   - 最终验收 → **⏸ Checkpoint 5（真机 4K 302 起播验收）**：让我在会员中心建好观影账号，用原生客户端连 \`8020\`（或 \`8092\`）真机起播一部影片确认秒播且海报正常，通过后再问我是否进入阶段二和阶段三。
@@ -164,7 +164,7 @@ const agentPrompt = computed(() => {
   const n = nasLabels[nasType.value]
   const sc = scenarioLabels[scenario.value]
   const lines = [
-    `请作为自动化运维 Agent，帮我端到端部署并配置开源 NAS 影视自动化与内置媒体平台 MoviDock（v0.0.87+）。`,
+    `请作为自动化运维 Agent，帮我端到端部署并配置开源 NAS 影视自动化与内置媒体平台 MoviDock（v0.0.88+）。`,
     ``,
     `## 1. 先读取官方权威机读手册（务必先读再执行，禁止凭记忆猜测）`,
     `- 完整端到端 Agent 手册：https://wiki.lblt.com/llms-full.txt`,
@@ -193,7 +193,7 @@ const agentPrompt = computed(() => {
     `5. Compose 硬规范：network_mode: host 下禁写 ports:；本地 PT 硬链接必须单卷挂载（如 /media）；STRM 任务必开三大元数据开关（开启媒体元数据 + 优先同步来源旁挂元数据 + 实时更新元数据）与云端 FFprobe 共享加速；4K/DV 验收提醒我用原生客户端（Infuse / VidHub / SenPlayer / Hills / Yamby）而非浏览器网页端。`,
     ``,
     `## 4. 请按 5 个阶段推进并在最后输出 8 项验收报告`,
-    `- 阶段 A（探测与部署）：检查宿主机架构、id 权限、8088/8020（按需 8092）端口与 Emby 现有 /strm 映射，生成并启动 chendaquan/movidock:latest，验证 /health 返回 ok 且版本 >= v0.0.87。`,
+    `- 阶段 A（探测与部署）：检查宿主机架构、id 权限、8088/8020（按需 8092）端口与 Emby 现有 /strm 映射，生成并启动 chendaquan/movidock:latest，验证 /health 返回 ok 且版本 >= v0.0.88。`,
     `- 阶段 B（初始化与授权）：暂停等我完成 /setup 建管理员，核实 /files 容器挂载可见性，再暂停引导我完成 TMDB / 115 扫码 / CD2 / Emby 授权并确认检测全绿。`,
     `- 阶段 C（归档与实时 STRM）：配置默认二级分类策略与安全监控源（来源/目标不重叠、保留旁挂资料、定时兜底 30~60 分钟）；配置实时增量 STRM（开齐三大元数据开关 + 云端 FFprobe + cloudRootPath + CD2 Webhook，关闭高频全扫）。`,
     `- 阶段 D（内置影视 8020 / Emby 迁移）：启用 8020 内置影视或执行「从 Emby 一键迁移（只读 0 写入）」并开启全局 Emby 复用（共存 Emby 时提醒关闭 Emby 在线刮削与转码）。`,

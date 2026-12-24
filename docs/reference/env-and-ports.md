@@ -60,7 +60,7 @@ MoviDock 暴露无鉴权轻量探针 `/health`，可直接对接 Docker `HEALTHC
 ```bash
 curl -s http://127.0.0.1:8088/health
 # 返回示例：
-# {"name":"MoviDock","status":"ok","version":"0.0.87"}
+# {"name":"MoviDock","status":"ok","version":"0.0.88"}
 ```
 
 ---
