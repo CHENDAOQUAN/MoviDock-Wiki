@@ -8,7 +8,20 @@ docker compose pull && docker compose up -d
 
 ---
 
-## v0.0.90（最新）
+## v0.0.91（最新）
+
+- **彻底消除 STRM / 归档后台队列空闲全表扫描与高 CPU / GC 风暴**：
+  - 为 `strm_metadata_queue` 新增部分索引 `idx_strm_metadata_queue_queued WHERE state='queued'`，根除 6 个工作协程每 3 秒全表翻扫十几万行已完成记录导致的空闲高 CPU 与每秒 GC，并将 6 个独立定时器合并为 1 个共享 15 秒低频兜底时钟（新任务仍 0ms 即时唤醒）；
+  - 为 `movidock_strm_library_triggers`、`archive_jobs`、`archive_scan_events` 与 `movidock_transfer_progress` 补齐部分与复合索引，并为 `strm-metadata.sqlite` 与 `archive.db` 收口 64 MB WAL 上限。
+- **内置媒体库扫描全面后台化 + 顶部常驻全局实时进度条（切页 / 关网页不断任务）**：
+  - 「扫描全部媒体库」改为 `background=1` 顺序加入服务端独立后台队列，彻底修复切页或关闭浏览器触发 `context canceled` 导致多库扫描中断的问题；
+  - 控制台顶部新增自动恢复的「后台扫描总进度条」（展示当前扫描库、实时百分比、排队库数与一键「停止全部」），同步每张卡片独立进度条。
+- **PT 站点管理「快捷更新凭证」支持先测试连通性、测试通过后再保存**：
+  - 新增「测试连接」与「测试并保存」护栏：先在不修改已存配置的前提下实时验证新 Cookie / API Key，测试失败绝不覆盖原凭证，测试通过后自动保存并同步写入最新连接状态与流量/做种/魔力值；自带 2 分钟同凭证免重复探测缓存，避免触发 PT 站限频。
+
+---
+
+## v0.0.90
 
 - **内置影视大库首页与剧集分类提速至毫秒级（彻底根治 71 秒 SQLite 全单集回扫）**：
   - **覆盖索引消除 N+1 剧集计数慢查询**：新增覆盖索引 `idx_ci_parent_type_vis`，重构 `SeriesSeasonEpisodeCountsSQLite` 去掉导致 SQLite 全单集回扫的 `OR` 子查询，并新增批量查询 `BatchSeriesEpisodeCountsSQLite` / `FastBatchEpisodeCounts`，将十万级单集库的 `/builtin-media` 首页与客户端剧集分类从数十秒压至毫秒级；
