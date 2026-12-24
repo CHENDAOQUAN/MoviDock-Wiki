@@ -8,7 +8,22 @@ docker compose pull && docker compose up -d
 
 ---
 
-## v0.0.88（最新）
+## v0.0.89（最新）
+
+- **彻底修复 `v0.0.88` 零全库常驻（Zero-RAM）清库与高 CPU 死循环，并新增开机无损自愈与覆盖索引**：
+  - **根治 Zero-RAM 清库与 350% CPU 死循环**：修复 `RefreshClassificationsReadOnly` 与 `RegisterOutputs` 在零全库常驻模式下从空内存表覆盖写 SQLite 的缺陷，全面改用精准 SQLite 增量读写（`SyncDelta`），并补齐新建目录库、掉盘保护与元数据导入的 Zero-RAM 边界；
+  - **开机无损自愈孤儿剧集**：从 `v0.0.88` 升级重启时自动检测已有单集（Episode）但缺失顶层 `Series`/`Season` 外壳的剧集，数秒内原地重建外壳并回挂本地 `tvshow.nfo` 与海报，无需重新扫盘；
+  - **SQLite 覆盖索引与页缓存收口**：新增 `idx_ci_ep_summary` 覆盖部分索引（零临时 B-Tree），为 `builtin_media_catalog.db` 与 `strm.db` 设置 `journal_size_limit=64MB` 并收口 `mmap_size=128MB`，压低大库统计耗时与容器页缓存占用；修复「内置影视 → 观看」页错误横幅。
+- **归档「待处理中心」升级多集批量手工识别与同集重复一键去重**：
+  - 批量手工识别遇个别同集重复冲突时自动提交所有无冲突剧集、仅保留冲突项，不再整组拦截；
+  - 「查看逐集明细」内新增单集多选框、同集重复角标、分季快筛胶囊、`全选当前` / `一键去重选` / `清空` 及 `批量手工识别已选（N 集）` 工具栏；批量识别弹窗同步支持逐文件勾选、分季筛选与「一键排除重复集」。
+- **MP / 归档 STRM → Emby 秒级直通定向刷新与队列隔离**：
+  - 全部归档与 MoviePilot 产生的 STRM 变更统一走 `1s / 4s` 秒级快车道，新增按 TMDB ID 反查并直呼 `POST /Items/{seriesId}/Refresh` 的定向刷剧能力（直接绕过 Emby 60 秒默认监测延迟）；新剧优先按匹配 `VirtualFolder ItemId` 刷新对应媒体库，避免在 PB 级大库误触发全局扫库；
+  - 外置 Emby 刷新队列（`deliverLibrary`）与内置影视入库队列（`deliverBuiltin`）并发槽位彻底隔离，消除大库入库任务饿死 Emby 通知的问题。
+
+---
+
+## v0.0.88
 
 - **PB / 千万级超大规模媒体库底层架构彻底重构（零配置原地无损升级）**：
   - **内置影视「零全库内存常驻」SQLite-Native + FTS5 + `mmap` 引擎**：开启 256 MB 零拷贝页映射与并发读池，新增物化查询列、覆盖索引、标准化分面表以及基于 `rowid` 主键 `O(log N)` 维护的 **SQLite FTS5 Trigram 全文索引**；媒体总数 ≥ 5,000 条自动零配置切入零全库常驻模式（`s.items` / `s.overrides` / `catalogIndex.items` 全部 0 常驻，Go 堆常驻压至个位数 MB，中英文搜索/筛选/排序降至毫秒级），彻底根治大库内存飙升与多协程重建风暴；老库原地无损升级，完整保留原条目 ID、手动元数据覆盖、观看进度/收藏、隐藏条目与已登录播放器令牌；
