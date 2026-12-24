@@ -92,7 +92,7 @@ docker compose up -d
 
 # 3. 验证服务健康状态与版本号
 curl -s http://127.0.0.1:8088/health
-# 正常返回示例：{"name":"MoviDock","status":"ok","version":"0.0.91"}
+# 正常返回示例：{"name":"MoviDock","status":"ok","version":"0.0.92"}
 ```
 
 ::: tip 关于宿主机 Docker 容器管理功能
@@ -154,5 +154,5 @@ location / {
 docker compose pull && docker compose up -d
 ```
 
-- **锁定指定版本**：将镜像名改为 `chendaquan/movidock:0.0.91` 即可固定版本；
+- **锁定指定版本**：将镜像名改为 `chendaquan/movidock:0.0.92` 即可固定版本；
 - **跨设备迁移 NAS**：停止旧机容器，完整打包复制 `./data` 和 `./config`（以及 `./strm`）到新机对应目录，保持相同 `compose.yaml` 启动即可秒级恢复全部媒体索引、会员账号与任务配置；也可以在「**系统设置 → 备份与恢复**」一键导出加密配置包。
