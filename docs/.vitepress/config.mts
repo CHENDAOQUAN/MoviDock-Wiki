@@ -7,7 +7,7 @@ const jsonLdSoftware = JSON.stringify({
   alternateName: ['MoviDock NAS', 'MoviDock 媒体自动化平台'],
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Linux, Docker (amd64/arm64), Synology DSM, UGREEN UGOS Pro, fnOS, Unraid',
-  softwareVersion: '0.0.89',
+  softwareVersion: '0.0.90',
   url: 'https://wiki.lblt.com',
   downloadUrl: 'https://hub.docker.com/r/chendaquan/movidock',
   codeRepository: 'https://github.com/CHENDAOQUAN/MoviDock',
@@ -97,7 +97,7 @@ export default defineConfig({
       },
       { text: '运维排错', link: '/reference/troubleshooting' },
       {
-        text: 'v0.0.89',
+        text: 'v0.0.90',
         items: [
           { text: '更新日志', link: '/changelog' },
           { text: 'Docker Hub', link: 'https://hub.docker.com/r/chendaquan/movidock' },

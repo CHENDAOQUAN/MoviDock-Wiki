@@ -8,7 +8,16 @@ docker compose pull && docker compose up -d
 
 ---
 
-## v0.0.89（最新）
+## v0.0.90（最新）
+
+- **内置影视大库首页与剧集分类提速至毫秒级（彻底根治 71 秒 SQLite 全单集回扫）**：
+  - **覆盖索引消除 N+1 剧集计数慢查询**：新增覆盖索引 `idx_ci_parent_type_vis`，重构 `SeriesSeasonEpisodeCountsSQLite` 去掉导致 SQLite 全单集回扫的 `OR` 子查询，并新增批量查询 `BatchSeriesEpisodeCountsSQLite` / `FastBatchEpisodeCounts`，将十万级单集库的 `/builtin-media` 首页与客户端剧集分类从数十秒压至毫秒级；
+  - **「最近入库」零临时排序**：新增轻量顶层作品部分索引 `idx_ci_lib_top_added` 与 `idx_ci_top_added`（不含海量单集），实现每库最新 24 部与全局最新 30 部直接索引截断读取，零 `TEMP B-TREE`；
+  - **修复工作台内置媒体单集统计为 `0` 与慢加载**：工作台 `/profile?library=builtin` 改用 `LibrarySummaries()` 与 `LatestVisibleBrowseItems(..., 30)`，单集数实时准确且加载降至毫秒级。
+
+---
+
+## v0.0.89
 
 - **彻底修复 `v0.0.88` 零全库常驻（Zero-RAM）清库与高 CPU 死循环，并新增开机无损自愈与覆盖索引**：
   - **根治 Zero-RAM 清库与 350% CPU 死循环**：修复 `RefreshClassificationsReadOnly` 与 `RegisterOutputs` 在零全库常驻模式下从空内存表覆盖写 SQLite 的缺陷，全面改用精准 SQLite 增量读写（`SyncDelta`），并补齐新建目录库、掉盘保护与元数据导入的 Zero-RAM 边界；

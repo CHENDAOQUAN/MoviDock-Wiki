@@ -24,7 +24,7 @@
 | 阶段 | 暂停关卡 | AI 自动完成 / 精准指导 | 需要你亲自操作（约 30 秒） |
 | --- | --- | --- | --- |
 | **阶段一 · 最小 4K 闭环** | **⏸ Checkpoint 1**<br>环境与路径规划 | 只问 5 项核心环境信息（NAS 系统、架构、存储根、是否用 CD2 / Emby、是否要代理），核对 `PUID/PGID` 与端口空闲 | 回复 5 项基本情况 |
-| | **⏸ Checkpoint 2**<br>容器部署与初始化 | 生成严格合规的 `docker-compose.yml`（`host` 下禁写 `ports:`、CD2 `:shared` / MoviDock `:rslave`、PT 单卷同挂），核验 `/health` 返回 `v0.0.89+` | 打开 `http://NAS_IP:8088` 建管理员，并在「文件管理」确认挂载可见 |
+| | **⏸ Checkpoint 2**<br>容器部署与初始化 | 生成严格合规的 `docker-compose.yml`（`host` 下禁写 `ports:`、CD2 `:shared` / MoviDock `:rslave`、PT 单卷同挂），核验 `/health` 返回 `v0.0.90+` | 打开 `http://NAS_IP:8088` 建管理员，并在「文件管理」确认挂载可见 |
 | | **⏸ Checkpoint 3**<br>代理与核心插件变绿 | 指导按需配代理（保留 Emby/115 直连），列出插件中心精准填项 | 自己粘贴 TMDB API Key / CD2 Token、手机 **115 App 扫码授权**（绝不发明文进聊天） |
 | | **⏸ Checkpoint 4**<br>归档 + STRM + 媒体库 | 引导建默认策略、安全监控源、实时增量 STRM（三大元数据开关 + 云端 FFprobe + `cloudRootPath` + 删除延迟 ≥60s + CD2 Webhook）与内置影视 `8020`（或 Emby 只读迁移） | 按清单点选保存，在工作台点「系统检测」确认全绿 |
 | | **⏸ Checkpoint 5**<br>真机 4K 302 起播 | 协助建好会员账号，输出 `8020`（或 `8092`）客户端直连参数 | 用 **Infuse / VidHub / SenPlayer / Hills / Yamby** 真机起播 1 部 4K 影片（勿用网页端测 4K 编码） |
