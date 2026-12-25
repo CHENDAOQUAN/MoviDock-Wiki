@@ -472,8 +472,8 @@ function handleCardSpotlight(e: MouseEvent) {
       <div class="md-container md-hero-inner">
         <a href="/changelog" class="md-pill-badge">
           <span class="md-pill-dot"></span>
-          <span class="md-pill-tag">v0.0.92 正式发布</span>
-          <span class="md-pill-text">内置影视单库扫码与全局进度条实时生效 · 消除空闲队列高 CPU · PT 凭证先测通再保存</span>
+          <span class="md-pill-tag">v0.0.93 正式发布</span>
+          <span class="md-pill-text">内置影视只读库人物头像 Emby 复用与补全 · 光鸭云盘免 CD2 原生直连 · 三端回执全同步</span>
           <svg class="md-pill-arrow" viewBox="0 0 16 16" fill="none">
             <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -602,7 +602,7 @@ function handleCardSpotlight(e: MouseEvent) {
                 </div>
                 <div class="md-window-url">
                   <span class="md-live-dot"></span>
-                  <span>MoviDock Control Center · v0.0.92</span>
+                  <span>MoviDock Control Center · v0.0.93</span>
                 </div>
                 <div class="md-window-status">
                   <span class="md-stat-chip">RAM 118 MB</span>

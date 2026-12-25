@@ -8,7 +8,24 @@ docker compose pull && docker compose up -d
 
 ---
 
-## v0.0.92（最新）
+## v0.0.93（最新）
+
+- **内置影视人物头像 Emby 自动复用、只读库安全补全与大库筛选提速**：
+  - 支持直接按需复用原版 Emby 人物头像（兼容本地 `EmbyPeopleDir` 现代 `<Name>-tmdb-<ID>/folder.jpg` 目录与远程 Emby API 懒拉取），并统一落盘至 MoviDock 内部共享缓存目录（`builtin-media-person-portraits`），按演员名跨作品共享，0 改动媒体目录；
+  - 计划任务「演职人员头像补全」全面支持**只读媒体库**安全运行（优先复用 Emby 头像，缺失时回退 TMDB 并仅写入内部共享缓存，0 改动只读目录），单次上限提升至 1000 部并自动跳过已本地缓存与 24 小时内已尝试作品；
+  - 修复万级大库下 `/builtin-media/search?issue=portraits` 筛选触发 503 超时的问题，改用 SQLite 索引字段与一次性缓存目录快照，毫秒级返回结果。
+- **光鸭云盘（GuangYaPan）免 CD2 原生全链路直连适配**：
+  - 完整接入光鸭文件管理（`/files?source=guangya`）、STRM 生成（`sourceProvider="guangya"`）、`/stream/guangya` 签名 302 直链播放（按 `urlDuration` 动态封顶缓存 TTL、客户端 IP 隔离、`contentPathMappings` 路径映射与会员播放兼容）、免流量云端 MediaInfo 提取、云端归档刮削（含整目录移动/复制/改名/递归覆盖）及 STRM ↔ 光鸭双向联动删除与 Emby/内置影视深度删除。
+- **Telegram / 企业微信 / AI 助手三端资源转存与入库回执全面同步**：
+  - 统一三端 115 接单、失败、待确认与未配置提示文案，并将归档完成影视卡片、入库待确认提示及无需新入库结单同步回写至发起请求的 AI 助手卡片，修正卡片步骤进度条与耗时展示。
+- **内置影视、容器自更新与 PT 站点稳定性增强**：
+  - 修复多库后台扫描锁等待超时及 Zero-RAM 模式下 Emby 复用 / 云端 MediaInfo 扫描范围加载问题；
+  - 新增 Docker `host` 网络模式自更新辅助流程（`-docker-recreate-helper`），防止 `/docker` 页自更新中断；
+  - 站点管理编辑弹窗与快捷菜单显眼位置新增代理开关，细化网络异常分类提示。
+
+---
+
+## v0.0.92
 
 - **修复内置影视单库扫码按钮与卡片/全局实时进度条因路由守卫遗漏 `_routeBuiltin` 未生效的问题**：
   - 将单库扫码异步提交拦截、卡片独立进度条及顶部全局后台扫描进度横幅轮询从仅限归档/文件/STRM 的路由守卫中拆出并补齐 `_routeBuiltin`，同时将进度条轮询与扫码表单解耦；
