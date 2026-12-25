@@ -72,7 +72,7 @@ const composeYaml = computed(() => {
   const volumes = [
     `      - ${dataRoot.value}/data:/app/data`,
     `      - ${dataRoot.value}/config:/app/config`,
-    `      - ${dataRoot.value}/strm:/strm`
+    `      - ${mediaRoot.value}/strm:/strm`
   ]
   if (withLocalMedia.value) {
     volumes.push(`      - ${mediaRoot.value}:/media`)
@@ -116,7 +116,7 @@ async function copyYaml() {
   <div class="md-tool-box">
     <div class="md-tool-header">
       <h3 class="md-tool-title">交互式 Docker Compose 生成器</h3>
-      <span class="md-tool-badge">适配 v0.0.93 · amd64 / arm64</span>
+      <span class="md-tool-badge">适配 v0.0.94 · amd64 / arm64</span>
     </div>
 
     <div class="md-tool-grid">

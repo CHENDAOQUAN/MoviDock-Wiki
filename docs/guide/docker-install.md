@@ -66,10 +66,11 @@ id
 
 ### 2. 飞牛 fnOS（Docker Compose 部署）
 
-1. 在「文件管理」中找到个人存储根路径（右键文件夹属性 → 复制原始路径，常见为 `/vol1/1000/...`），建好 `docker/movidock/data`、`docker/movidock/config` 和 `media/strm`；
-2. 打开 fnOS「**Docker → Compose → 新增项目**」，选择路径并选择「创建 `docker-compose.yml`」；
-3. 粘贴上方生成器生成的「飞牛 fnOS」配置，确认 `network_mode: host` 与 CD2 的 `:rslave` 路径无误；
-4. 点击创建并启动，浏览器访问 `http://你的飞牛IP:8088`。
+1. 在「文件管理 → 我的文件」中找到个人存储根路径（右键文件夹属性 → 复制原始路径，常见为 `/vol1/1000/...`；Docker 选择路径界面可能显示为 `存储空间 1/用户 1000 的文件/...`，但 YAML 中须填写 Linux 真实路径 `/vol1/1000/...`）；
+2. **务必先在文件管理中手动新建** `docker/movidock/data`、`docker/movidock/config` 和 `media/strm`，避免 Docker 启动时以 `root` 自动创建目录导致文件管理中不可见或 `PUID=1000` 写入权限异常；
+3. 打开 fnOS「**Docker → Compose → 新增项目**」，选择路径并选择「创建 `docker-compose.yml`」；
+4. 粘贴上方生成器生成的「飞牛 fnOS」配置，确认 `network_mode: host` 与 CD2 的 `:rshared`（或 `:rslave`）路径无误；若本机已有 Emby 容器使用 `UID=1000, GID=100`，可将 MoviDock 的 `PGID` 一并对齐为 `100` 或确保共享媒体目录属组可读写；
+5. 点击创建并启动，浏览器访问 `http://你的飞牛IP:8088`。
 
 ### 3. 群晖 DSM 7.2+（Container Manager 部署）
 
@@ -92,7 +93,7 @@ docker compose up -d
 
 # 3. 验证服务健康状态与版本号
 curl -s http://127.0.0.1:8088/health
-# 正常返回示例：{"name":"MoviDock","status":"ok","version":"0.0.93"}
+# 正常返回示例：{"name":"MoviDock","status":"ok","version":"0.0.94"}
 ```
 
 ::: tip 关于宿主机 Docker 容器管理功能
@@ -154,5 +155,5 @@ location / {
 docker compose pull && docker compose up -d
 ```
 
-- **锁定指定版本**：将镜像名改为 `chendaquan/movidock:0.0.93` 即可固定版本；
+- **锁定指定版本**：将镜像名改为 `chendaquan/movidock:0.0.94` 即可固定版本；
 - **跨设备迁移 NAS**：停止旧机容器，完整打包复制 `./data` 和 `./config`（以及 `./strm`）到新机对应目录，保持相同 `compose.yaml` 启动即可秒级恢复全部媒体索引、会员账号与任务配置；也可以在「**系统设置 → 备份与恢复**」一键导出加密配置包。

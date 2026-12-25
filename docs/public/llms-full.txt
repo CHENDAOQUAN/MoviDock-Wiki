@@ -1,11 +1,11 @@
-# MoviDock Full AI Agent Deployment & Coaching Playbook (v0.0.93)
+# MoviDock Full AI Agent Deployment & Coaching Playbook (v0.0.94)
 
 Source: https://wiki.lblt.com/llms-full.txt
 Index: https://wiki.lblt.com/llms.txt
 Official Website & Wiki: https://wiki.lblt.com
 AI Interactive Deploy Page: https://wiki.lblt.com/guide/ai-deploy
 Project: MoviDock — Go-based all-in-one NAS media automation & built-in Emby-compatible media server.
-Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.0.93`, multi-arch `linux/amd64` + `linux/arm64` unified).
+Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.0.94`, multi-arch `linux/amd64` + `linux/arm64` unified).
 GitHub: https://github.com/CHENDAOQUAN/MoviDock
 Telegram Group: https://t.me/MovidockChat
 Telegram Channel: https://t.me/MoviDock
@@ -27,7 +27,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
 ## 1. MoviDock 9 Core Hard Specifications (Do NOT drift with outdated memory)
 
 1. **Official Images & Companion Stack**:
-   - **MoviDock** (Go single binary, `linux/amd64` & `linux/arm64` unified): `chendaquan/movidock:latest` (pinned: `chendaquan/movidock:0.0.93`).
+   - **MoviDock** (Go single binary, `linux/amd64` & `linux/arm64` unified): `chendaquan/movidock:latest` (pinned: `chendaquan/movidock:0.0.94`).
    - **CloudDrive2** (optional companion for FUSE mount): `cloudnas/clouddrive2-unstable:latest`.
    - **Emby** (optional — **MoviDock includes its own high-performance `8020` Built-in Media Server, so new users do NOT need to deploy Emby at all!**): `linuxserver/emby:latest` (do NOT map `/dev/dri` on hosts without an iGPU).
 2. **Docker Compose Syntax Red Lines**:
@@ -37,27 +37,30 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
    - When setting HTTP proxy, preserve `NO_PROXY=localhost,127.0.0.1,::1,172.17.0.1`. (MoviDock's built-in global proxy routes only TMDB, Telegram, and opted-in PT sites; Emby, 115 login, and 302 playback remain direct automatically.)
 3. **Unified Path Alignment & Mount Propagation**:
    - CloudDrive2 container mounts `:/CloudNAS:shared`.
-   - MoviDock (and coexisting Emby) mount `:/CloudNAS:rslave` (**on fnOS / 飞牛, use `:rshared` if bidirectional propagation across containers is required**; on Synology, ensure host mount parent is shared).
+   - MoviDock (and coexisting Emby) mount `:/CloudNAS:rslave` (**on fnOS / 飞牛, use `:rshared`**, and **manually create** `docker/movidock/{data,config}` and `media/strm` in fnOS File Manager before starting Compose so Docker never creates root-owned folders; if an existing fnOS Emby container uses `GID=100`, align `PGID` or group permissions accordingly; on Synology, ensure host mount parent is shared).
    - If Emby coexists, host STRM folder MUST be mounted to the EXACT same container path and casing (`/strm`) in BOTH MoviDock and Emby.
    - For local PT hardlink seeding, mount ONE shared parent volume (e.g. `/volume1/media:/media`) containing BOTH downloads (`/media/downloads`) and library (`/media/library`). NEVER split into two separate `-v` mounts (`Invalid cross-device link`).
 4. **Cloud Directory Layout & CloudDrive2 Cache Rule**:
    - Separate cloud drive into `待整理` (incoming unorganized files) and `影视库` (organized final library). Archive source and target paths MUST NEVER overlap or nest.
    - **CloudDrive2 Cache TTL**: `0` means **permanent cache**. The incoming `待整理` source folder cache MUST be set short (**<= 40 seconds, NEVER 0**), while the organized `影视库` can use a large TTL.
-5. **Single Global 115 Authorization**:
-   - Authorize 115 once via QR scan in `插件中心 → 115 授权`. The same secure credential automatically powers 115 life events, p115 file manager, 115 direct archive, 115 rapid upload, and 302 direct playback — never ask users to paste duplicate cookies elsewhere.
+5. **Single Global 115 & Guangya Cloud Authorization**:
+   - In `插件中心`, the 4 core pillars (`TMDB`, `115 授权`, `CloudDrive2`, `光鸭云盘`) are pinned to Row 1.
+   - Authorize 115 once via QR scan in `插件中心 → 115 授权` (powers 115 life events, file manager, direct archive, rapid upload, and 302 playback — never paste duplicate cookies elsewhere).
+   - **Guangya Cloud Drive (`光鸭云盘`, no CD2 needed)**: Sign in via SMS / QR in `插件中心 → 光鸭云盘` for native file management, direct cloud archive, STRM generation, and 302 direct playback.
+   - On `network_mode: host`, Emby / CloudDrive2 / qBittorrent modals include a manual `探测本机地址` button for `127.0.0.1` common ports.
 6. **Archive & Scraping Safety Defaults**:
-   - Use `整理策略 → 一键创建默认策略` (`默认影视整理规则`, 6 movie + 12 TV categories).
-   - Mode matching: CD2 cloud -> `CD2 移动文件` (0 local traffic); pure 115 -> `115 云端移动`; local PT disk -> **MUST use `硬链接`** (NEVER move!).
+   - Use `整理策略 → 一键建默认策略` (`默认影视整理规则`, 6 movie + 12 TV categories).
+   - Mode matching: CD2 cloud -> `CD2 移动文件` (0 local traffic); pure 115 -> `115 云端移动`; Guangya -> `光鸭云盘直连` + `云端移动`; local PT disk -> **MUST use `硬链接`** (NEVER move!).
    - Keep `保留/转移来源旁挂资料` ON, `联动 STRM` ON, cloud fallback schedule `30`–`60` min ON; keep high-risk `强制归档` & `普通覆盖` OFF.
 7. **Real-Time Incremental STRM & Zero Blank Posters (`v0.0.82+`)**:
    - **ALL THREE metadata flags MUST be ON**: `metadataEnabled = true` (`开启媒体元数据`), `metadataSourceSync = true` (`优先同步来源旁挂元数据` — copies series-root `tvshow.nfo`, `poster.*`, `fanart.*`, `backdrop.*`, `clearlogo.*`, `banner.*`, `seasonXX-poster.*` to `/strm/.../{Show}/` using local validation cache), AND `webhookMetadata = true` (`实时更新元数据` — without this, real-time events skip posters/NFO).
    - Keep top card **云端 FFprobe / MediaInfo 共享加速** ON (writes `-mediainfo.json` with 0 cloud probing / 0 rate-limit risk).
-   - Fill accurate `cloudRootPath` (e.g., `/115/影视库/剧集`) so 115 life events refresh the exact CD2 parent cache + trigger incremental STRM alongside CD2 Webhook.
+   - CD2 Webhook setup order: **① Configure & test CloudDrive2 in `插件中心` and paste the generated Webhook config into CD2 → ② Create STRM task(s) with realtime monitoring ON and accurate `cloudRootPath` → ③ Verify incoming events on `/strm?view=monitor`**.
    - Disable frequent scheduled full STRM scans (`0` or `1440` min).
    - If `webhookDelete = true`, MUST enable `webhookDeleteConfirm = true` (`>= 60`s, staging removals in `清理暂存区`).
 8. **Built-in Media (`8020`) & Emby Anti-Duplicate Scraping**:
-   - New users enable Built-in Media `8020` directly without installing Emby.
-   - Existing Emby users run `从 Emby 一键迁移` with `只读模式（0 改动媒体盘）= ON` (writes metadata solely under `/app/data/builtin-metadata`), then set global `复用已有 Emby 服务器数据` in `内置媒体 → 刮削与元数据` (v0.0.82+ hydrates before diffing, prioritizes missing-poster items, and schedules bounded 45s/90s retries).
+   - Creating the first library or starting `从 Emby 一键迁移` automatically enables Built-in Media `8020` if not already enabled (no manual master toggle hunt needed).
+   - Existing Emby users run `从 Emby 一键迁移` with `只读模式（0 改动媒体盘）= ON` (writes metadata solely under `/app/data/builtin-metadata`), and verify `全局默认只读模式（最省心第二库）` (reuses existing Emby NFO/posters/actor portraits/`-mediainfo.json`) in `内置媒体 → 刮削与元数据 → 统一策略设置`.
    - If Emby continues running alongside MoviDock-downloaded NFO/posters, disable online metadata scrapers on those Emby libraries and disable transcoding on Emby user permissions.
 9. **Native Client Verification Red Line**:
    - Always verify 4K / HDR / Dolby Vision 302 playback using a **native client** (**Infuse, VidHub, SenPlayer, Hills, Yamby, or Emby native app** connected to port `8020` or `8092`). NEVER judge 4K HEVC/DV playback using a web browser player.
@@ -72,7 +75,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
   - Check real `PUID`/`PGID` via `id` (defaults: UGREEN/fnOS/Linux `1000:1000`, Synology `1026:100`, Unraid `99:100`) and port availability (`8088`, `8020`, optional `8092`).
 - **Step 2 (Container Deployment & Health Check) -> Pause Checkpoint 2**:
   - Generate clean `docker-compose.yml` (host network without `ports:`, persistent `/app/data`, `/app/config`, `/strm`, optional `:rslave`/`:rshared` CloudNAS).
-  - Run `docker compose pull && docker compose up -d`, verify `GET http://127.0.0.1:8088/health` returns `status: "ok"` and `version >= "0.0.93"`.
+  - Run `docker compose pull && docker compose up -d`, verify `GET http://127.0.0.1:8088/health` returns `status: "ok"` and `version >= "0.0.94"`.
   - Pause for user to open `http://<NAS_IP>:8088` (`/setup`) to create admin account and verify `/strm`, `/CloudNAS`, `/media` in `文件管理 → 本地目录`.
 - **Step 3 (Proxy & Core Plugins) -> Pause Checkpoint 3**:
   - Configure HTTP proxy in `系统设置 → 网络与访问` if needed and test.
@@ -87,7 +90,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
   - User tests native client (Infuse / VidHub / SenPlayer / Hills / Yamby) on `http://<NAS_IP>:8020` (or `8092` Emby 302 proxy) playing a 4K movie to confirm instant 302 playback + posters. Only after passing, offer Stage 2 & Stage 3!
 
 ### Stage 2: Full Automation & Discovery Ecosystem (Optional, On-Demand)
-- **PT Sites & Automation Console (`/sites`, `v0.0.93+`)**: Sparkline site cards, quick Cookie/API repair & auth-expiry alerts, rate-protected slide-over resource drawer (120s cache, zero-request local filters, promo/H&R/in-library/spec badges, one-click push to qBittorrent or subscribe), plus bottom 5-tab workbench (chase subscriptions with dual library progress, new-torrent monitor strategies with free/non-HR/Chinese-sub/unarchived filters, cross-site streaming search, live qBittorrent download control, and monitor audit logs), two-step batch migration, and daily sign-in.
+- **PT Sites & Automation Console (`/sites`, `v0.0.94+`)**: Sparkline site cards, quick Cookie/API repair & auth-expiry alerts, rate-protected slide-over resource drawer (120s cache, zero-request local filters, promo/H&R/in-library/spec badges, one-click push to qBittorrent or subscribe), plus bottom 5-tab workbench (chase subscriptions with dual library progress, new-torrent monitor strategies with free/non-HR/Chinese-sub/unarchived filters, cross-site streaming search, live qBittorrent download control, and monitor audit logs), two-step batch migration, and daily sign-in.
 - **Recommendations & qBittorrent (`/recommendations`)**: TMDB discovery with in-library badges, federated search, push downloads to qBittorrent.
 - **115 Power Tools (`/one15-upload` & `/plugins`)**: 115 rapid upload queue, `115 资源接收`, `115 大包筛选`, `115 查重清理`, `OpenSubtitles`, `Emby 缺失剧集检查`.
 - **Media Library Artwork Studio (`/emby?view=artwork`)**: 6 curated templates for both Emby and Built-in Media with batch apply & scheduled rotation.
@@ -139,21 +142,21 @@ services:
 - **`Invalid cross-device link` on local PT hardlink**: Merge downloads and library under ONE shared mount (`/media`).
 - **New files in 115 not seen by CD2 / Archive**: Check CD2 cache TTL on `待整理` folder (must be <= 40s, NOT 0); confirm 115 authorization & life events + 30–60m fallback scan are ON.
 - **New TV/Anime shows blank cards in Built-in Media while Emby has posters**:
-  1. Confirm `/health` version >= `v0.0.93`.
+  1. Confirm `/health` version >= `v0.0.94`.
   2. Confirm STRM task has ALL 3 flags ON: `metadataEnabled`, `metadataSourceSync`, `webhookMetadata`.
   3. Check `/strm/.../{Show}/` in `/files` for series-root `tvshow.nfo` and `poster.jpg`.
   4. For Read-Only Emby second library, confirm global Emby reuse is set in `/builtin-media?view=metadata`.
-- **Pure Built-in Media (no Emby) 115 ingest card or slow large-category browse behind reverse proxy**: Upgrade to `>= v0.0.93` (pure Built-in Media auto-verifies `.strm` ingest and cleans source dirs; protocol layer adds automatic gzip, tree pruning, sort snapshot caching, and `ETag/304` thumbnails).
-- **4K HDR/DV won't play or official Emby client shows `需要登录` behind reverse proxy**: Upgrade to `>= v0.0.93`; test on native client (Infuse/VidHub/SenPlayer/Hills/Yamby/Emby) on port `8020`/`8092`, NOT web browser; verify HTTPS reverse proxy forwards `X-Forwarded-Proto`/`X-Forwarded-Scheme` + WebSocket headers and does not rewrite `302 Found`.
+- **Pure Built-in Media (no Emby) 115 ingest card or slow large-category browse behind reverse proxy**: Upgrade to `>= v0.0.94` (pure Built-in Media auto-verifies `.strm` ingest and cleans source dirs; protocol layer adds automatic gzip, tree pruning, sort snapshot caching, and `ETag/304` thumbnails).
+- **4K HDR/DV won't play or official Emby client shows `需要登录` behind reverse proxy**: Upgrade to `>= v0.0.94`; test on native client (Infuse/VidHub/SenPlayer/Hills/Yamby/Emby) on port `8020`/`8092`, NOT web browser; verify HTTPS reverse proxy forwards `X-Forwarded-Proto`/`X-Forwarded-Scheme` + WebSocket headers and does not rewrite `302 Found`.
 - **Manually generated/repaired STRM not appearing in Built-in Media or Emby**: Upgrade to `>= v0.0.86` (fixes skipped/protected/cloud-verified manual STRM ingest and adds targeted Emby `POST /Library/Media/Updated` per-episode incremental refresh).
-- **High idle RAM / CPU, slow `/builtin-media` home, or slow Emby refresh after MP/archive STRM**: Upgrade to `>= v0.0.93` (eliminates Zero-RAM catalog overwrite loop and 71s N+1 episode-count scan via `idx_ci_parent_type_vis` / `idx_ci_lib_top_added` covering & partial indexes, auto-heals orphaned TV series/season shells on boot, caps WAL at 64 MB, and adds 1s/4s fast-lane TMDB-targeted Emby refresh bypassing 60s `LibraryMonitorDelay`).
+- **High idle RAM / CPU, slow `/builtin-media` home, or slow Emby refresh after MP/archive STRM**: Upgrade to `>= v0.0.94` (eliminates Zero-RAM catalog overwrite loop and 71s N+1 episode-count scan via `idx_ci_parent_type_vis` / `idx_ci_lib_top_added` covering & partial indexes, auto-heals orphaned TV series/season shells on boot, caps WAL at 64 MB, and adds 1s/4s fast-lane TMDB-targeted Emby refresh bypassing 60s `LibraryMonitorDelay`).
 
 ---
 
 ## 5. Mandatory 8-Point Final Acceptance Report (for Autonomous Agents)
 
 Before concluding, verify and present:
-1. `GET /health` -> `ok` & `version >= 0.0.93`.
+1. `GET /health` -> `ok` & `version >= 0.0.94`.
 2. `/app/data`, `/app/config`, `/strm` (and `/CloudNAS:rslave`/`:rshared` if CD2 used) mounted and verified in `/files`.
 3. Core plugins (TMDB, 115, CD2, Emby if used) connected green.
 4. Archive strategy & non-overlapping monitor source with safe transfer mode, sidecar transfer ON, fallback ON, high-risk overwrite OFF.
