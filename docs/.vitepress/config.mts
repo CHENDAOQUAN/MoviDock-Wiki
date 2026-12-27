@@ -7,7 +7,7 @@ const jsonLdSoftware = JSON.stringify({
   alternateName: ['MoviDock NAS', 'MoviDock 媒体自动化平台'],
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Linux, Docker (amd64/arm64), Synology DSM, UGREEN UGOS Pro, fnOS, Unraid',
-  softwareVersion: '0.0.97',
+  softwareVersion: '0.0.98',
   url: 'https://wiki.lblt.com',
   downloadUrl: 'https://hub.docker.com/r/chendaquan/movidock',
   codeRepository: 'https://github.com/CHENDAOQUAN/MoviDock',
@@ -97,7 +97,7 @@ export default defineConfig({
       },
       { text: '运维排错', link: '/reference/troubleshooting' },
       {
-        text: 'v0.0.97',
+        text: 'v0.0.98',
         items: [
           { text: '更新日志', link: '/changelog' },
           { text: 'Docker Hub', link: 'https://hub.docker.com/r/chendaquan/movidock' },
@@ -146,6 +146,7 @@ export default defineConfig({
         text: '运维与参考手册',
         items: [
           { text: '系统设置、日志中心与容器管理', link: '/reference/ops-and-settings' },
+          { text: '开放 API v1 与 Webhook 对接', link: '/reference/open-api' },
           { text: '环境变量、端口与目录规范', link: '/reference/env-and-ports' },
           { text: '常见问题与实战排错手册', link: '/reference/troubleshooting' },
           { text: '版本更新日志', link: '/changelog' }
