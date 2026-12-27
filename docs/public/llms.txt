@@ -1,6 +1,6 @@
 # MoviDock Official Documentation (AI & Search Index)
 
-> MoviDock is a self-hosted Go NAS media automation and built-in Emby-compatible media server platform (latest: v0.0.94).
+> MoviDock is a self-hosted Go NAS media automation and built-in Emby-compatible media server platform (latest: v0.0.97).
 > Official Website & Wiki: https://wiki.lblt.com
 > GitHub: https://github.com/CHENDAOQUAN/MoviDock
 > Docker Hub: https://hub.docker.com/r/chendaquan/movidock
@@ -18,7 +18,7 @@
 - [115 Auth & CloudDrive2 Webhook](https://wiki.lblt.com/workflow/clouddrive2-webhook): Multi-account 115 QR auth, CD2 API & Webhook setup, dual-trigger cache refresh.
 - [Archive & Scraping](https://wiki.lblt.com/workflow/archive): 5 sub-modules, 3 storage modes (CD2/115/Hardlink), secondary classification, quality-weight upgrades, NFO `<tmdbid>` disambiguation, safety guardrails.
 - [STRM Real-Time Incremental Engine](https://wiki.lblt.com/workflow/strm): 6 sub-modules, Cloud FFprobe/MediaInfo shared acceleration, series-root `tvshow.nfo`/`poster.jpg` sync, legacy import, delete delay staging.
-- [Built-in Media Server & Emby Migration](https://wiki.lblt.com/workflow/builtin-media): Port 8020 clients (Infuse/VidHub/SenPlayer/Hills/Yamby/Emby), dynamic libraries, SQLite WAL large-library engine, Read-Only second library vs standalone mode.
+- [Built-in Media Server & Emby Migration](https://wiki.lblt.com/workflow/builtin-media): Port 8020 clients (Infuse/VidHub/SenPlayer/Hills/Yamby/Emby), cinema web player with episode drawer / auto-next / skip-intro / MKV embedded text VTT subtitles / one-click external player handoff, dynamic libraries, SQLite WAL large-library engine, Read-Only second library vs standalone mode.
 - [Emby Media Service, 302 Proxy & Artwork Studio](https://wiki.lblt.com/workflow/emby-service): Multi-server management, 8092 independent 302 proxy, request logs, watch stats, 6-template library artwork studio.
 - [File Manager & 115 Rapid Upload](https://wiki.lblt.com/workflow/files-and-115): Unified Local/p115/CloudDrive2 file manager and dedicated 115 rapid upload queue.
 - [Recommendations & Discovery](https://wiki.lblt.com/workflow/recommendations): TMDB trending discovery, library-status badges, federated resource search, and show subscriptions.
@@ -28,4 +28,4 @@
 - [System Settings, Logs & Docker Containers](https://wiki.lblt.com/reference/ops-and-settings): Network proxy & public URL, encrypted backup/restore, metadata audit, subtitle recognition, live log center, and built-in container manager.
 - [Environment Variables, Ports & Directories](https://wiki.lblt.com/reference/env-and-ports): Full env var table, `/app/data`, `/app/config`, `/strm`, `/CloudNAS:rslave`, health endpoint.
 - [Troubleshooting Handbook](https://wiki.lblt.com/reference/troubleshooting): Module-by-module solutions for mounts, hardlinks, archive, STRM posters, 302 playback, PT sites, and RAM/CPU tuning.
-- [Changelog](https://wiki.lblt.com/changelog): Release history for v0.0.94, v0.0.93, v0.0.92, v0.0.91, v0.0.90, v0.0.89, v0.0.88, v0.0.87, v0.0.86, v0.0.85, v0.0.84, v0.0.83, v0.0.82, v0.0.81, v0.0.80.
+- [Changelog](https://wiki.lblt.com/changelog): Release history for v0.0.97, v0.0.96, v0.0.95, v0.0.94, v0.0.93, v0.0.92, v0.0.91, v0.0.90, v0.0.89, v0.0.88, v0.0.87, v0.0.86, v0.0.85, v0.0.84, v0.0.83, v0.0.82, v0.0.81, v0.0.80.
