@@ -472,7 +472,7 @@ function handleCardSpotlight(e: MouseEvent) {
       <div class="md-container md-hero-inner">
         <a href="/changelog" class="md-pill-badge">
           <span class="md-pill-dot"></span>
-          <span class="md-pill-tag">v0.0.98 正式发布</span>
+          <span class="md-pill-tag">v0.0.99 正式发布</span>
           <span class="md-pill-text">302 起播全链路极速优化 · 开放 API v1 与 Webhook · 5 阶段任务时间线与三端统一回执 · 长剧归档提速</span>
           <svg class="md-pill-arrow" viewBox="0 0 16 16" fill="none">
             <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -602,7 +602,7 @@ function handleCardSpotlight(e: MouseEvent) {
                 </div>
                 <div class="md-window-url">
                   <span class="md-live-dot"></span>
-                  <span>MoviDock Control Center · v0.0.98</span>
+                  <span>MoviDock Control Center · v0.0.99</span>
                 </div>
                 <div class="md-window-status">
                   <span class="md-stat-chip">RAM 118 MB</span>

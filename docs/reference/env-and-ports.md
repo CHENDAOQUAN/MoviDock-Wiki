@@ -18,6 +18,7 @@
 | `CONFIG_DIR` | `/app/config` | 否 | 持久化配置目录（任务规则、插件设置），**务必挂载宿主机卷** |
 | `NAS_LOCAL_ROOT` | `/media` | 否 | 文件管理与本地归档默认本地存储根目录 |
 | `STRM_OUTPUT_ROOT` | `/strm` | 否 | STRM 默认输出根目录（与 Emby 共享时双方保持一致） |
+| `ONE15_LIFE_POLL_INTERVAL_MS` | `10000` | 否 | 115 生活事件轮询间隔（毫秒，最低 `5000`，`v0.0.99+` 默认降至 `10000` 并自带异常指数退避） |
 | `COOKIE_SECURE` | 自动推断 | 否 | 仅当在纯 HTTP 局域网环境遇到登录 Cookie 无法保存时显式设为 `false` |
 
 ---
@@ -60,7 +61,7 @@ MoviDock 暴露无鉴权轻量探针 `/health`，可直接对接 Docker `HEALTHC
 ```bash
 curl -s http://127.0.0.1:8088/health
 # 返回示例：
-# {"name":"MoviDock","status":"ok","version":"0.0.98"}
+# {"name":"MoviDock","status":"ok","version":"0.0.99"}
 ```
 
 ---
