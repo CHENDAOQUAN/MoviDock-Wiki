@@ -8,7 +8,21 @@ docker compose pull && docker compose up -d
 
 ---
 
-## v0.0.99（最新）
+## v0.1.0（最新）
+
+- **归档刮削全子导航大库严重卡顿彻底根治（SQLite WAL 读写双池 + 索引重构 + 前端去风暴）**：
+  - **SQLite WAL 读写双池隔离**：保留单写连接，新增独立只读 WAL 连接池（4 并发只读、128MB mmap、24MB cache），归档页全部统计、总览、时间线与运行记录查询走只读池并透传 `r.Context()`（切页即取消旧查询），后台扫描与归档写事务不再阻塞页面切换；
+  - **扫描事件物化实列 + 9 个缺失复合索引**：为 `archive_scan_events` 物化 `source_kind` / `transfer_hidden` 实列并补齐触发器与历史回填，消除全表 `json_extract` 扫描；
+  - **核心慢查询全量重写**：28,000 候选 / 26,000 任务实测中，运行总览由 `3–24s` 降至 **`37ms`**，任务时间线由 `~10s` 降至 **`2ms`**，统计/筛选角标由 `~5s` 降至 **`2ms`**，当前队列由 `23s+` 超时降至 **`6ms`**，处理失败 **`9ms`**，成功归档 **`99ms`**，全部记录 **`180ms`**；
+  - **HTTP 零冗余深拷贝与前端防请求风暴**：单请求共享 `Store.WithRead` 配置、统计与源检缓存；时间线与阶段轮询补齐 `inFlight` 锁、`AbortController`、切路由/隐藏暂停并跳过已完成终态任务；`/archive` 兄弟预热调整为轻量页优先（`整理策略 → 监控源 → 运行总览 → 运行记录`）。
+- **归档权重洗版优先级升级为 `Remux > DV > HDR > HQ > SDR`**：
+  - 新增高码率 `HQ / 高码 / 高码率` 识别与分级（自动跳过 `片名 (年份) - 规格` 标题区并防误判 `-HQC`/`-CHQ`），全方案（默认均衡 / V4 / V5 / 自定义）与全通道（云盘 / 本地 / 115 转存 / TG 自动洗版 / 同集多来源优选）统一执行 **`Remux > DV > HDR > HQ > SDR`**；
+  - `HQ` 自动获得严格高于 `SDR`、低于 `HDR` 的评分；同分辨率 `Remux` 互洗同样防低阶覆盖高阶；`2160p DV / HDR / HQ` 跨分辨率升级 `1080p SDR` 不再因低于 `movieThreshold=75` 被误拦；
+  - 归档重命名同步保留 `HQ` 标签（含 `4K高码率`）与 `HDR10.DV` 的 `DV` 标记，落盘不丢画质标识。
+
+---
+
+## v0.0.99
 
 - **P0 修复：解除 Open API v1 对内置入站 Webhook 的 `503` 路由截胡**：
   - 修复未开启「开放 API」时，CloudDrive2 全局 Webhook（`/api/v1/webhook/clouddrive2/*`）、Emby 联动 Webhook（`/api/v1/webhook/mediamsg/emby/*`）及 115 上传 Webhook 被 `/api/v1/*` 误拦截返回 `HTTP 503` 的问题，恢复实时 Webhook 秒级通知与插件中心状态验证。
