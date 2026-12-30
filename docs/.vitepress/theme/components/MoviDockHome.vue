@@ -472,8 +472,8 @@ function handleCardSpotlight(e: MouseEvent) {
       <div class="md-container md-hero-inner">
         <a href="/changelog" class="md-pill-badge">
           <span class="md-pill-dot"></span>
-          <span class="md-pill-tag">v0.1.1 正式发布</span>
-          <span class="md-pill-text">整剧手工识别毫秒级响应 · 内置媒体主力/伴侣一键切换 · 观看统计多维趋势图 · TMDB 推荐防风控缓冲 · 全站浅色与移动端 UI 打磨</span>
+          <span class="md-pill-tag">v0.1.2 正式发布</span>
+          <span class="md-pill-text">隔离失败一步识别并归档全链路修复 · STRM 漏挂媒体库目录直出 · 透明/玻璃主题弹窗防透字 · 全站浅色与移动端 UI 打磨</span>
           <svg class="md-pill-arrow" viewBox="0 0 16 16" fill="none">
             <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -602,7 +602,7 @@ function handleCardSpotlight(e: MouseEvent) {
                 </div>
                 <div class="md-window-url">
                   <span class="md-live-dot"></span>
-                  <span>MoviDock Control Center · v0.1.1</span>
+                  <span>MoviDock Control Center · v0.1.2</span>
                 </div>
                 <div class="md-window-status">
                   <span class="md-stat-chip">RAM 118 MB</span>
