@@ -1,11 +1,11 @@
-# MoviDock Full AI Agent Deployment & Coaching Playbook (v0.1.2)
+# MoviDock Full AI Agent Deployment & Coaching Playbook (v0.1.3)
 
 Source: https://wiki.lblt.com/llms-full.txt
 Index: https://wiki.lblt.com/llms.txt
 Official Website & Wiki: https://wiki.lblt.com
 AI Interactive Deploy Page: https://wiki.lblt.com/guide/ai-deploy
 Project: MoviDock — Go-based all-in-one NAS media automation & built-in Emby-compatible media server.
-Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.1.2`, multi-arch `linux/amd64` + `linux/arm64` unified).
+Docker Image: `chendaquan/movidock:latest` (fixed: `chendaquan/movidock:0.1.3`, multi-arch `linux/amd64` + `linux/arm64` unified).
 GitHub: https://github.com/CHENDAOQUAN/MoviDock
 Telegram Group: https://t.me/MovidockChat
 Telegram Channel: https://t.me/MoviDock
@@ -27,7 +27,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
 ## 1. MoviDock 9 Core Hard Specifications (Do NOT drift with outdated memory)
 
 1. **Official Images & Companion Stack**:
-   - **MoviDock** (Go single binary, `linux/amd64` & `linux/arm64` unified): `chendaquan/movidock:latest` (pinned: `chendaquan/movidock:0.1.2`).
+   - **MoviDock** (Go single binary, `linux/amd64` & `linux/arm64` unified): `chendaquan/movidock:latest` (pinned: `chendaquan/movidock:0.1.3`).
    - **CloudDrive2** (optional companion for FUSE mount): `cloudnas/clouddrive2-unstable:latest`.
    - **Emby** (optional — **MoviDock includes its own high-performance `8020` Built-in Media Server, so new users do NOT need to deploy Emby at all!**): `linuxserver/emby:latest` (do NOT map `/dev/dri` on hosts without an iGPU).
 2. **Docker Compose Syntax Red Lines**:
@@ -46,7 +46,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
 5. **Single Global 115 & Guangya Cloud Authorization**:
    - In `插件中心`, the 4 core pillars (`TMDB`, `115 授权`, `CloudDrive2`, `光鸭云盘`) are pinned to Row 1.
    - Authorize 115 once via QR scan in `插件中心 → 115 授权` (powers 115 life events, file manager, direct archive, rapid upload, and 302 playback — never paste duplicate cookies elsewhere).
-   - **Guangya Cloud Drive (`光鸭云盘`, no CD2 needed)**: Sign in via SMS / QR in `插件中心 → 光鸭云盘` for native file management, direct cloud archive, STRM generation, and 302 direct playback.
+   - **Guangya Cloud Drive (`光鸭云盘`, no CD2 needed, `v0.1.3+`)**: Sign in via SMS / QR in `插件中心 → 光鸭云盘` for native file management, direct cloud archive with local TMDB NFO/poster generation, standalone STRM + zero-bandwidth cloud MediaInfo, 302 direct playback, 115+Guangya dual-cloud isolation (linked-delete/subtitles/multi-version `[光鸭]`/`[115]` tags), and Telegram/WeChat/AI/OpenAPI share-link auto-transfer + archive wakeup.
    - On `network_mode: host`, Emby / CloudDrive2 / qBittorrent modals include a manual `探测本机地址` button for `127.0.0.1` common ports.
 6. **Archive & Scraping Safety Defaults**:
    - Use `整理策略 → 一键建默认策略` (`默认影视整理规则`, 6 movie + 12 TV categories).
@@ -75,7 +75,7 @@ When deploying, coaching, migrating, or troubleshooting MoviDock for a user, ALW
   - Check real `PUID`/`PGID` via `id` (defaults: UGREEN/fnOS/Linux `1000:1000`, Synology `1026:100`, Unraid `99:100`) and port availability (`8088`, `8020`, optional `8092`).
 - **Step 2 (Container Deployment & Health Check) -> Pause Checkpoint 2**:
   - Generate clean `docker-compose.yml` (host network without `ports:`, persistent `/app/data`, `/app/config`, `/strm`, optional `:rslave`/`:rshared` CloudNAS).
-  - Run `docker compose pull && docker compose up -d`, verify `GET http://127.0.0.1:8088/health` returns `status: "ok"` and `version >= "0.1.2"`.
+  - Run `docker compose pull && docker compose up -d`, verify `GET http://127.0.0.1:8088/health` returns `status: "ok"` and `version >= "0.1.3"`.
   - Pause for user to open `http://<NAS_IP>:8088` (`/setup`) to create admin account and verify `/strm`, `/CloudNAS`, `/media` in `文件管理 → 本地目录`.
 - **Step 3 (Proxy & Core Plugins) -> Pause Checkpoint 3**:
   - Configure HTTP proxy in `系统设置 → 网络与访问` if needed and test.
@@ -142,7 +142,7 @@ services:
 - **`Invalid cross-device link` on local PT hardlink**: Merge downloads and library under ONE shared mount (`/media`).
 - **New files in 115 not seen by CD2 / Archive or CloudDrive2 Webhook returning HTTP 503**: Upgrade to `>= v0.0.99` (fixes OpenAPI v1 `/api/v1/webhook/*` 503 route hijack, lowers 115 life-event polling to `10s` with instant wakeup for CD2 `event` mode & File Manager moves, and speeds up archive pipeline ~5x via SHA1 metadata fast-verify, concurrent P115 uploads, same-name direct move, and async STRM coalescing); also check CD2 cache TTL on `待整理` folder (must be <= 40s, NOT 0) and confirm 115 authorization + 30–60m fallback scan are ON.
 - **New TV/Anime shows blank cards in Built-in Media while Emby has posters**:
-  1. Confirm `/health` version >= `v0.1.2`.
+  1. Confirm `/health` version >= `v0.1.3`.
   2. Confirm STRM task has ALL 3 flags ON: `metadataEnabled`, `metadataSourceSync`, `webhookMetadata`.
   3. Check `/strm/.../{Show}/` in `/files` for series-root `tvshow.nfo` and `poster.jpg`.
   4. For Read-Only Emby second library, confirm global Emby reuse is set in `/builtin-media?view=metadata`.
@@ -156,7 +156,7 @@ services:
 ## 5. Mandatory 8-Point Final Acceptance Report (for Autonomous Agents)
 
 Before concluding, verify and present:
-1. `GET /health` -> `ok` & `version >= 0.1.2`.
+1. `GET /health` -> `ok` & `version >= 0.1.3`.
 2. `/app/data`, `/app/config`, `/strm` (and `/CloudNAS:rslave`/`:rshared` if CD2 used) mounted and verified in `/files`.
 3. Core plugins (TMDB, 115, CD2, Emby if used) connected green.
 4. Archive strategy & non-overlapping monitor source with safe transfer mode, sidecar transfer ON, fallback ON, high-risk overwrite OFF.
