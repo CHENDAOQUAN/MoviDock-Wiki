@@ -8,7 +8,15 @@ docker compose pull && docker compose up -d
 
 ---
 
-## v0.1.10（最新）
+## v0.1.11（最新）
+
+- **修复 Emby 302 专用反代入口（`8077` 端口 / `directOnly`）误拦截外挂字幕与 ASS 字体附件请求**：
+  - 完整放行 Emby / Jellyfin 标准 6/7 段外挂字幕路径 `/Videos/{itemId}/{mediaSourceId}/Subtitles/{index}/[ticks/]Stream.{ext}` 与 ASS 字体附件 `/Attachments/{index}`（以及 `trickplay` / `alternatesources` 元数据路由），彻底解决客户端（SenPlayer、Infuse、Emby 客户端等）在 `8077` 端口切换外挂 ASS/SRT/VTT 字幕时因 HTTP `422` 报错「字幕选择失败」的问题；
+  - 兼容外挂字幕与字体的 `Range 206` 响应，并确保 `mediaSourceId` 以 `stream` 开头时不被误判为视频流，同时继续严格拦截伪装成字幕路由的 `video/*` / `audio/*` 流。
+
+---
+
+## v0.1.10
 
 - **根治洗版/重入库后云端 MediaInfo 错配旧版、过期 `-mediainfo.json` 不失效以及 `@` 制作组名丢失问题**：
   - 全链路新增严格字节大小核对（STRM 同步/异步云端补齐、内置影视单条/全库/增量云端秒拉与侧车写出）：当源视频与云端/侧车均具备有效字节大小且两者不一致时一律拒收，彻底消除洗版或删库重入后仍被无大小 `rname:` 写回旧版体积与音轨的问题；
